@@ -1,12 +1,12 @@
 {
   "id": "/",
-  "name": "ASIX Lirik Vibecoding Studio",
-  "short_name": "ASIX Lirik",
-  "description": "Studio Video Lirik Neon Coding 9:16 \u2022 TikTok MP4 Ready & Auto-Transkrip Kilat Gemini AI",
+  "name": "ASIX Motion Card",
+  "short_name": "ASIX Motion Card",
+  "description": "ASIX AJA • Studio Kartu Infografis Animasi 9:16 & 16:9 MP4 Ready",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "orientation": "portrait",
+  "orientation": "any",
   "background_color": "#050811",
   "theme_color": "#070d19",
   "icons": [
