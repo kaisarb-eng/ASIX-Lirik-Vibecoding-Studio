@@ -1,4 +1,4 @@
-const CACHE_NAME = 'asix-lirik-vibecoding-v3-1';
+const CACHE_NAME = 'asix-motion-card-v4-0';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
@@ -27,8 +27,6 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
-
-  if (req.url.includes('generativelanguage.googleapis.com')) return;
 
   if (req.mode === 'navigate' || (req.headers.get('accept') || '').includes('text/html')) {
     event.respondWith(
