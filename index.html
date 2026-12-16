@@ -4,6 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>ASIX Lirik Vibecoding Studio — TikTok 9:16 MP4</title>
+
+  <!-- Favicon & PWA Meta -->
+  <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="/icon-192.png" />
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#070d19" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ASIX Lirik" />
+
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/mp4-muxer@5.1.3/build/mp4-muxer.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,7 +40,6 @@
     .font-code {
       font-family: 'Fira Code', monospace;
     }
-    /* Custom scrollbar */
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
@@ -45,7 +54,6 @@
     ::-webkit-scrollbar-thumb:hover {
       background: #334155;
     }
-    /* Color input styling */
     input[type="color"] {
       -webkit-appearance: none;
       border: none;
@@ -63,7 +71,6 @@
       border: 1px solid rgba(255, 255, 255, 0.2);
       border-radius: 8px;
     }
-    /* Clean Fullscreen Record Mode */
     body.record-mode #control-panel,
     body.record-mode #top-navbar {
       display: none !important;
@@ -107,28 +114,34 @@
   </div>
 
   <!-- Top Navbar -->
-  <header id="top-navbar" class="sticky top-0 z-30 bg-[#070d19]/90 backdrop-blur-md border-b border-slate-800/80 px-4 py-3">
+  <header id="top-navbar" class="sticky top-0 z-30 bg-[#070d19]/90 backdrop-blur-md border-b border-slate-800/80 px-3 sm:px-4 py-2.5">
     <div class="max-w-7xl mx-auto flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-400 via-blue-500 to-purple-600 flex items-center justify-center font-code font-bold text-slate-950 text-sm shadow-lg shadow-cyan-500/20">
-          &lt;/&gt;
+      <div class="flex items-center gap-2.5 min-w-0">
+        <!-- Official Asix Musix Logo -->
+        <div class="w-10 h-10 rounded-full bg-white p-0.5 flex items-center justify-center ring-2 ring-orange-400/70 shadow-lg shadow-orange-500/20 shrink-0 overflow-hidden">
+          <img src="/icon-192.png" alt="a6 Asix Musix"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            class="w-full h-full object-cover rounded-full" />
+          <span style="display:none" class="w-full h-full rounded-full bg-gradient-to-br from-orange-500 to-amber-500 text-slate-950 font-extrabold text-xs items-center justify-center">a6</span>
         </div>
-        <div>
-          <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-white flex items-center gap-1.5">
-            ASIX Lirik Vibecoding
-            <span class="text-[10px] font-code px-1.5 py-0.5 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">v2.5</span>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-white flex items-center gap-1.5 truncate">
+            <span class="truncate">ASIX Lirik Vibecoding</span>
+            <span class="text-[10px] font-code px-1.5 py-0.5 rounded bg-orange-500/15 text-orange-300 border border-orange-500/30 shrink-0">v3.0</span>
           </h1>
-          <p class="text-[11px] text-slate-400 hidden sm:block">Studio Video Lirik Neon 9:16 • TikTok MP4 Ready (HP & Laptop)</p>
+          <p class="text-[11px] text-slate-400 hidden sm:block">Asix Musix Studio • Neon 9:16 TikTok MP4 Ready</p>
         </div>
       </div>
 
-      <div class="flex items-center gap-2">
-        <span class="text-[11px] font-code px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-300 border border-emerald-500/30">
-          MP4 720×1280
-        </span>
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button id="install-pwa-btn" onclick="triggerInstallPWA()"
+          class="text-xs font-bold px-2.5 sm:px-3 py-1.5 rounded-lg bg-gradient-to-r from-orange-500 to-amber-500 hover:opacity-95 text-slate-950 transition flex items-center gap-1 shadow-md shadow-orange-500/20">
+          <span>📲</span>
+          <span>Install App</span>
+        </button>
         <button onclick="toggleRecordMode(true)" title="Mode Layar Penuh (Shortcut: H)"
-          class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
-          ⛶ Layar Penuh
+          class="text-xs font-semibold px-2.5 sm:px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
+          ⛶ <span class="hidden sm:inline">Layar Penuh</span>
         </button>
       </div>
     </div>
@@ -212,12 +225,12 @@
         </button>
       </div>
 
-      <!-- 2. Gemini API Key (Support AQxxx & AIzaSy) -->
+      <!-- 2. Gemini API Key & Model Selector (Support AQxxx, AIzaSy & Custom Model) -->
       <div class="bg-[#0b1221] border border-slate-800/90 rounded-2xl p-4 flex flex-col gap-3">
         <div class="flex items-center justify-between">
           <h2 class="text-sm font-bold text-white flex items-center gap-2">
             <span class="w-6 h-6 rounded-lg bg-purple-500/15 text-purple-300 font-code text-xs flex items-center justify-center border border-purple-500/30">2</span>
-            Gemini API Key
+            Gemini API Key & Model AI
           </h2>
           <span id="api-status-badge" class="text-[11px] font-code px-2 py-0.5 rounded bg-slate-800 text-slate-400">Belum diisi</span>
         </div>
@@ -230,17 +243,28 @@
               👁️
             </button>
           </div>
-          <select id="model-select" class="bg-slate-950 border border-slate-700 focus:border-cyan-400 rounded-xl px-3 py-2.5 text-xs font-code text-slate-200 outline-none">
+          <select id="model-select" onchange="handleModelSelectChange()"
+            class="bg-slate-950 border border-slate-700 focus:border-cyan-400 rounded-xl px-3 py-2.5 text-xs font-code text-slate-200 outline-none">
+            <option value="gemini-3.8-flash">gemini-3.8-flash (Utama)</option>
+            <option value="gemini-4-argon">gemini-4-argon</option>
+            <option value="gemini-3.8-flash-lite">gemini-3.8-flash-lite</option>
             <option value="gemini-2.5-flash">gemini-2.5-flash</option>
-            <option value="gemini-2.5-pro">gemini-2.5-pro</option>
-            <option value="gemini-2.0-flash">gemini-2.0-flash</option>
+            <option value="custom">✏️ Ketik Nama Model Manual...</option>
           </select>
           <button onclick="saveApiKey()" class="px-4 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs sm:text-sm transition">
             Simpan
           </button>
         </div>
+
+        <!-- Custom Model Input Box (Shown when 'custom' selected) -->
+        <div id="custom-model-box" class="hidden flex-col sm:flex-row items-stretch sm:items-center gap-2 bg-slate-950/90 border border-cyan-500/30 rounded-xl p-2.5">
+          <span class="text-[11px] font-code text-cyan-300 shrink-0">Model ID Manual:</span>
+          <input id="custom-model-input" type="text" placeholder="Contoh: gemini-3.8-flash atau gemini-4-argon"
+            class="flex-1 bg-slate-900 border border-slate-700 focus:border-cyan-400 rounded-lg px-3 py-1.5 text-xs font-code text-white outline-none" />
+        </div>
+
         <p class="text-[11px] text-slate-400 leading-relaxed">
-          Kompatibel penuh dengan format kunci baru <code class="text-cyan-300">AQ.Ab8RN6...</code> maupun <code class="text-cyan-300">AIzaSy...</code> (dikirim via header aman & disimpan lokal di browser Anda).
+          Default memakai <code class="text-cyan-300">gemini-3.8-flash</code> + auto-fallback anti-gagal. Mendukung penuh kunci <code class="text-cyan-300">AQ.Ab8RN6...</code> maupun <code class="text-cyan-300">AIzaSy...</code>.
         </p>
       </div>
 
@@ -351,7 +375,7 @@
           <span class="text-[11px] text-slate-400">1-Klik Pindah Perangkat</span>
         </div>
         <p class="text-[11px] text-slate-400">
-          Simpan konfigurasi API Key, warna tema custom, dan watermark Anda menjadi kode backup untuk dipindahkan ke perangkat lain tanpa ketik ulang.
+          Simpan konfigurasi API Key, model AI, warna tema custom, dan watermark menjadi kode backup untuk dipindahkan ke perangkat lain tanpa ketik ulang.
         </p>
         <div class="grid grid-cols-2 gap-2.5">
           <button onclick="copyBackupToken()"
@@ -383,9 +407,55 @@
 
   <script>
     // ==========================================
+    // PWA REGISTRATION & INSTALL PROMPT
+    // ==========================================
+    let deferredInstallPrompt = null;
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').catch((err) => {
+          console.warn('SW registration skipped:', err);
+        });
+      });
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      const btn = document.getElementById('install-pwa-btn');
+      if (btn) btn.classList.add('animate-pulse');
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      showToast('Aplikasi ASIX Lirik berhasil ter-install ke perangkat!', 'success');
+    });
+
+    async function triggerInstallPWA() {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        const choice = await deferredInstallPrompt.userChoice;
+        if (choice.outcome === 'accepted') {
+          showToast('Memasang aplikasi ASIX Lirik...', 'success');
+        }
+        deferredInstallPrompt = null;
+        return;
+      }
+
+      const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+      if (isIOS) {
+        showToast('Di iPhone/iPad Safari: ketuk ikon Share (kotak panah atas) → pilih "Add to Home Screen".', 'info');
+      } else {
+        showToast('Klik menu titik tiga (⋮) di pojok kanan atas Chrome → pilih "Install App / Tambahkan ke Layar Utama".', 'info');
+      }
+    }
+
+    // ==========================================
     // STATE & CONFIGURATION
     // ==========================================
-    const STORAGE_KEY = 'asix_vibecoding_settings_v2';
+    const STORAGE_KEY = 'asix_vibecoding_settings_v3';
+    const LEGACY_KEY = 'asix_vibecoding_settings_v2';
+    const DEFAULT_MODEL = 'gemini-3.8-flash';
 
     const PRESETS = {
       cyan:   { primary: '#00f5d4', accent: '#00bbf9', bg: '#060b14' },
@@ -396,7 +466,8 @@
 
     let state = {
       apiKey: '',
-      model: 'gemini-2.5-flash',
+      model: DEFAULT_MODEL,
+      customModel: '',
       primaryColor: '#00f5d4',
       accentColor: '#00bbf9',
       bgColor: '#060b14',
@@ -414,7 +485,6 @@
       isRendering: false
     };
 
-    // Audio WebAudio API for live preview
     let audioCtx = null;
     let analyser = null;
     let sourceNode = null;
@@ -438,11 +508,15 @@
 
     function loadSettings() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_KEY);
         if (raw) {
           const saved = JSON.parse(raw);
           if (saved.apiKey) state.apiKey = saved.apiKey;
-          if (saved.model) state.model = saved.model;
+          if (saved.model) {
+            // Auto-migrate deprecated gemini-2.5-pro to gemini-3.8-flash
+            state.model = saved.model === 'gemini-2.5-pro' ? DEFAULT_MODEL : saved.model;
+          }
+          if (saved.customModel) state.customModel = saved.customModel;
           if (saved.primaryColor) state.primaryColor = saved.primaryColor;
           if (saved.accentColor) state.accentColor = saved.accentColor;
           if (saved.bgColor) state.bgColor = saved.bgColor;
@@ -455,7 +529,17 @@
       }
 
       document.getElementById('api-key-input').value = state.apiKey;
-      document.getElementById('model-select').value = state.model;
+      const selectEl = document.getElementById('model-select');
+      const knownOptions = Array.from(selectEl.options).map(o => o.value);
+      if (knownOptions.includes(state.model)) {
+        selectEl.value = state.model;
+      } else {
+        selectEl.value = 'custom';
+        state.customModel = state.model;
+      }
+      document.getElementById('custom-model-input').value = state.customModel || '';
+      handleModelSelectChange(false);
+
       document.getElementById('color-primary').value = state.primaryColor;
       document.getElementById('color-accent').value = state.accentColor;
       document.getElementById('color-bg').value = state.bgColor;
@@ -464,6 +548,7 @@
       document.getElementById('offset-slider').value = state.syncOffset;
       document.getElementById('offset-label').textContent = `${state.syncOffset.toFixed(1)}s`;
       updateApiBadge();
+      persistSettings();
     }
 
     function persistSettings() {
@@ -471,6 +556,7 @@
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
           apiKey: state.apiKey,
           model: state.model,
+          customModel: state.customModel,
           primaryColor: state.primaryColor,
           accentColor: state.accentColor,
           bgColor: state.bgColor,
@@ -491,16 +577,16 @@
       toast.className = 'fixed top-4 left-1/2 -translate-x-1/2 z-50 max-w-[92vw] sm:max-w-md px-4 py-3 rounded-xl border text-xs sm:text-sm font-medium shadow-2xl backdrop-blur-md transition-all duration-300 flex items-center gap-2.5';
 
       if (type === 'success') {
-        toast.classList.add('bg-emerald-950/90', 'border-emerald-500/50', 'text-emerald-200');
+        toast.classList.add('bg-emerald-950/95', 'border-emerald-500/50', 'text-emerald-200');
         icon.textContent = '✅';
       } else if (type === 'error') {
-        toast.classList.add('bg-rose-950/90', 'border-rose-500/50', 'text-rose-200');
+        toast.classList.add('bg-rose-950/95', 'border-rose-500/50', 'text-rose-200');
         icon.textContent = '❌';
       } else if (type === 'warn') {
-        toast.classList.add('bg-amber-950/90', 'border-amber-500/50', 'text-amber-200');
+        toast.classList.add('bg-amber-950/95', 'border-amber-500/50', 'text-amber-200');
         icon.textContent = '⚠️';
       } else {
-        toast.classList.add('bg-slate-900/90', 'border-cyan-500/40', 'text-cyan-100');
+        toast.classList.add('bg-slate-900/95', 'border-cyan-500/40', 'text-cyan-100');
         icon.textContent = '✨';
       }
 
@@ -510,30 +596,57 @@
       clearTimeout(window._toastTimer);
       window._toastTimer = setTimeout(() => {
         toast.classList.add('hidden');
-      }, 4500);
+      }, 5000);
     }
 
     // ==========================================
-    // API KEY MANAGEMENT (AQxxx & AIzaSy)
+    // API KEY & MODEL MANAGEMENT (ANTI-GAGAL)
     // ==========================================
     function cleanApiKey(raw) {
       return (raw || '').trim().replace(/^["']|["']$/g, '').replace(/\s+/g, '');
     }
 
+    function handleModelSelectChange(shouldPersist = true) {
+      const val = document.getElementById('model-select').value;
+      const box = document.getElementById('custom-model-box');
+      if (val === 'custom') {
+        box.classList.remove('hidden');
+        box.classList.add('flex');
+      } else {
+        box.classList.add('hidden');
+        box.classList.remove('flex');
+        state.model = val;
+      }
+      if (shouldPersist) persistSettings();
+    }
+
+    function getActiveModelName() {
+      const sel = document.getElementById('model-select').value;
+      if (sel === 'custom') {
+        const typed = (document.getElementById('custom-model-input').value || '').trim().replace(/^models\//i, '');
+        return typed || DEFAULT_MODEL;
+      }
+      return (sel || DEFAULT_MODEL).replace(/^models\//i, '');
+    }
+
     function saveApiKey() {
       const cleaned = cleanApiKey(document.getElementById('api-key-input').value);
-      const model = document.getElementById('model-select').value;
+      const sel = document.getElementById('model-select').value;
+      const customTyped = (document.getElementById('custom-model-input').value || '').trim().replace(/^models\//i, '');
+
       document.getElementById('api-key-input').value = cleaned;
       state.apiKey = cleaned;
-      state.model = model;
+      state.model = sel === 'custom' ? (customTyped || DEFAULT_MODEL) : sel;
+      state.customModel = customTyped;
+
       persistSettings();
       updateApiBadge();
 
       if (!cleaned) {
         showToast('API Key dikosongkan.', 'warn');
       } else {
-        const prefix = cleaned.startsWith('AQ.') ? 'Format AQ.xxx' : (cleaned.startsWith('AIza') ? 'Format AIzaSy' : 'Custom Key');
-        showToast(`API Key (${prefix}) tersimpan aman di browser!`, 'success');
+        const prefix = cleaned.startsWith('AQ.') ? 'AQ.xxx' : (cleaned.startsWith('AIza') ? 'AIzaSy' : 'Key');
+        showToast(`Tersimpan! (${prefix} • Model: ${getActiveModelName()})`, 'success');
       }
     }
 
@@ -602,13 +715,14 @@
     }
 
     // ==========================================
-    // BACKUP & RESTORE SETTINGS (OPTION B)
+    // BACKUP & RESTORE SETTINGS (HP <-> LAPTOP)
     // ==========================================
     function copyBackupToken() {
       const payload = {
-        v: 2,
+        v: 3,
         apiKey: state.apiKey,
-        model: state.model,
+        model: getActiveModelName(),
+        customModel: state.customModel,
         primaryColor: state.primaryColor,
         accentColor: state.accentColor,
         bgColor: state.bgColor,
@@ -617,7 +731,7 @@
       const token = 'ASIX_' + btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(token).then(() => {
-          showToast('Kode Backup Setting berhasil disalin! Paste di HP/Laptop lain.', 'success');
+          showToast('Kode Backup Setting disalin! Paste di HP/Laptop lain.', 'success');
         }).catch(() => {
           prompt('Salin kode backup di bawah ini:', token);
         });
@@ -642,7 +756,8 @@
         const jsonStr = decodeURIComponent(escape(atob(raw.slice(5))));
         const data = JSON.parse(jsonStr);
         if (data.apiKey !== undefined) state.apiKey = cleanApiKey(data.apiKey);
-        if (data.model) state.model = data.model;
+        if (data.model) state.model = data.model === 'gemini-2.5-pro' ? DEFAULT_MODEL : data.model;
+        if (data.customModel !== undefined) state.customModel = data.customModel;
         if (data.primaryColor) state.primaryColor = data.primaryColor;
         if (data.accentColor) state.accentColor = data.accentColor;
         if (data.bgColor) state.bgColor = data.bgColor;
@@ -653,7 +768,7 @@
         updateThemeUI();
         document.getElementById('restore-input').value = '';
         toggleRestoreBox();
-        showToast('Setting API Key & warna custom berhasil dipulihkan!', 'success');
+        showToast('Setting API Key, model & warna custom berhasil dipulihkan!', 'success');
       } catch (e) {
         showToast('Gagal membaca kode backup. Pastikan seluruh teks tersalin utuh.', 'error');
       }
@@ -689,16 +804,15 @@
         updatePlayButton();
       };
 
-      // Decode audio buffer in background for fast offline MP4 rendering & accurate spectrum
       try {
         const arrayBuf = await file.arrayBuffer();
         const tempCtx = new (window.AudioContext || window.webkitAudioContext)();
         state.audioBuffer = await tempCtx.decodeAudioData(arrayBuf);
         await tempCtx.close();
-        showToast('MP3 berhasil dimuat! Klik "Auto-Transkrip Lirik" untuk membuat lirik otomatis.', 'success');
+        showToast('Audio siap! Klik "Auto-Transkrip Lirik" untuk ekstraksi lirik otomatis.', 'success');
       } catch (err) {
         console.warn('Decode audio warning:', err);
-        showToast('MP3 dimuat untuk pemutaran.', 'info');
+        showToast('Audio dimuat untuk pemutaran.', 'info');
       }
     }
 
@@ -762,11 +876,78 @@
     });
 
     // ==========================================
-    // GEMINI AUTO-TRANSCRIBE (SUPPORTS AQxxx HEADER)
+    // GEMINI AUTO-TRANSCRIBE (ANTI-GAGAL + FALLBACK)
     // ==========================================
+    function detectCleanAudioMime(file) {
+      const name = (file.name || '').toLowerCase();
+      if (name.endsWith('.mp3')) return 'audio/mpeg';
+      if (name.endsWith('.wav')) return 'audio/wav';
+      if (name.endsWith('.m4a') || name.endsWith('.mp4')) return 'audio/mp4';
+      if (name.endsWith('.ogg')) return 'audio/ogg';
+      if (name.endsWith('.flac')) return 'audio/flac';
+      if (file.type && file.type.startsWith('audio/')) {
+        return file.type === 'audio/mp3' ? 'audio/mpeg' : file.type;
+      }
+      return 'audio/mpeg';
+    }
+
+    async function callGeminiTranscribe(apiKey, modelName, mimeType, base64Audio) {
+      const promptText = [
+        'Transkripsikan seluruh lirik lagu yang dinyanyikan dalam audio ini secara akurat baris demi baris.',
+        'Format WAJIB setiap baris: [mm:ss] Teks lirik',
+        'Contoh format:',
+        '[00:04] Kau pungkiri dari semua pertanyaanku',
+        '[00:10] Mestinya ku marah malah ku terlihat bersalah',
+        'Aturan ketat:',
+        '1. Gunakan waktu mulai [mm:ss] tepat saat setiap baris vokal masuk.',
+        '2. Jangan tulis kata pengantar, judul, nomor urut, markdown, atau penutup.',
+        '3. Hanya keluarkan daftar baris [mm:ss] lirik.'
+      ].join('\n');
+
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelName)}:generateContent`;
+
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-goog-api-key': apiKey
+        },
+        body: JSON.stringify({
+          contents: [{
+            parts: [
+              { text: promptText },
+              {
+                inlineData: {
+                  mimeType: mimeType,
+                  data: base64Audio
+                }
+              }
+            ]
+          }],
+          generationConfig: {
+            temperature: 0.2
+          }
+        })
+      });
+
+      const data = await response.json();
+      if (!response.ok) {
+        const errMsg = data?.error?.message || `HTTP ${response.status}`;
+        const err = new Error(errMsg);
+        err.status = response.status;
+        throw err;
+      }
+
+      const rawLyrics = data?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('\n').trim();
+      if (!rawLyrics) {
+        throw new Error('Model tidak mengembalikan teks lirik. Coba ulangi.');
+      }
+      return rawLyrics;
+    }
+
     async function autoTranscribeLyrics() {
       const apiKey = cleanApiKey(document.getElementById('api-key-input').value || state.apiKey);
-      const model = document.getElementById('model-select').value || state.model;
+      const chosenModel = getActiveModelName();
 
       if (!apiKey) {
         showToast('Masukkan Gemini API Key terlebih dahulu di bagian 2!', 'warn');
@@ -786,66 +967,29 @@
       const btnText = document.getElementById('transcribe-btn-text');
       btn.disabled = true;
       btn.classList.add('opacity-70', 'cursor-not-allowed');
-      btnText.textContent = 'Mendengarkan & Menulis Lirik...';
+      btnText.textContent = `Mendengarkan via ${chosenModel}...`;
 
       try {
         const base64Audio = await fileToBase64(state.audioFile);
-        const mimeType = state.audioFile.type && state.audioFile.type.startsWith('audio/')
-          ? state.audioFile.type
-          : 'audio/mp3';
+        const mimeType = detectCleanAudioMime(state.audioFile);
 
-        const promptText = [
-          'Transkripsikan seluruh lirik lagu yang dinyanyikan dalam audio ini secara akurat baris demi baris.',
-          'Format WAJIB setiap baris: [mm:ss] Teks lirik',
-          'Contoh format:',
-          '[00:04] Kau pungkiri dari semua pertanyaanku',
-          '[00:10] Mestinya ku marah malah ku terlihat bersalah',
-          'Aturan ketat:',
-          '1. Gunakan waktu mulai [mm:ss] tepat saat setiap baris vokal masuk.',
-          '2. Jangan tulis kata pengantar, judul, nomor urut, markdown, atau penutup.',
-          '3. Hanya keluarkan daftar baris [mm:ss] lirik.'
-        ].join('\n');
-
-        // Send API key via x-goog-api-key header (works for both AQ.Ab8RN6... and AIzaSy...)
-        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
-
-        const response = await fetch(endpoint, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'x-goog-api-key': apiKey
-          },
-          body: JSON.stringify({
-            contents: [{
-              parts: [
-                { text: promptText },
-                {
-                  inlineData: {
-                    mimeType: mimeType,
-                    data: base64Audio
-                  }
-                }
-              ]
-            }],
-            generationConfig: {
-              temperature: 0.2
-            }
-          })
-        });
-
-        const data = await response.json();
-
-        if (!response.ok) {
-          const errMsg = data?.error?.message || `HTTP ${response.status}`;
-          throw new Error(errMsg);
+        let rawLyrics = null;
+        try {
+          rawLyrics = await callGeminiTranscribe(apiKey, chosenModel, mimeType, base64Audio);
+        } catch (firstErr) {
+          // Auto-fallback to gemini-3.8-flash if chosen model is unavailable/deprecated
+          const isModelIssue = firstErr.status === 404 ||
+                               /no longer available|not found|not supported/i.test(firstErr.message);
+          if (isModelIssue && chosenModel !== DEFAULT_MODEL) {
+            btnText.textContent = `Auto-Fallback ke ${DEFAULT_MODEL}...`;
+            rawLyrics = await callGeminiTranscribe(apiKey, DEFAULT_MODEL, mimeType, base64Audio);
+            document.getElementById('model-select').value = DEFAULT_MODEL;
+            handleModelSelectChange(true);
+          } else {
+            throw firstErr;
+          }
         }
 
-        const rawLyrics = data?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('\n').trim();
-        if (!rawLyrics) {
-          throw new Error('Model tidak mengembalikan teks lirik. Coba ulangi.');
-        }
-
-        // Clean potential markdown fences
         const cleanedLyrics = rawLyrics
           .replace(/```[a-z]*\n?/gi, '')
           .replace(/```/g, '')
@@ -945,16 +1089,13 @@
       if (state.hasAudioFile && analyser && isPlaying) {
         analyser.getByteFrequencyData(freqData);
         for (let i = 0; i < barCount; i++) {
-          // Symmetric mirror mapping from center for energetic visual balance
           const distFromCenter = Math.abs(i - (barCount - 1) / 2) / ((barCount - 1) / 2);
           const binIndex = Math.min(freqData.length - 1, Math.floor(Math.pow(distFromCenter, 1.35) * 75));
           const rawVal = freqData[binIndex] / 255;
-          // Boost sensitivity for punchier movement
           const boosted = Math.min(1, Math.pow(rawVal, 0.78) * 1.25);
           values[i] = Math.max(0.05, boosted);
         }
       } else if (isPlaying) {
-        // Energetic rhythmic simulation when previewing without audio file
         for (let i = 0; i < barCount; i++) {
           const distFromCenter = Math.abs(i - (barCount - 1) / 2) / ((barCount - 1) / 2);
           const beat = Math.pow(Math.abs(Math.sin(currentTime * 4.2)), 2.2);
@@ -965,7 +1106,6 @@
         }
       }
 
-      // Smooth interpolation + peak caps
       for (let i = 0; i < barCount; i++) {
         smoothBars[i] += (values[i] - smoothBars[i]) * 0.38;
         if (smoothBars[i] >= peakCaps[i]) {
@@ -1114,7 +1254,7 @@
       ]);
       cursorY += 44;
 
-      // 5. Lyrics Viewport (Clipped Area)
+      // 5. Lyrics Viewport
       const lyricsTopY = cursorY;
       const lyricsBottomY = topY + boxH - 255;
       const lyricsViewportH = lyricsBottomY - lyricsTopY;
@@ -1136,7 +1276,6 @@
         }
       }
 
-      // Check if in instrumental break (more than 7.5s since active line started and next line is still > 2s away)
       let isInstrumental = false;
       if (activeIdx >= 0 && activeIdx < lyrics.length - 1) {
         const elapsedSinceLine = effectiveTime - lyrics[activeIdx].time;
@@ -1163,7 +1302,6 @@
         const isPast = idx < activeIdx || (idx === activeIdx && isInstrumental);
         const lineNumStr = String(idx + 4).padStart(2, '0');
 
-        // Line Number
         ctx.font = '500 18px "Fira Code", monospace';
         ctx.textAlign = 'right';
         ctx.fillStyle = isCurrent ? primary : 'rgba(100, 116, 139, 0.55)';
@@ -1171,7 +1309,6 @@
         ctx.textAlign = 'left';
 
         if (isCurrent) {
-          // Glowing Active Row Card
           roundRect(ctx, padX + 64, rowY - 6, boxW - 86, 86, 14);
           ctx.fillStyle = hexToRgba(primary, 0.13);
           ctx.fill();
@@ -1179,12 +1316,10 @@
           ctx.strokeStyle = hexToRgba(primary, 0.65);
           ctx.stroke();
 
-          // Left Accent Bar
           roundRect(ctx, padX + 64, rowY + 6, 5, 62, 3);
           ctx.fillStyle = primary;
           ctx.fill();
 
-          // Typewriter character reveal
           const nextTime = idx < lyrics.length - 1 ? lyrics[idx + 1].time : item.time + 5.5;
           const lineSpan = Math.max(1.4, Math.min(4.2, (nextTime - item.time) * 0.72));
           const progress = Math.max(0, Math.min(1, (effectiveTime - item.time) / lineSpan));
@@ -1203,7 +1338,6 @@
             const lineY = rowY + 26 + wIdx * 34;
             ctx.fillText(wLine, codeX, lineY);
 
-            // Blinking neon cursor at end of last visible line
             if (wIdx === wrapped.length - 1) {
               const blink = Math.floor(animClock * 3.5) % 2 === 0;
               if (blink) {
@@ -1216,7 +1350,6 @@
           });
           ctx.restore();
         } else {
-          // Inactive / Upcoming / Past Line
           ctx.font = '500 22px "Fira Code", monospace';
           const wrapped = wrapTextLines(ctx, item.text, maxTextWidth, 2);
           ctx.fillStyle = isPast ? 'rgba(148, 163, 184, 0.35)' : 'rgba(203, 213, 225, 0.62)';
@@ -1226,7 +1359,6 @@
         }
       });
 
-      // Instrumental Interlude Banner if active
       if (isInstrumental) {
         const pulse = 0.65 + 0.35 * Math.sin(animClock * 5);
         const instY = lyricsBottomY - 46;
@@ -1281,7 +1413,6 @@
         const bx = specBoxX + innerPad + i * slotW + (slotW - barW) / 2;
         const by = baseLineY - bHeight;
 
-        // Multi-color Rainbow Neon Hue across bars + time shimmer
         const hue = (hueShift + (i / barCount) * 320) % 360;
         const barColorTop = `hsl(${hue}, 100%, 62%)`;
         const barColorBot = `hsl(${(hue + 35) % 360}, 95%, 45%)`;
@@ -1297,7 +1428,6 @@
         ctx.fillStyle = grad;
         ctx.fill();
 
-        // Floating Peak Cap Dot
         const capY = baseLineY - Math.max(8, capVal * maxBarH) - 5;
         ctx.fillStyle = '#ffffff';
         roundRect(ctx, bx, capY, barW, 3.5, 2);
@@ -1381,7 +1511,7 @@
     }
 
     // ==========================================
-    // TIKTOK-READY MP4 EXPORTER (H.264 + AAC)
+    // TIKTOK-READY MP4 EXPORTER (WITH ANTI-GAGAL FALLBACK)
     // ==========================================
     async function exportTikTokMP4() {
       if (state.isRendering) return;
@@ -1391,22 +1521,15 @@
         return;
       }
 
-      // Pause live preview if playing
       if (!audioEl.paused) {
         audioEl.pause();
         state.isPlaying = false;
         updatePlayButton();
       }
 
-      // Check WebCodecs + Mp4Muxer availability
       const supportsWebCodecs = typeof VideoEncoder !== 'undefined' &&
                                 typeof AudioEncoder !== 'undefined' &&
                                 typeof Mp4Muxer !== 'undefined';
-
-      if (!supportsWebCodecs) {
-        showToast('Browser ini tidak mendukung WebCodecs MP4. Gunakan Google Chrome terbaru.', 'error');
-        return;
-      }
 
       state.isRendering = true;
       const exportBtn = document.getElementById('export-btn');
@@ -1423,179 +1546,19 @@
       progBox.classList.add('flex');
 
       try {
-        const audioBuffer = state.audioBuffer;
-        const duration = audioBuffer.duration;
-        const fps = 30;
-        const totalFrames = Math.ceil(duration * fps);
-        const width = 720;
-        const height = 1280;
-
-        // Find supported H.264 codec profile for 720x1280 @ 30fps
-        const candidateCodecs = ['avc1.4d0028', 'avc1.420028', 'avc1.640028', 'avc1.42001f'];
-        let selectedVideoCodec = null;
-        for (const c of candidateCodecs) {
-          const check = await VideoEncoder.isConfigSupported({
-            codec: c,
-            width,
-            height,
-            bitrate: 3_500_000,
-            framerate: fps
-          });
-          if (check.supported) {
-            selectedVideoCodec = c;
-            break;
-          }
+        if (supportsWebCodecs) {
+          await renderWithWebCodecs(progStatus, progPercent, progBar);
+        } else {
+          await renderWithRealtimeFallback(progStatus, progPercent, progBar);
         }
-
-        if (!selectedVideoCodec) {
-          throw new Error('Perangkat tidak mendukung encoding H.264 720x1280.');
-        }
-
-        const sampleRate = audioBuffer.sampleRate;
-        const audioCheck = await AudioEncoder.isConfigSupported({
-          codec: 'mp4a.40.2',
-          sampleRate,
-          numberOfChannels: 2,
-          bitrate: 128_000
-        });
-
-        if (!audioCheck.supported) {
-          throw new Error('Perangkat tidak mendukung encoding audio AAC.');
-        }
-
-        const muxer = new Mp4Muxer.Muxer({
-          target: new Mp4Muxer.ArrayBufferTarget(),
-          video: {
-            codec: 'avc',
-            width,
-            height
-          },
-          audio: {
-            codec: 'aac',
-            numberOfChannels: 2,
-            sampleRate
-          },
-          fastStart: 'in-memory'
-        });
-
-        let encoderError = null;
-
-        const videoEncoder = new VideoEncoder({
-          output: (chunk, meta) => muxer.addVideoChunk(chunk, meta),
-          error: (e) => { encoderError = e; }
-        });
-
-        videoEncoder.configure({
-          codec: selectedVideoCodec,
-          width,
-          height,
-          bitrate: 3_500_000,
-          framerate: fps
-        });
-
-        const audioEncoder = new AudioEncoder({
-          output: (chunk, meta) => muxer.addAudioChunk(chunk, meta),
-          error: (e) => { encoderError = e; }
-        });
-
-        audioEncoder.configure({
-          codec: 'mp4a.40.2',
-          sampleRate,
-          numberOfChannels: 2,
-          bitrate: 128_000
-        });
-
-        // 1. Encode Audio Track (Stereo Planar Float32)
-        progStatus.textContent = 'Meng-encode audio AAC...';
-        const leftChan = audioBuffer.getChannelData(0);
-        const rightChan = audioBuffer.numberOfChannels > 1 ? audioBuffer.getChannelData(1) : leftChan;
-        const totalSamples = audioBuffer.length;
-        const chunkSamples = 1024;
-
-        for (let offset = 0; offset < totalSamples; offset += chunkSamples) {
-          if (encoderError) throw encoderError;
-          const len = Math.min(chunkSamples, totalSamples - offset);
-          const planar = new Float32Array(len * 2);
-          planar.set(leftChan.subarray(offset, offset + len), 0);
-          planar.set(rightChan.subarray(offset, offset + len), len);
-
-          const timestampUs = Math.round((offset / sampleRate) * 1_000_000);
-          const audioData = new AudioData({
-            format: 'f32-planar',
-            sampleRate,
-            numberOfFrames: len,
-            numberOfChannels: 2,
-            timestamp: timestampUs,
-            data: planar
-          });
-
-          audioEncoder.encode(audioData);
-          audioData.close();
-
-          if (offset % (chunkSamples * 200) === 0) {
-            await new Promise(r => setTimeout(r, 0));
-          }
-        }
-        await audioEncoder.flush();
-
-        // 2. Encode Video Frames (Offline Waveform FFT + 720x1280 H.264)
-        progStatus.textContent = 'Merender frame video H.264...';
-        const offlineBars = new Array(48).fill(0.05);
-        const offlineCaps = new Array(48).fill(0.05);
-
-        for (let frameIdx = 0; frameIdx < totalFrames; frameIdx++) {
-          if (encoderError) throw encoderError;
-
-          const currentTime = frameIdx / fps;
-          const spec = computeOfflineSpectrum(leftChan, rightChan, sampleRate, currentTime, offlineBars, offlineCaps);
-
-          drawFrame(currentTime, duration, spec, currentTime);
-
-          const timestampUs = Math.round((frameIdx / fps) * 1_000_000);
-          const durationUs = Math.round(1_000_000 / fps);
-          const videoFrame = new VideoFrame(canvas, {
-            timestamp: timestampUs,
-            duration: durationUs
-          });
-
-          const isKeyFrame = frameIdx % (fps * 2) === 0;
-          videoEncoder.encode(videoFrame, { keyFrame: isKeyFrame });
-          videoFrame.close();
-
-          // Backpressure & UI progress update
-          if (videoEncoder.encodeQueueSize > 8) {
-            await videoEncoder.flush();
-          }
-
-          if (frameIdx % 6 === 0 || frameIdx === totalFrames - 1) {
-            const pct = Math.round(((frameIdx + 1) / totalFrames) * 100);
-            progPercent.textContent = `${pct}%`;
-            progBar.style.width = `${pct}%`;
-            progStatus.textContent = `Render frame ${frameIdx + 1}/${totalFrames}...`;
-            await new Promise(r => setTimeout(r, 0));
-          }
-        }
-
-        progStatus.textContent = 'Menyusun file MP4...';
-        await videoEncoder.flush();
-        muxer.finalize();
-
-        const mp4Buffer = muxer.target.buffer;
-        const blob = new Blob([mp4Buffer], { type: 'video/mp4' });
-        const url = URL.createObjectURL(blob);
-
-        const safeName = (state.songTitle || 'asix-lirik').replace(/[^a-zA-Z0-9_-]/g, '_');
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `${safeName}_tiktok_9x16.mp4`;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-
-        showToast('Video MP4 (H.264 + AAC) siap & langsung kompatibel upload ke TikTok!', 'success');
       } catch (err) {
-        console.error('Export MP4 error:', err);
-        showToast(`Gagal render MP4: ${err.message}`, 'error');
+        console.warn('Primary WebCodecs render error, trying fallback:', err);
+        try {
+          await renderWithRealtimeFallback(progStatus, progPercent, progBar);
+        } catch (fallbackErr) {
+          console.error('Export MP4 error:', fallbackErr);
+          showToast(`Gagal render video: ${fallbackErr.message}`, 'error');
+        }
       } finally {
         state.isRendering = false;
         exportBtn.disabled = false;
@@ -1609,6 +1572,245 @@
       }
     }
 
+    async function renderWithWebCodecs(progStatus, progPercent, progBar) {
+      const audioBuffer = state.audioBuffer;
+      const duration = audioBuffer.duration;
+      const fps = 30;
+      const totalFrames = Math.ceil(duration * fps);
+      const width = 720;
+      const height = 1280;
+
+      const candidateCodecs = ['avc1.4d0028', 'avc1.420028', 'avc1.640028', 'avc1.42001f'];
+      let selectedVideoCodec = null;
+      for (const c of candidateCodecs) {
+        const check = await VideoEncoder.isConfigSupported({
+          codec: c,
+          width,
+          height,
+          bitrate: 3_500_000,
+          framerate: fps
+        });
+        if (check.supported) {
+          selectedVideoCodec = c;
+          break;
+        }
+      }
+
+      if (!selectedVideoCodec) {
+        throw new Error('Codec H.264 tidak tersedia di browser ini.');
+      }
+
+      const sampleRate = audioBuffer.sampleRate;
+      const audioCheck = await AudioEncoder.isConfigSupported({
+        codec: 'mp4a.40.2',
+        sampleRate,
+        numberOfChannels: 2,
+        bitrate: 128_000
+      });
+
+      if (!audioCheck.supported) {
+        throw new Error('Codec AAC tidak tersedia di browser ini.');
+      }
+
+      const muxer = new Mp4Muxer.Muxer({
+        target: new Mp4Muxer.ArrayBufferTarget(),
+        video: { codec: 'avc', width, height },
+        audio: { codec: 'aac', numberOfChannels: 2, sampleRate },
+        fastStart: 'in-memory'
+      });
+
+      let encoderError = null;
+      const videoEncoder = new VideoEncoder({
+        output: (chunk, meta) => muxer.addVideoChunk(chunk, meta),
+        error: (e) => { encoderError = e; }
+      });
+
+      videoEncoder.configure({
+        codec: selectedVideoCodec,
+        width,
+        height,
+        bitrate: 3_500_000,
+        framerate: fps
+      });
+
+      const audioEncoder = new AudioEncoder({
+        output: (chunk, meta) => muxer.addAudioChunk(chunk, meta),
+        error: (e) => { encoderError = e; }
+      });
+
+      audioEncoder.configure({
+        codec: 'mp4a.40.2',
+        sampleRate,
+        numberOfChannels: 2,
+        bitrate: 128_000
+      });
+
+      // 1. Encode Audio Track
+      progStatus.textContent = 'Meng-encode audio AAC...';
+      const leftChan = audioBuffer.getChannelData(0);
+      const rightChan = audioBuffer.numberOfChannels > 1 ? audioBuffer.getChannelData(1) : leftChan;
+      const totalSamples = audioBuffer.length;
+      const chunkSamples = 1024;
+
+      for (let offset = 0; offset < totalSamples; offset += chunkSamples) {
+        if (encoderError) throw encoderError;
+        const len = Math.min(chunkSamples, totalSamples - offset);
+        const planar = new Float32Array(len * 2);
+        planar.set(leftChan.subarray(offset, offset + len), 0);
+        planar.set(rightChan.subarray(offset, offset + len), len);
+
+        const timestampUs = Math.round((offset / sampleRate) * 1_000_000);
+        const audioData = new AudioData({
+          format: 'f32-planar',
+          sampleRate,
+          numberOfFrames: len,
+          numberOfChannels: 2,
+          timestamp: timestampUs,
+          data: planar
+        });
+
+        audioEncoder.encode(audioData);
+        audioData.close();
+
+        if (offset % (chunkSamples * 200) === 0) {
+          await new Promise(r => setTimeout(r, 0));
+        }
+      }
+      await audioEncoder.flush();
+
+      // 2. Encode Video Frames
+      progStatus.textContent = 'Merender frame video H.264...';
+      const offlineBars = new Array(48).fill(0.05);
+      const offlineCaps = new Array(48).fill(0.05);
+
+      for (let frameIdx = 0; frameIdx < totalFrames; frameIdx++) {
+        if (encoderError) throw encoderError;
+
+        const currentTime = frameIdx / fps;
+        const spec = computeOfflineSpectrum(leftChan, rightChan, sampleRate, currentTime, offlineBars, offlineCaps);
+
+        drawFrame(currentTime, duration, spec, currentTime);
+
+        const timestampUs = Math.round((frameIdx / fps) * 1_000_000);
+        const durationUs = Math.round(1_000_000 / fps);
+        const videoFrame = new VideoFrame(canvas, {
+          timestamp: timestampUs,
+          duration: durationUs
+        });
+
+        const isKeyFrame = frameIdx % (fps * 2) === 0;
+        videoEncoder.encode(videoFrame, { keyFrame: isKeyFrame });
+        videoFrame.close();
+
+        if (videoEncoder.encodeQueueSize > 8) {
+          await videoEncoder.flush();
+        }
+
+        if (frameIdx % 6 === 0 || frameIdx === totalFrames - 1) {
+          const pct = Math.round(((frameIdx + 1) / totalFrames) * 100);
+          progPercent.textContent = `${pct}%`;
+          progBar.style.width = `${pct}%`;
+          progStatus.textContent = `Render frame ${frameIdx + 1}/${totalFrames}...`;
+          await new Promise(r => setTimeout(r, 0));
+        }
+      }
+
+      progStatus.textContent = 'Menyusun file MP4...';
+      await videoEncoder.flush();
+      muxer.finalize();
+
+      const mp4Buffer = muxer.target.buffer;
+      const blob = new Blob([mp4Buffer], { type: 'video/mp4' });
+      triggerFileDownload(blob, 'mp4');
+      showToast('Video MP4 (H.264 + AAC) siap & langsung kompatibel upload ke TikTok!', 'success');
+    }
+
+    async function renderWithRealtimeFallback(progStatus, progPercent, progBar) {
+      progStatus.textContent = 'Mode Kompatibilitas Real-Time...';
+      ensureLiveAudioGraph();
+
+      const dest = audioCtx.createMediaStreamDestination();
+      sourceNode.connect(dest);
+
+      const canvasStream = canvas.captureStream(30);
+      const combinedStream = new MediaStream([
+        ...canvasStream.getVideoTracks(),
+        ...dest.stream.getAudioTracks()
+      ]);
+
+      const mimeCandidates = [
+        'video/mp4;codecs=avc1,mp4a.40.2',
+        'video/mp4',
+        'video/webm;codecs=vp9,opus',
+        'video/webm'
+      ];
+      let chosenMime = '';
+      for (const m of mimeCandidates) {
+        if (typeof MediaRecorder !== 'undefined' && MediaRecorder.isTypeSupported(m)) {
+          chosenMime = m;
+          break;
+        }
+      }
+
+      const recorder = chosenMime
+        ? new MediaRecorder(combinedStream, { mimeType: chosenMime, videoBitsPerSecond: 3_500_000 })
+        : new MediaRecorder(combinedStream);
+
+      const chunks = [];
+      recorder.ondataavailable = (e) => {
+        if (e.data && e.data.size > 0) chunks.push(e.data);
+      };
+
+      const donePromise = new Promise((resolve) => {
+        recorder.onstop = resolve;
+      });
+
+      audioEl.currentTime = 0;
+      recorder.start(250);
+      await audioEl.play();
+
+      const duration = audioEl.duration || 30;
+      await new Promise((resolve) => {
+        const tick = () => {
+          const cur = audioEl.currentTime || 0;
+          const pct = Math.min(100, Math.round((cur / duration) * 100));
+          progPercent.textContent = `${pct}%`;
+          progBar.style.width = `${pct}%`;
+          progStatus.textContent = `Merekam real-time ${formatTime(cur)} / ${formatTime(duration)}...`;
+
+          const spec = computeLiveSpectrum(cur, true);
+          drawFrame(cur, duration, spec, cur);
+
+          if (audioEl.ended || audioEl.paused) {
+            resolve();
+          } else {
+            requestAnimationFrame(tick);
+          }
+        };
+        requestAnimationFrame(tick);
+      });
+
+      recorder.stop();
+      await donePromise;
+      sourceNode.disconnect(dest);
+
+      const ext = chosenMime.includes('mp4') ? 'mp4' : 'webm';
+      const blob = new Blob(chunks, { type: chosenMime || 'video/mp4' });
+      triggerFileDownload(blob, ext);
+      showToast(`Video (${ext.toUpperCase()}) selesai dirender dan diunduh!`, 'success');
+    }
+
+    function triggerFileDownload(blob, ext) {
+      const url = URL.createObjectURL(blob);
+      const safeName = (state.songTitle || 'asix-lirik').replace(/[^a-zA-Z0-9_-]/g, '_');
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${safeName}_tiktok_9x16.${ext}`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
     function computeOfflineSpectrum(leftChan, rightChan, sampleRate, currentTime, barsArr, capsArr) {
       const barCount = 48;
       const centerSample = Math.floor(currentTime * sampleRate);
@@ -1616,7 +1818,6 @@
       const start = Math.max(0, centerSample - windowSize / 2);
       const end = Math.min(leftChan.length, start + windowSize);
 
-      // Compute multi-band energy directly from PCM samples for crisp beat response
       let rms = 0;
       let highDiff = 0;
       let prev = 0;
@@ -1739,7 +1940,6 @@
       return lines.length ? lines : [''];
     }
 
-    // Boot
     init();
   </script>
 </body>

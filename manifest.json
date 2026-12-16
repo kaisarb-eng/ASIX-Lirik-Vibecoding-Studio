@@ -1,0 +1,26 @@
+{
+  "id": "/",
+  "name": "ASIX Lirik Vibecoding Studio",
+  "short_name": "ASIX Lirik",
+  "description": "Studio Video Lirik Neon Coding 9:16 \u2022 TikTok MP4 Ready & Auto-Transkrip Gemini AI",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#050811",
+  "theme_color": "#070d19",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
