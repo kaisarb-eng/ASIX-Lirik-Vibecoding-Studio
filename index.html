@@ -2,329 +2,333 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ASIX Lirik Vibecoding Studio (AI Auto-Transkrip & 9:16 Render)</title>
-  <!-- Tailwind CSS -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ASIX Lirik Vibecoding Studio — TikTok 9:16 MP4</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: JetBrains Mono & Plus Jakarta Sans -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
-
+  <script src="https://cdn.jsdelivr.net/npm/mp4-muxer@5.1.3/build/mp4-muxer.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-outer: #04060c;
-      --bg-panel: #0a0f1d;
       --primary: #00f5d4;
-      --secondary: #ff2a85;
-      --primary-rgb: 0, 245, 212;
-      --secondary-rgb: 255, 42, 133;
+      --accent: #00bbf9;
+      --bg-canvas: #060b14;
     }
-
     * {
       box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
     }
-
     body {
-      margin: 0;
-      background-color: var(--bg-outer);
-      color: #f1f5f9;
       font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #050811;
+      color: #e2e8f0;
+      margin: 0;
+      padding: 0;
       overflow-x: hidden;
-      min-height: 100vh;
     }
-
-    .font-mono-code {
-      font-family: 'JetBrains Mono', monospace;
+    .font-code {
+      font-family: 'Fira Code', monospace;
     }
-
-    /* Responsive 9:16 Canvas Display Frame */
-    .canvas-wrapper {
-      aspect-ratio: 9 / 16;
-      height: min(86vh, 800px);
-      max-height: 94dvh;
-      width: auto;
-      max-width: 94vw;
-      border-radius: 20px;
-      overflow: hidden;
-      border: 1px solid rgba(var(--primary-rgb), 0.38);
-      box-shadow: 0 0 60px rgba(0, 0, 0, 0.92), 0 0 32px rgba(var(--primary-rgb), 0.18);
-      background: #070b14;
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.25s ease;
-    }
-
-    #render-canvas {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
-    /* Fullscreen Clean Screen-Record Mode (H) */
-    body.record-screen-mode {
-      overflow: hidden;
-      padding: 0 !important;
-      justify-content: center !important;
-      align-items: center !important;
-      background: #020308;
-    }
-
-    body.record-screen-mode #control-panel,
-    body.record-screen-mode #stage-footer-bar {
-      display: none !important;
-    }
-
-    body.record-screen-mode #stage-column {
-      width: 100vw;
-      height: 100dvh;
-      justify-content: center;
-      align-items: center;
-      padding: 8px;
-    }
-
-    body.record-screen-mode .canvas-wrapper {
-      height: min(96dvh, 920px);
-      max-height: 96dvh;
-    }
-
-    @media (max-width: 640px) {
-      .canvas-wrapper {
-        height: 74vh;
-        border-radius: 16px;
-      }
-    }
-
-    /* Custom Range Sliders */
-    input[type="range"] {
-      -webkit-appearance: none;
-      background: rgba(255, 255, 255, 0.12);
-      height: 6px;
-      border-radius: 999px;
-      outline: none;
-    }
-    input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      width: 15px;
-      height: 15px;
-      border-radius: 50%;
-      background: var(--primary);
-      box-shadow: 0 0 10px var(--primary);
-      cursor: pointer;
-      transition: transform 0.15s;
-    }
-    input[type="range"]::-webkit-slider-thumb:hover {
-      transform: scale(1.2);
-    }
-
-    /* Animations */
-    @keyframes recBlink {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.25; }
-    }
-    .rec-indicator {
-      animation: recBlink 1s infinite ease-in-out;
-    }
-
-    @keyframes spinSlow {
-      to { transform: rotate(360deg); }
-    }
-    .spinner {
-      animation: spinSlow 0.85s linear infinite;
-    }
-
-    /* Custom Scrollbar */
+    /* Custom scrollbar */
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
     }
+    ::-webkit-scrollbar-track {
+      background: #0b1120;
+    }
     ::-webkit-scrollbar-thumb {
-      background: rgba(var(--primary-rgb), 0.35);
+      background: #1e293b;
       border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #334155;
+    }
+    /* Color input styling */
+    input[type="color"] {
+      -webkit-appearance: none;
+      border: none;
+      width: 100%;
+      height: 36px;
+      border-radius: 8px;
+      cursor: pointer;
+      background: transparent;
+      padding: 0;
+    }
+    input[type="color"]::-webkit-color-swatch-wrapper {
+      padding: 0;
+    }
+    input[type="color"]::-webkit-color-swatch {
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 8px;
+    }
+    /* Clean Fullscreen Record Mode */
+    body.record-mode #control-panel,
+    body.record-mode #top-navbar {
+      display: none !important;
+    }
+    body.record-mode #preview-wrapper {
+      width: 100vw !important;
+      max-width: 100vw !important;
+      height: 100vh !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #000 !important;
+    }
+    body.record-mode #canvas-container {
+      height: 100vh !important;
+      max-height: 100vh !important;
+      width: auto !important;
+      border-radius: 0 !important;
+      border: none !important;
+      box-shadow: none !important;
+    }
+    body.record-mode #exit-record-btn {
+      display: flex !important;
     }
   </style>
 </head>
-<body class="flex flex-col lg:flex-row items-center lg:items-start justify-center min-h-screen p-3 sm:p-5 gap-6">
+<body class="min-h-screen flex flex-col">
 
-  <!-- Toast Notification Banner -->
-  <div id="toast-box" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2.5 px-4 py-2.5 rounded-xl bg-slate-900/95 border border-cyan-400/50 text-xs font-mono-code text-cyan-200 shadow-2xl backdrop-blur-md transition-all max-w-[92vw]">
-    <span id="toast-icon">✅</span>
-    <span id="toast-message">Pesan notifikasi</span>
-  </div>
-
-  <!-- Floating Exit Hint when in Clean Screen-Record Mode (H) -->
-  <button id="btn-exit-clean-mode"
-    class="hidden fixed bottom-4 right-4 z-50 px-3.5 py-2 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-slate-700/80 text-[11px] font-mono-code text-slate-300 backdrop-blur-md shadow-xl cursor-pointer transition-opacity opacity-35 hover:opacity-100">
-    Tekan [H] atau Klik untuk Tampilkan Panel
+  <!-- Exit Record Mode Floating Button -->
+  <button id="exit-record-btn" onclick="toggleRecordMode(false)"
+    class="hidden fixed top-4 right-4 z-50 bg-slate-900/80 hover:bg-slate-800 text-white text-xs font-semibold px-3 py-2 rounded-full border border-slate-700 backdrop-blur-md items-center gap-1.5 shadow-lg">
+    <span>✕ Keluar Mode Layar Penuh</span>
   </button>
 
-  <!-- =========================================================
-       LEFT COLUMN (DESKTOP): ASIX VIBECODING STUDIO CONTROL PANEL
-       ========================================================= -->
-  <aside id="control-panel" class="w-full max-w-xl bg-[#0a0f1d]/95 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-2xl backdrop-blur-xl flex flex-col gap-4 lg:max-h-[93vh] lg:overflow-y-auto">
-    
-    <!-- Studio Header -->
-    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
-      <div>
-        <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white flex items-center gap-2">
-          <span class="font-mono-code px-2 py-0.5 rounded-md text-xs bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">&lt;ASIX/&gt;</span>
-          <span>Lirik Vibecoding Studio</span>
-        </h1>
-        <p class="text-xs text-slate-400 mt-0.5">AI Auto-Transkrip MP3 + Render Video Lirik Vertikal 9:16 HD</p>
-      </div>
-      <span id="codec-badge" class="text-[11px] font-mono-code px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-cyan-300">
-        Export: Siap
-      </span>
-    </div>
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 hidden max-w-[92vw] sm:max-w-md px-4 py-3 rounded-xl border text-xs sm:text-sm font-medium shadow-2xl backdrop-blur-md transition-all duration-300 flex items-center gap-2.5">
+    <span id="toast-icon">ℹ️</span>
+    <span id="toast-msg" class="leading-snug">Notifikasi</span>
+  </div>
 
-    <!-- 1. PANEL PENGATURAN GEMINI API KEY (AMAN & LOKAL) -->
-    <section class="bg-slate-900/85 border border-slate-800 rounded-xl p-3.5 flex flex-col gap-2.5">
-      <div class="flex items-center justify-between gap-2">
-        <div class="flex items-center gap-2">
-          <span class="text-xs font-bold text-slate-200">1. Gemini API Key (Lokal & Aman)</span>
+  <!-- Top Navbar -->
+  <header id="top-navbar" class="sticky top-0 z-30 bg-[#070d19]/90 backdrop-blur-md border-b border-slate-800/80 px-4 py-3">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-400 via-blue-500 to-purple-600 flex items-center justify-center font-code font-bold text-slate-950 text-sm shadow-lg shadow-cyan-500/20">
+          &lt;/&gt;
         </div>
-        <span id="api-status-badge" class="text-[11px] font-mono-code px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30">
-          ● Belum diisi
-        </span>
+        <div>
+          <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-white flex items-center gap-1.5">
+            ASIX Lirik Vibecoding
+            <span class="text-[10px] font-code px-1.5 py-0.5 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">v2.5</span>
+          </h1>
+          <p class="text-[11px] text-slate-400 hidden sm:block">Studio Video Lirik Neon 9:16 • TikTok MP4 Ready (HP & Laptop)</p>
+        </div>
       </div>
 
-      <div class="flex flex-col sm:flex-row gap-2">
-        <!-- Password Input + Show/Hide Toggle -->
-        <div class="relative flex-1">
-          <input id="input-api-key" type="password" placeholder="Tempel Gemini API Key (AIzaSy...)" autocomplete="off"
-            class="w-full bg-slate-950 border border-slate-700 rounded-xl pl-3 pr-10 py-2 text-xs font-mono-code text-slate-100 focus:outline-none focus:border-cyan-400" />
-          <button id="btn-toggle-key" type="button" title="Tampilkan / Sembunyikan API Key"
-            class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-cyan-300 cursor-pointer p-1">
-            <!-- Eye Icon -->
-            <svg id="icon-eye-open" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-              <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-            </svg>
-            <svg id="icon-eye-closed" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
-            </svg>
+      <div class="flex items-center gap-2">
+        <span class="text-[11px] font-code px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-300 border border-emerald-500/30">
+          MP4 720×1280
+        </span>
+        <button onclick="toggleRecordMode(true)" title="Mode Layar Penuh (Shortcut: H)"
+          class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
+          ⛶ Layar Penuh
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto p-3 sm:p-5 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+    <!-- LEFT / TOP: Preview Canvas 9:16 -->
+    <section id="preview-wrapper" class="lg:col-span-5 flex flex-col items-center lg:sticky lg:top-20 order-1">
+      <div id="canvas-container" class="relative w-full max-w-[330px] sm:max-w-[360px] aspect-[9/16] rounded-2xl overflow-hidden border border-slate-800 shadow-2xl shadow-black/80 bg-[#060b14]">
+        <canvas id="lyric-canvas" width="720" height="1280" class="w-full h-full block"></canvas>
+      </div>
+
+      <!-- Quick Playback Controls -->
+      <div class="w-full max-w-[330px] sm:max-w-[360px] mt-3 bg-[#0b1221] border border-slate-800/90 rounded-2xl p-3 flex flex-col gap-2.5">
+        <div class="flex items-center gap-2">
+          <button id="play-btn" onclick="togglePlay()"
+            class="flex-1 py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm bg-cyan-400 hover:bg-cyan-300 text-slate-950 transition flex items-center justify-center gap-1.5 shadow-lg shadow-cyan-500/20">
+            <span id="play-icon">▶</span>
+            <span id="play-text">Putar Preview</span>
+          </button>
+          <button onclick="restartAudio()"
+            class="py-2.5 px-3 rounded-xl font-semibold text-xs bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition" title="Ulang dari 00:00">
+            ↺ 00:00
           </button>
         </div>
 
-        <!-- Model Selector -->
-        <select id="select-gemini-model"
-          class="bg-slate-950 border border-slate-700 rounded-xl px-2.5 py-2 text-xs font-mono-code text-cyan-300 focus:outline-none focus:border-cyan-400 cursor-pointer">
-          <option value="gemini-2.5-flash" selected>gemini-2.5-flash</option>
-          <option value="gemini-2.5-pro">gemini-2.5-pro</option>
-          <option value="gemini-2.0-flash">gemini-2.0-flash</option>
-        </select>
+        <!-- Scrubber / Seekbar -->
+        <div class="flex items-center gap-2 text-[11px] font-code text-slate-400">
+          <span id="time-current">00:00</span>
+          <input id="seek-bar" type="range" min="0" max="100" step="0.1" value="0"
+            class="flex-1 accent-cyan-400 h-1.5 bg-slate-800 rounded-lg cursor-pointer" />
+          <span id="time-total">01:15</span>
+        </div>
+
+        <!-- Primary Export Button -->
+        <button id="export-btn" onclick="exportTikTokMP4()"
+          class="w-full py-3 px-4 rounded-xl font-extrabold text-xs sm:text-sm bg-gradient-to-r from-emerald-400 via-teal-400 to-cyan-400 hover:opacity-95 text-slate-950 transition flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20">
+          <span>🎬</span>
+          <span id="export-btn-text">Render & Download MP4 TikTok</span>
+        </button>
+
+        <!-- Render Progress Bar -->
+        <div id="render-progress-box" class="hidden flex-col gap-1.5 pt-1">
+          <div class="flex justify-between text-[11px] font-code text-cyan-300">
+            <span id="render-status">Menyiapkan encoder H.264...</span>
+            <span id="render-percent">0%</span>
+          </div>
+          <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+            <div id="render-bar" class="h-full bg-gradient-to-r from-cyan-400 via-purple-500 to-pink-500 w-0 transition-all duration-150"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT / BOTTOM: Control Panel -->
+    <section id="control-panel" class="lg:col-span-7 flex flex-col gap-4 order-2 pb-10">
+
+      <!-- 1. Upload MP3 & Auto-Transkrip Gemini -->
+      <div class="bg-[#0b1221] border border-slate-800/90 rounded-2xl p-4 flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-bold text-white flex items-center gap-2">
+            <span class="w-6 h-6 rounded-lg bg-cyan-500/15 text-cyan-300 font-code text-xs flex items-center justify-center border border-cyan-500/30">1</span>
+            Audio MP3 & Auto-Transkrip Lirik
+          </h2>
+          <span id="audio-badge" class="text-[11px] font-code text-slate-400 truncate max-w-[150px]">Demo: Amnesia</span>
+        </div>
+
+        <label class="flex flex-col items-center justify-center gap-1.5 border-2 border-dashed border-slate-700/80 hover:border-cyan-400/70 bg-slate-900/50 rounded-xl p-4 cursor-pointer transition text-center">
+          <span class="text-xl">🎵</span>
+          <span id="file-label" class="text-xs sm:text-sm font-semibold text-slate-200">Pilih / Upload File MP3 Baru</span>
+          <span class="text-[11px] text-slate-400">Mendukung MP3, WAV, M4A, OGG (Maks. 20 MB untuk Auto-Transkrip)</span>
+          <input id="audio-input" type="file" accept="audio/*" class="hidden" onchange="handleAudioUpload(event)" />
+        </label>
+
+        <button id="transcribe-btn" onclick="autoTranscribeLyrics()"
+          class="w-full py-2.5 px-4 rounded-xl font-bold text-xs sm:text-sm bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 hover:opacity-95 text-white transition flex items-center justify-center gap-2 shadow-lg shadow-purple-500/20">
+          <span>✨</span>
+          <span id="transcribe-btn-text">Auto-Transkrip Lirik dari MP3 (Gemini AI)</span>
+        </button>
       </div>
 
-      <div class="flex items-center justify-between gap-2">
-        <p class="text-[10px] text-slate-400 leading-snug">
-          Disimpan hanya di <code class="text-slate-300">localStorage</code> browser Anda (aman untuk GitHub & Vercel).
-        </p>
-        <div class="flex items-center gap-1.5 shrink-0">
-          <button id="btn-save-key" type="button"
-            class="px-3 py-1.5 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/50 text-[11px] font-mono-code font-bold text-cyan-300 cursor-pointer transition-colors">
+      <!-- 2. Gemini API Key (Support AQxxx & AIzaSy) -->
+      <div class="bg-[#0b1221] border border-slate-800/90 rounded-2xl p-4 flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-bold text-white flex items-center gap-2">
+            <span class="w-6 h-6 rounded-lg bg-purple-500/15 text-purple-300 font-code text-xs flex items-center justify-center border border-purple-500/30">2</span>
+            Gemini API Key
+          </h2>
+          <span id="api-status-badge" class="text-[11px] font-code px-2 py-0.5 rounded bg-slate-800 text-slate-400">Belum diisi</span>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-2">
+          <div class="relative flex-1">
+            <input id="api-key-input" type="password" placeholder="Tempel API Key (AQ.Ab8RN6... atau AIzaSy...)"
+              class="w-full bg-slate-950 border border-slate-700 focus:border-cyan-400 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-code text-slate-100 outline-none pr-10" />
+            <button type="button" onclick="toggleApiVisibility()" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white text-xs px-1">
+              👁️
+            </button>
+          </div>
+          <select id="model-select" class="bg-slate-950 border border-slate-700 focus:border-cyan-400 rounded-xl px-3 py-2.5 text-xs font-code text-slate-200 outline-none">
+            <option value="gemini-2.5-flash">gemini-2.5-flash</option>
+            <option value="gemini-2.5-pro">gemini-2.5-pro</option>
+            <option value="gemini-2.0-flash">gemini-2.0-flash</option>
+          </select>
+          <button onclick="saveApiKey()" class="px-4 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs sm:text-sm transition">
             Simpan
           </button>
-          <button id="btn-delete-key" type="button"
-            class="px-2.5 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 text-[11px] font-mono-code font-semibold text-rose-300 cursor-pointer transition-colors">
-            Hapus Key
-          </button>
         </div>
-      </div>
-    </section>
-
-    <!-- 2. UPLOAD AUDIO & AUTO-TRANSKRIP GEMINI AI -->
-    <section id="drop-zone" class="bg-slate-900/85 border border-dashed border-slate-700 hover:border-cyan-400 rounded-xl p-3.5 flex flex-col gap-3 transition-colors">
-      <div class="flex items-center justify-between gap-2">
-        <span class="text-xs font-bold text-slate-200">2. Upload Audio & Auto-Transkrip AI</span>
-        <span id="audio-status-badge" class="text-[11px] font-mono-code px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">
-          Mode Simulasi
-        </span>
+        <p class="text-[11px] text-slate-400 leading-relaxed">
+          Kompatibel penuh dengan format kunci baru <code class="text-cyan-300">AQ.Ab8RN6...</code> maupun <code class="text-cyan-300">AIzaSy...</code> (dikirim via header aman & disimpan lokal di browser Anda).
+        </p>
       </div>
 
-      <label class="flex items-center justify-between gap-3 w-full py-2.5 px-3.5 rounded-xl bg-slate-950/90 hover:bg-slate-900 border border-slate-800 cursor-pointer transition-all">
-        <div class="flex items-center gap-2.5 min-w-0">
-          <div class="w-9 h-9 rounded-lg bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center shrink-0 text-base">
-            🎵
-          </div>
-          <div class="truncate">
-            <div id="uploaded-filename" class="text-xs font-semibold text-slate-200 truncate">Pilih atau tarik file audio (.mp3, .wav, .m4a, .ogg)</div>
-            <div id="uploaded-filesize" class="text-[10px] text-slate-400">Maksimal ukuran file 20 MB untuk transkrip otomatis</div>
-          </div>
+      <!-- 3. Tema Warna Neon & Custom Color Picker -->
+      <div class="bg-[#0b1221] border border-slate-800/90 rounded-2xl p-4 flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-bold text-white flex items-center gap-2">
+            <span class="w-6 h-6 rounded-lg bg-pink-500/15 text-pink-300 font-code text-xs flex items-center justify-center border border-pink-500/30">3</span>
+            Tema Warna Neon & Spectrum Rainbow
+          </h2>
+          <span class="text-[11px] font-code text-pink-300">Rainbow Bar ON</span>
         </div>
-        <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-[11px] font-mono-code text-cyan-300 shrink-0">Browse</span>
-        <input id="audio-input" type="file" accept=".mp3,.wav,.m4a,.ogg,audio/*" class="hidden" />
-      </label>
 
-      <!-- File Size Warning Banner (> 20MB) -->
-      <div id="file-size-warning" class="hidden px-3 py-2 rounded-xl bg-rose-950/80 border border-rose-500/60 text-[11px] text-rose-200 leading-relaxed">
-        ⚠️ <strong>Ukuran file melebihi 20 MB!</strong> File audio masih bisa diputar & di-render ke video, namun terlalu besar untuk dikirim langsung ke Gemini API browser. Kompres MP3 di bawah 20 MB jika ingin auto-transkrip.
-      </div>
-
-      <!-- Auto-Transcribe Button -->
-      <button id="btn-auto-transcribe" type="button"
-        class="w-full py-2.5 px-4 rounded-xl bg-slate-950 hover:bg-slate-900 border border-cyan-400/60 text-cyan-300 font-bold text-xs flex items-center justify-center gap-2 shadow-md cursor-pointer transition-all">
-        <span id="transcribe-spinner" class="hidden w-4 h-4 border-2 border-cyan-300 border-t-transparent rounded-full spinner"></span>
-        <span id="transcribe-btn-label">✨ Auto-Transkrip Lirik dari MP3</span>
-      </button>
-    </section>
-
-    <!-- 3. EDITOR LIRIK, JUDUL, TEMA NEON & SINKRONISASI -->
-    <section class="bg-slate-900/85 border border-slate-800 rounded-xl p-3.5 flex flex-col gap-3">
-      <span class="text-xs font-bold text-slate-200">3. Identitas, Tema Neon & Offset Waktu</span>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-        <div>
-          <label class="block text-[10px] font-mono-code text-slate-400 mb-1">Judul Lagu (Tab File)</label>
-          <input id="input-song-title" type="text" value="amnesia"
-            class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-mono-code text-slate-100 focus:outline-none focus:border-cyan-400" />
-        </div>
-        <div>
-          <label class="block text-[10px] font-mono-code text-slate-400 mb-1">Watermark Kreator</label>
-          <input id="input-watermark" type="text" value="@ceritAI.Asix"
-            class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-mono-code text-slate-100 focus:outline-none focus:border-cyan-400" />
-        </div>
-      </div>
-
-      <!-- 4 Neon Themes -->
-      <div>
-        <label class="block text-[10px] font-mono-code text-slate-400 mb-1.5">Tema Warna Neon IDE</label>
+        <!-- 4 Presets -->
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-          <button type="button" data-theme="cyber" class="theme-btn py-2 px-2 rounded-xl border text-[11px] font-mono-code font-semibold cursor-pointer transition-all">
+          <button onclick="applyPreset('cyan')" id="preset-cyan"
+            class="preset-btn py-2.5 px-2 rounded-xl border border-slate-700 bg-slate-950 hover:border-cyan-400 text-xs font-semibold text-cyan-300 transition">
             Cyber Cyan
           </button>
-          <button type="button" data-theme="matrix" class="theme-btn py-2 px-2 rounded-xl border text-[11px] font-mono-code font-semibold cursor-pointer transition-all">
+          <button onclick="applyPreset('matrix')" id="preset-matrix"
+            class="preset-btn py-2.5 px-2 rounded-xl border border-slate-700 bg-slate-950 hover:border-emerald-400 text-xs font-semibold text-emerald-300 transition">
             Matrix Hacker
           </button>
-          <button type="button" data-theme="synthwave" class="theme-btn py-2 px-2 rounded-xl border text-[11px] font-mono-code font-semibold cursor-pointer transition-all">
+          <button onclick="applyPreset('sunset')" id="preset-sunset"
+            class="preset-btn py-2.5 px-2 rounded-xl border border-slate-700 bg-slate-950 hover:border-rose-400 text-xs font-semibold text-rose-300 transition">
             Synthwave Sunset
           </button>
-          <button type="button" data-theme="violet" class="theme-btn py-2 px-2 rounded-xl border text-[11px] font-mono-code font-semibold cursor-pointer transition-all">
+          <button onclick="applyPreset('violet')" id="preset-violet"
+            class="preset-btn py-2.5 px-2 rounded-xl border border-slate-700 bg-slate-950 hover:border-purple-400 text-xs font-semibold text-purple-300 transition">
             Royal Violet
           </button>
         </div>
-      </div>
 
-      <!-- Sync Offset Slider (-3.0s to +3.0s) -->
-      <div class="bg-slate-950/75 px-3 py-2 rounded-xl border border-slate-800">
-        <div class="flex justify-between text-[11px] mb-1">
-          <span class="text-slate-400">Offset Sinkronisasi Lirik (-3.0s s/d +3.0s):</span>
-          <span id="offset-readout" class="font-mono-code text-cyan-300 font-bold">0.0s</span>
+        <!-- Custom Color Pickers -->
+        <div class="grid grid-cols-3 gap-2.5 pt-1">
+          <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-2 flex flex-col gap-1">
+            <label for="color-primary" class="text-[11px] text-slate-300 font-medium">Warna Utama</label>
+            <input id="color-primary" type="color" value="#00f5d4" oninput="updateCustomColors()" />
+            <span id="hex-primary" class="text-[10px] font-code text-slate-400">#00F5D4</span>
+          </div>
+          <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-2 flex flex-col gap-1">
+            <label for="color-accent" class="text-[11px] text-slate-300 font-medium">Warna Aksen</label>
+            <input id="color-accent" type="color" value="#00bbf9" oninput="updateCustomColors()" />
+            <span id="hex-accent" class="text-[10px] font-code text-slate-400">#00BBF9</span>
+          </div>
+          <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-2 flex flex-col gap-1">
+            <label for="color-bg" class="text-[11px] text-slate-300 font-medium">Warna Latar</label>
+            <input id="color-bg" type="color" value="#060b14" oninput="updateCustomColors()" />
+            <span id="hex-bg" class="text-[10px] font-code text-slate-400">#060B14</span>
+          </div>
         </div>
-        <input id="offset-slider" type="range" min="-3.0" max="3.0" step="0.1" value="0" class="w-full" />
-      </div>
-    </section>
-
-    <!-- 4. TEXTAREA EDITOR LIRIK & TIMESTAMP -->
-    <section class="bg-slate-900/85 border border-slate-800 rounded-xl p-3.5 flex flex-col gap-2.5">
-      <div class="flex items-center justify-between gap-2">
-        <span class="text-xs font-bold text-slate-200">4. Editor Lirik & Timestamp (<code class="text-cyan-300">[mm:ss]</code>)</span>
-        <span id="parsed-count-label" class="text-[11px] font-mono-code text-slate-400">10 baris aktif</span>
       </div>
 
-      <textarea id="lyrics-editor" rows="7" spellcheck="false"
-        class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 font-mono-code text-xs text-slate-200 focus:outline-none focus:border-cyan-400 leading-relaxed">[00:01] Kau pungkiri dari semua pertanyaanku
+      <!-- 4. Editor Lirik, Judul & Watermark -->
+      <div class="bg-[#0b1221] border border-slate-800/90 rounded-2xl p-4 flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-bold text-white flex items-center gap-2">
+            <span class="w-6 h-6 rounded-lg bg-amber-500/15 text-amber-300 font-code text-xs flex items-center justify-center border border-amber-500/30">4</span>
+            Editor Lirik, Judul & Watermark
+          </h2>
+          <button onclick="parseAndApplyLyrics(true)" class="text-xs font-semibold text-cyan-300 hover:text-cyan-200">
+            ✓ Terapkan Lirik
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-[11px] text-slate-400 mb-1">Judul Lagu / Nama Tab</label>
+            <input id="song-title-input" type="text" value="amnesia" oninput="updateMetaSettings()"
+              class="w-full bg-slate-950 border border-slate-700 focus:border-cyan-400 rounded-xl px-3 py-2 text-xs font-code text-slate-100 outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] text-slate-400 mb-1">Watermark Kreator</label>
+            <input id="watermark-input" type="text" value="// @ceritAI.Asix" oninput="updateMetaSettings()"
+              class="w-full bg-slate-950 border border-slate-700 focus:border-cyan-400 rounded-xl px-3 py-2 text-xs font-code text-slate-100 outline-none" />
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-3 bg-slate-950/70 border border-slate-800 rounded-xl px-3 py-2">
+          <span class="text-xs text-slate-300">Offset Sinkronisasi: <strong id="offset-label" class="font-code text-cyan-300">0.0s</strong></span>
+          <input id="offset-slider" type="range" min="-3" max="3" step="0.1" value="0" oninput="updateOffset(this.value)"
+            class="w-36 sm:w-48 accent-cyan-400 cursor-pointer" />
+        </div>
+
+        <div>
+          <label class="block text-[11px] text-slate-400 mb-1">Daftar Lirik & Timestamp <code class="text-slate-300">[mm:ss] Teks lirik</code></label>
+          <textarea id="lyrics-textarea" rows="8" oninput="parseAndApplyLyrics(false)"
+            class="w-full bg-slate-950 border border-slate-700 focus:border-cyan-400 rounded-xl p-3 text-xs font-code text-slate-200 leading-relaxed outline-none">[00:01] Kau pungkiri dari semua pertanyaanku
 [00:07] Mestinya ku marah malah ku terlihat bersalah
 [00:14] Apa kau amnesia, apa kau amnesia
 [00:20] Terus kerutkan kening dan geleng kepala
@@ -334,1303 +338,1409 @@
 [00:54] Bukankah diriku ini masih kekasihmu
 [01:00] Apa kau amnesia, apa kau amnesia
 [01:06] Terus kerutkan kening dan geleng kepala</textarea>
-
-      <button id="btn-apply-lyrics" type="button"
-        class="w-full py-2 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-mono-code font-bold text-white cursor-pointer transition-colors">
-        ✓ Terapkan Lirik
-      </button>
-    </section>
-
-    <!-- 5. PEMUTAR & AUTO-RENDER VIDEO -->
-    <section class="bg-gradient-to-br from-slate-900 via-slate-900 to-cyan-950/35 border border-cyan-500/35 rounded-xl p-3.5 flex flex-col gap-3">
-      <div class="flex items-center justify-between">
-        <span class="text-xs font-bold text-slate-200">5. Kontrol Pemutar & Render Video 9:16</span>
-        <span id="time-readout" class="text-xs font-mono-code font-bold text-cyan-300">00:00 / 01:15</span>
-      </div>
-
-      <!-- Timeline Scrubber -->
-      <input id="timeline-slider" type="range" min="0" max="75" step="0.1" value="0" class="w-full" />
-
-      <!-- Playback Buttons -->
-      <div class="grid grid-cols-3 gap-2">
-        <button id="btn-play" type="button"
-          class="py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs flex items-center justify-center gap-1.5 border border-slate-700 cursor-pointer transition-colors">
-          <span id="play-btn-icon">▶</span>
-          <span id="play-btn-text">Play</span>
-        </button>
-        <button id="btn-reset" type="button"
-          class="py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs border border-slate-700 cursor-pointer transition-colors">
-          ↺ Restart 00:00
-        </button>
-        <button id="btn-clean-mode" type="button" title="Sembunyikan panel kontrol untuk rekam layar manual (Shortcut: H)"
-          class="py-2 px-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 font-mono-code font-semibold text-[11px] border border-slate-700 cursor-pointer transition-colors">
-          🖥️ Mode Rekam (H)
-        </button>
-      </div>
-
-      <!-- Primary Auto-Render & Download Video CTA -->
-      <button id="btn-auto-render" type="button"
-        class="w-full py-3 px-4 rounded-xl font-extrabold text-sm text-slate-950 flex items-center justify-center gap-2 shadow-lg hover:brightness-110 active:scale-[0.99] transition-all cursor-pointer"
-        style="background: linear-gradient(135deg, var(--primary), var(--secondary)); box-shadow: 0 0 24px rgba(var(--primary-rgb), 0.35);">
-        <span>🎬 Auto-Render & Download Video</span>
-      </button>
-    </section>
-
-  </aside>
-
-  <!-- =========================================================
-       RIGHT COLUMN (DESKTOP): 720x1280 (9:16) HD CANVAS STAGE
-       ========================================================= -->
-  <main id="stage-column" class="flex flex-col items-center gap-3">
-    <div class="canvas-wrapper" id="canvas-container">
-      <!-- True HD Resolution 720x1280 for MediaRecorder Export -->
-      <canvas id="render-canvas" width="720" height="1280"></canvas>
-
-      <!-- Active Recording Overlay Banner (Outside Canvas Capture, Inside Wrapper) -->
-      <div id="recording-banner" class="hidden absolute top-3 inset-x-3 z-30 flex items-center justify-between px-3.5 py-2 rounded-xl bg-rose-950/90 border border-rose-500/70 backdrop-blur-md shadow-lg">
-        <div class="flex items-center gap-2">
-          <span class="w-2.5 h-2.5 rounded-full bg-rose-500 rec-indicator"></span>
-          <span class="text-xs font-mono-code font-bold text-rose-200">MERENDER... <span id="rec-elapsed">00:00</span></span>
         </div>
-        <button id="btn-stop-record" type="button"
-          class="px-3 py-1 rounded-lg bg-rose-500 hover:bg-rose-400 text-white font-bold text-[11px] font-mono-code shadow cursor-pointer transition-colors">
-          ■ Stop & Simpan Sekarang
-        </button>
       </div>
-    </div>
 
-    <!-- Stage Footer Info -->
-    <div id="stage-footer-bar" class="text-[11px] font-mono-code text-slate-400 flex flex-wrap items-center justify-center gap-3">
-      <span>Kanvas HD: <strong class="text-slate-200">720×1280 (9:16)</strong></span>
-      <span>•</span>
-      <span>Tekan <kbd class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-200">H</kbd> untuk Mode Rekam Layar</span>
-    </div>
+      <!-- 5. Backup & Restore Setting (HP <-> Laptop 1-Klik) -->
+      <div class="bg-[#0b1221] border border-slate-800/90 rounded-2xl p-4 flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-bold text-white flex items-center gap-2">
+            <span class="w-6 h-6 rounded-lg bg-emerald-500/15 text-emerald-300 font-code text-xs flex items-center justify-center border border-emerald-500/30">5</span>
+            Backup & Restore Setting (HP ↔ Laptop)
+          </h2>
+          <span class="text-[11px] text-slate-400">1-Klik Pindah Perangkat</span>
+        </div>
+        <p class="text-[11px] text-slate-400">
+          Simpan konfigurasi API Key, warna tema custom, dan watermark Anda menjadi kode backup untuk dipindahkan ke perangkat lain tanpa ketik ulang.
+        </p>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button onclick="copyBackupToken()"
+            class="py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-cyan-300 transition flex items-center justify-center gap-1.5">
+            <span>📋</span>
+            <span>Copy Kode Backup</span>
+          </button>
+          <button onclick="toggleRestoreBox()"
+            class="py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-emerald-300 transition flex items-center justify-center gap-1.5">
+            <span>📥</span>
+            <span>Restore dari Kode</span>
+          </button>
+        </div>
+
+        <div id="restore-box" class="hidden flex-col gap-2 pt-1">
+          <textarea id="restore-input" rows="2" placeholder="Tempel kode backup setting di sini..."
+            class="w-full bg-slate-950 border border-slate-700 focus:border-emerald-400 rounded-xl p-2.5 text-xs font-code text-slate-200 outline-none"></textarea>
+          <button onclick="applyRestoreToken()"
+            class="w-full py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition">
+            Terapkan Setting Sekarang
+          </button>
+        </div>
+      </div>
+
+    </section>
   </main>
 
-  <!-- Hidden HTML5 Audio Element -->
-  <audio id="audio-element" crossorigin="anonymous"></audio>
+  <audio id="audio-player" crossorigin="anonymous"></audio>
 
   <script>
-    /**
-     * ASIX LIRIK VIBECODING STUDIO
-     * Complete 720x1280 (9:16) Cyberpunk Neon IDE Lyric Video Generator
-     * Features:
-     * - LocalStorage Gemini API Key Management (Secure for GitHub/Vercel)
-     * - Direct Browser MP3 -> Base64 -> Gemini Audio Transcription ([mm:ss])
-     * - 720x1280 HTML5 Canvas Renderer with Typewriter, Cursor & Instrumental Break
-     * - Web Audio API 48-Bar Frequency Visualizer
-     * - MediaRecorder Canvas + Audio Auto-Render & Download
-     */
-    (function () {
-      const STORAGE_KEY_API = "asix_gemini_api_key";
-      const STORAGE_KEY_MODEL = "asix_gemini_model";
-      const MAX_GEMINI_FILE_BYTES = 20 * 1024 * 1024; // 20 MB
+    // ==========================================
+    // STATE & CONFIGURATION
+    // ==========================================
+    const STORAGE_KEY = 'asix_vibecoding_settings_v2';
 
-      // --- 1. DOM REFERENCES ---
-      const canvas = document.getElementById("render-canvas");
-      const ctx = canvas.getContext("2d");
-      const audioEl = document.getElementById("audio-element");
+    const PRESETS = {
+      cyan:   { primary: '#00f5d4', accent: '#00bbf9', bg: '#060b14' },
+      matrix: { primary: '#00ff41', accent: '#00b831', bg: '#030a04' },
+      sunset: { primary: '#ff5e7e', accent: '#ffbe0b', bg: '#120614' },
+      violet: { primary: '#c77dff', accent: '#7b2cbf', bg: '#090414' }
+    };
 
-      // API Key Controls
-      const inputApiKey = document.getElementById("input-api-key");
-      const btnToggleKey = document.getElementById("btn-toggle-key");
-      const iconEyeOpen = document.getElementById("icon-eye-open");
-      const iconEyeClosed = document.getElementById("icon-eye-closed");
-      const selectGeminiModel = document.getElementById("select-gemini-model");
-      const btnSaveKey = document.getElementById("btn-save-key");
-      const btnDeleteKey = document.getElementById("btn-delete-key");
-      const apiStatusBadge = document.getElementById("api-status-badge");
+    let state = {
+      apiKey: '',
+      model: 'gemini-2.5-flash',
+      primaryColor: '#00f5d4',
+      accentColor: '#00bbf9',
+      bgColor: '#060b14',
+      songTitle: 'amnesia',
+      watermark: '// @ceritAI.Asix',
+      syncOffset: 0,
+      lyrics: [],
+      hasAudioFile: false,
+      audioFile: null,
+      audioBuffer: null,
+      isPlaying: false,
+      simTime: 0,
+      simDuration: 75,
+      lastFrameTime: performance.now(),
+      isRendering: false
+    };
 
-      // Audio & Transcription Controls
-      const dropZone = document.getElementById("drop-zone");
-      const audioInput = document.getElementById("audio-input");
-      const audioStatusBadge = document.getElementById("audio-status-badge");
-      const uploadedFilename = document.getElementById("uploaded-filename");
-      const uploadedFilesize = document.getElementById("uploaded-filesize");
-      const fileSizeWarning = document.getElementById("file-size-warning");
-      const btnAutoTranscribe = document.getElementById("btn-auto-transcribe");
-      const transcribeSpinner = document.getElementById("transcribe-spinner");
-      const transcribeBtnLabel = document.getElementById("transcribe-btn-label");
+    // Audio WebAudio API for live preview
+    let audioCtx = null;
+    let analyser = null;
+    let sourceNode = null;
+    let freqData = new Uint8Array(128);
+    let peakCaps = new Array(48).fill(0);
+    let smoothBars = new Array(48).fill(4);
 
-      // Customization & Lyrics Controls
-      const inputSongTitle = document.getElementById("input-song-title");
-      const inputWatermark = document.getElementById("input-watermark");
-      const offsetSlider = document.getElementById("offset-slider");
-      const offsetReadout = document.getElementById("offset-readout");
-      const lyricsEditor = document.getElementById("lyrics-editor");
-      const parsedCountLabel = document.getElementById("parsed-count-label");
-      const btnApplyLyrics = document.getElementById("btn-apply-lyrics");
+    const canvas = document.getElementById('lyric-canvas');
+    const ctx = canvas.getContext('2d');
+    const audioEl = document.getElementById('audio-player');
 
-      // Playback & Recording Controls
-      const btnPlay = document.getElementById("btn-play");
-      const playBtnIcon = document.getElementById("play-btn-icon");
-      const playBtnText = document.getElementById("play-btn-text");
-      const btnReset = document.getElementById("btn-reset");
-      const btnCleanMode = document.getElementById("btn-clean-mode");
-      const btnExitCleanMode = document.getElementById("btn-exit-clean-mode");
-      const timelineSlider = document.getElementById("timeline-slider");
-      const timeReadout = document.getElementById("time-readout");
-      const btnAutoRender = document.getElementById("btn-auto-render");
-      const btnStopRecord = document.getElementById("btn-stop-record");
-      const recordingBanner = document.getElementById("recording-banner");
-      const recElapsedLabel = document.getElementById("rec-elapsed");
-      const codecBadge = document.getElementById("codec-badge");
+    // ==========================================
+    // INITIALIZATION & STORAGE
+    // ==========================================
+    function init() {
+      loadSettings();
+      parseAndApplyLyrics(false);
+      updateThemeUI();
+      requestAnimationFrame(renderLoop);
+    }
 
-      // Toast
-      const toastBox = document.getElementById("toast-box");
-      const toastIcon = document.getElementById("toast-icon");
-      const toastMessage = document.getElementById("toast-message");
-
-      // --- 2. 4 NEON IDE THEMES ---
-      const THEMES = {
-        cyber: {
-          name: "Cyber Cyan",
-          bg: "#070b14",
-          cardBg: "rgba(11, 17, 32, 0.92)",
-          primary: "#00f5d4",
-          secondary: "#ff2a85",
-          primaryRgb: "0, 245, 212",
-          secondaryRgb: "255, 42, 133"
-        },
-        matrix: {
-          name: "Matrix Hacker",
-          bg: "#040b07",
-          cardBg: "rgba(8, 22, 14, 0.92)",
-          primary: "#00ff66",
-          secondary: "#00b894",
-          primaryRgb: "0, 255, 102",
-          secondaryRgb: "0, 184, 148"
-        },
-        synthwave: {
-          name: "Synthwave Sunset",
-          bg: "#0e0612",
-          cardBg: "rgba(24, 11, 30, 0.92)",
-          primary: "#ff6b6b",
-          secondary: "#feca57",
-          primaryRgb: "255, 107, 107",
-          secondaryRgb: "254, 202, 87"
-        },
-        violet: {
-          name: "Royal Violet",
-          bg: "#080614",
-          cardBg: "rgba(16, 12, 34, 0.92)",
-          primary: "#a855f7",
-          secondary: "#38bdf8",
-          primaryRgb: "168, 85, 247",
-          secondaryRgb: "56, 189, 248"
+    function loadSettings() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const saved = JSON.parse(raw);
+          if (saved.apiKey) state.apiKey = saved.apiKey;
+          if (saved.model) state.model = saved.model;
+          if (saved.primaryColor) state.primaryColor = saved.primaryColor;
+          if (saved.accentColor) state.accentColor = saved.accentColor;
+          if (saved.bgColor) state.bgColor = saved.bgColor;
+          if (saved.songTitle) state.songTitle = saved.songTitle;
+          if (saved.watermark) state.watermark = saved.watermark;
+          if (typeof saved.syncOffset === 'number') state.syncOffset = saved.syncOffset;
         }
+      } catch (e) {
+        console.warn('Gagal memuat setting lokal:', e);
+      }
+
+      document.getElementById('api-key-input').value = state.apiKey;
+      document.getElementById('model-select').value = state.model;
+      document.getElementById('color-primary').value = state.primaryColor;
+      document.getElementById('color-accent').value = state.accentColor;
+      document.getElementById('color-bg').value = state.bgColor;
+      document.getElementById('song-title-input').value = state.songTitle;
+      document.getElementById('watermark-input').value = state.watermark;
+      document.getElementById('offset-slider').value = state.syncOffset;
+      document.getElementById('offset-label').textContent = `${state.syncOffset.toFixed(1)}s`;
+      updateApiBadge();
+    }
+
+    function persistSettings() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          apiKey: state.apiKey,
+          model: state.model,
+          primaryColor: state.primaryColor,
+          accentColor: state.accentColor,
+          bgColor: state.bgColor,
+          songTitle: state.songTitle,
+          watermark: state.watermark,
+          syncOffset: state.syncOffset
+        }));
+      } catch (e) {
+        console.warn('Gagal menyimpan setting lokal:', e);
+      }
+    }
+
+    function showToast(msg, type = 'info') {
+      const toast = document.getElementById('toast');
+      const icon = document.getElementById('toast-icon');
+      const text = document.getElementById('toast-msg');
+
+      toast.className = 'fixed top-4 left-1/2 -translate-x-1/2 z-50 max-w-[92vw] sm:max-w-md px-4 py-3 rounded-xl border text-xs sm:text-sm font-medium shadow-2xl backdrop-blur-md transition-all duration-300 flex items-center gap-2.5';
+
+      if (type === 'success') {
+        toast.classList.add('bg-emerald-950/90', 'border-emerald-500/50', 'text-emerald-200');
+        icon.textContent = '✅';
+      } else if (type === 'error') {
+        toast.classList.add('bg-rose-950/90', 'border-rose-500/50', 'text-rose-200');
+        icon.textContent = '❌';
+      } else if (type === 'warn') {
+        toast.classList.add('bg-amber-950/90', 'border-amber-500/50', 'text-amber-200');
+        icon.textContent = '⚠️';
+      } else {
+        toast.classList.add('bg-slate-900/90', 'border-cyan-500/40', 'text-cyan-100');
+        icon.textContent = '✨';
+      }
+
+      text.textContent = msg;
+      toast.classList.remove('hidden');
+
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 4500);
+    }
+
+    // ==========================================
+    // API KEY MANAGEMENT (AQxxx & AIzaSy)
+    // ==========================================
+    function cleanApiKey(raw) {
+      return (raw || '').trim().replace(/^["']|["']$/g, '').replace(/\s+/g, '');
+    }
+
+    function saveApiKey() {
+      const cleaned = cleanApiKey(document.getElementById('api-key-input').value);
+      const model = document.getElementById('model-select').value;
+      document.getElementById('api-key-input').value = cleaned;
+      state.apiKey = cleaned;
+      state.model = model;
+      persistSettings();
+      updateApiBadge();
+
+      if (!cleaned) {
+        showToast('API Key dikosongkan.', 'warn');
+      } else {
+        const prefix = cleaned.startsWith('AQ.') ? 'Format AQ.xxx' : (cleaned.startsWith('AIza') ? 'Format AIzaSy' : 'Custom Key');
+        showToast(`API Key (${prefix}) tersimpan aman di browser!`, 'success');
+      }
+    }
+
+    function updateApiBadge() {
+      const badge = document.getElementById('api-status-badge');
+      if (!state.apiKey) {
+        badge.textContent = 'Belum diisi';
+        badge.className = 'text-[11px] font-code px-2 py-0.5 rounded bg-slate-800 text-slate-400';
+        return;
+      }
+      const tag = state.apiKey.startsWith('AQ.') ? 'AQ.xxx Aktif' : 'Key Aktif';
+      badge.textContent = `● ${tag}`;
+      badge.className = 'text-[11px] font-code px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
+    }
+
+    function toggleApiVisibility() {
+      const inp = document.getElementById('api-key-input');
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+    }
+
+    // ==========================================
+    // THEME & CUSTOM COLORS
+    // ==========================================
+    function applyPreset(name) {
+      const p = PRESETS[name];
+      if (!p) return;
+      state.primaryColor = p.primary;
+      state.accentColor = p.accent;
+      state.bgColor = p.bg;
+
+      document.getElementById('color-primary').value = p.primary;
+      document.getElementById('color-accent').value = p.accent;
+      document.getElementById('color-bg').value = p.bg;
+
+      updateThemeUI();
+      persistSettings();
+    }
+
+    function updateCustomColors() {
+      state.primaryColor = document.getElementById('color-primary').value;
+      state.accentColor = document.getElementById('color-accent').value;
+      state.bgColor = document.getElementById('color-bg').value;
+      updateThemeUI();
+      persistSettings();
+    }
+
+    function updateThemeUI() {
+      document.documentElement.style.setProperty('--primary', state.primaryColor);
+      document.documentElement.style.setProperty('--accent', state.accentColor);
+      document.documentElement.style.setProperty('--bg-canvas', state.bgColor);
+      document.getElementById('hex-primary').textContent = state.primaryColor.toUpperCase();
+      document.getElementById('hex-accent').textContent = state.accentColor.toUpperCase();
+      document.getElementById('hex-bg').textContent = state.bgColor.toUpperCase();
+    }
+
+    function updateMetaSettings() {
+      state.songTitle = document.getElementById('song-title-input').value.trim() || 'untitled';
+      state.watermark = document.getElementById('watermark-input').value;
+      persistSettings();
+    }
+
+    function updateOffset(val) {
+      state.syncOffset = parseFloat(val) || 0;
+      document.getElementById('offset-label').textContent = `${state.syncOffset.toFixed(1)}s`;
+      persistSettings();
+    }
+
+    // ==========================================
+    // BACKUP & RESTORE SETTINGS (OPTION B)
+    // ==========================================
+    function copyBackupToken() {
+      const payload = {
+        v: 2,
+        apiKey: state.apiKey,
+        model: state.model,
+        primaryColor: state.primaryColor,
+        accentColor: state.accentColor,
+        bgColor: state.bgColor,
+        watermark: state.watermark
+      };
+      const token = 'ASIX_' + btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(token).then(() => {
+          showToast('Kode Backup Setting berhasil disalin! Paste di HP/Laptop lain.', 'success');
+        }).catch(() => {
+          prompt('Salin kode backup di bawah ini:', token);
+        });
+      } else {
+        prompt('Salin kode backup di bawah ini:', token);
+      }
+    }
+
+    function toggleRestoreBox() {
+      const box = document.getElementById('restore-box');
+      box.classList.toggle('hidden');
+      box.classList.toggle('flex');
+    }
+
+    function applyRestoreToken() {
+      const raw = (document.getElementById('restore-input').value || '').trim();
+      if (!raw.startsWith('ASIX_')) {
+        showToast('Kode backup tidak valid (harus diawali ASIX_).', 'error');
+        return;
+      }
+      try {
+        const jsonStr = decodeURIComponent(escape(atob(raw.slice(5))));
+        const data = JSON.parse(jsonStr);
+        if (data.apiKey !== undefined) state.apiKey = cleanApiKey(data.apiKey);
+        if (data.model) state.model = data.model;
+        if (data.primaryColor) state.primaryColor = data.primaryColor;
+        if (data.accentColor) state.accentColor = data.accentColor;
+        if (data.bgColor) state.bgColor = data.bgColor;
+        if (data.watermark) state.watermark = data.watermark;
+
+        persistSettings();
+        loadSettings();
+        updateThemeUI();
+        document.getElementById('restore-input').value = '';
+        toggleRestoreBox();
+        showToast('Setting API Key & warna custom berhasil dipulihkan!', 'success');
+      } catch (e) {
+        showToast('Gagal membaca kode backup. Pastikan seluruh teks tersalin utuh.', 'error');
+      }
+    }
+
+    // ==========================================
+    // AUDIO UPLOAD & PLAYBACK
+    // ==========================================
+    async function handleAudioUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      state.audioFile = file;
+      state.hasAudioFile = true;
+
+      const baseName = file.name.replace(/\.[^/.]+$/, '');
+      state.songTitle = baseName;
+      document.getElementById('song-title-input').value = baseName;
+      document.getElementById('file-label').textContent = `🎵 ${file.name} (${(file.size / 1024 / 1024).toFixed(2)} MB)`;
+      document.getElementById('audio-badge').textContent = file.name;
+
+      const objectUrl = URL.createObjectURL(file);
+      audioEl.src = objectUrl;
+      audioEl.load();
+
+      audioEl.onloadedmetadata = () => {
+        document.getElementById('seek-bar').max = audioEl.duration || 100;
+        document.getElementById('time-total').textContent = formatTime(audioEl.duration || 0);
       };
 
-      let activeTheme = THEMES.cyber;
+      audioEl.onended = () => {
+        state.isPlaying = false;
+        updatePlayButton();
+      };
 
-      // --- 3. APPLICATION STATE ---
-      let lyricsList = [];
-      let isPlaying = false;
-      let hasAudioFile = false;
-      let uploadedAudioFile = null;
-      let currentTime = 0;
-      let totalDuration = 75; // Default 01:15 (75s)
-      let syncOffset = 0;
-      let lastFrameTime = null;
-
-      let activeLineIndex = -1;
-      let lineActivatedAtMs = 0;
-
-      // Web Audio API
-      let audioCtx = null;
-      let analyser = null;
-      let freqData = null;
-      let mediaSourceNode = null;
-      let streamDestNode = null;
-
-      // MediaRecorder State
-      let mediaRecorder = null;
-      let recordedChunks = [];
-      let isRecording = false;
-      let recordStartMs = 0;
-      let selectedMime = { mimeType: "video/webm", ext: "webm" };
-
-      // --- 4. TOAST NOTIFICATION ---
-      let toastTimeout = null;
-      function showToast(msg, icon = "✅") {
-        toastIcon.textContent = icon;
-        toastMessage.textContent = msg;
-        toastBox.classList.remove("hidden");
-        toastBox.classList.add("flex");
-        clearTimeout(toastTimeout);
-        toastTimeout = setTimeout(() => {
-          toastBox.classList.add("hidden");
-          toastBox.classList.remove("flex");
-        }, 4200);
+      // Decode audio buffer in background for fast offline MP4 rendering & accurate spectrum
+      try {
+        const arrayBuf = await file.arrayBuffer();
+        const tempCtx = new (window.AudioContext || window.webkitAudioContext)();
+        state.audioBuffer = await tempCtx.decodeAudioData(arrayBuf);
+        await tempCtx.close();
+        showToast('MP3 berhasil dimuat! Klik "Auto-Transkrip Lirik" untuk membuat lirik otomatis.', 'success');
+      } catch (err) {
+        console.warn('Decode audio warning:', err);
+        showToast('MP3 dimuat untuk pemutaran.', 'info');
       }
+    }
 
-      // --- 5. GEMINI API KEY STORAGE MANAGEMENT ---
-      function updateApiKeyStatusUI() {
-        const savedKey = (localStorage.getItem(STORAGE_KEY_API) || "").trim();
-        if (savedKey.length > 10) {
-          apiStatusBadge.textContent = "● Aktif";
-          apiStatusBadge.className = "text-[11px] font-mono-code px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/35";
+    function ensureLiveAudioGraph() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        analyser = audioCtx.createAnalyser();
+        analyser.fftSize = 256;
+        analyser.smoothingTimeConstant = 0.78;
+        sourceNode = audioCtx.createMediaElementSource(audioEl);
+        sourceNode.connect(analyser);
+        analyser.connect(audioCtx.destination);
+        freqData = new Uint8Array(analyser.frequencyBinCount);
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function togglePlay() {
+      if (state.isRendering) return;
+      if (state.hasAudioFile) {
+        ensureLiveAudioGraph();
+        if (audioEl.paused) {
+          audioEl.play();
+          state.isPlaying = true;
         } else {
-          apiStatusBadge.textContent = "● Belum diisi";
-          apiStatusBadge.className = "text-[11px] font-mono-code px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30";
+          audioEl.pause();
+          state.isPlaying = false;
         }
+      } else {
+        state.isPlaying = !state.isPlaying;
+        state.lastFrameTime = performance.now();
+      }
+      updatePlayButton();
+    }
+
+    function restartAudio() {
+      if (state.hasAudioFile) {
+        audioEl.currentTime = 0;
+      } else {
+        state.simTime = 0;
+      }
+      document.getElementById('seek-bar').value = 0;
+      document.getElementById('time-current').textContent = '00:00';
+    }
+
+    function updatePlayButton() {
+      document.getElementById('play-icon').textContent = state.isPlaying ? '⏸' : '▶';
+      document.getElementById('play-text').textContent = state.isPlaying ? 'Jeda' : 'Putar Preview';
+    }
+
+    document.getElementById('seek-bar').addEventListener('input', (e) => {
+      const val = parseFloat(e.target.value) || 0;
+      if (state.hasAudioFile) {
+        audioEl.currentTime = val;
+      } else {
+        state.simTime = val;
+      }
+      document.getElementById('time-current').textContent = formatTime(val);
+    });
+
+    // ==========================================
+    // GEMINI AUTO-TRANSCRIBE (SUPPORTS AQxxx HEADER)
+    // ==========================================
+    async function autoTranscribeLyrics() {
+      const apiKey = cleanApiKey(document.getElementById('api-key-input').value || state.apiKey);
+      const model = document.getElementById('model-select').value || state.model;
+
+      if (!apiKey) {
+        showToast('Masukkan Gemini API Key terlebih dahulu di bagian 2!', 'warn');
+        document.getElementById('api-key-input').focus();
+        return;
+      }
+      if (!state.audioFile) {
+        showToast('Upload file MP3 terlebih dahulu di bagian 1!', 'warn');
+        return;
+      }
+      if (state.audioFile.size > 20 * 1024 * 1024) {
+        showToast('Ukuran file MP3 melebihi 20 MB. Kompres audio agar lebih ringan.', 'error');
+        return;
       }
 
-      function initApiKeySettings() {
-        const savedKey = localStorage.getItem(STORAGE_KEY_API) || "";
-        const savedModel = localStorage.getItem(STORAGE_KEY_MODEL) || "gemini-2.5-flash";
-        inputApiKey.value = savedKey;
-        if ([...selectGeminiModel.options].some(o => o.value === savedModel)) {
-          selectGeminiModel.value = savedModel;
-        }
-        updateApiKeyStatusUI();
-      }
+      const btn = document.getElementById('transcribe-btn');
+      const btnText = document.getElementById('transcribe-btn-text');
+      btn.disabled = true;
+      btn.classList.add('opacity-70', 'cursor-not-allowed');
+      btnText.textContent = 'Mendengarkan & Menulis Lirik...';
 
-      btnToggleKey.addEventListener("click", () => {
-        const isPassword = inputApiKey.type === "password";
-        inputApiKey.type = isPassword ? "text" : "password";
-        iconEyeOpen.classList.toggle("hidden", isPassword);
-        iconEyeClosed.classList.toggle("hidden", !isPassword);
-      });
+      try {
+        const base64Audio = await fileToBase64(state.audioFile);
+        const mimeType = state.audioFile.type && state.audioFile.type.startsWith('audio/')
+          ? state.audioFile.type
+          : 'audio/mp3';
 
-      btnSaveKey.addEventListener("click", () => {
-        const keyVal = inputApiKey.value.trim();
-        if (!keyVal) {
-          showToast("Masukkan Gemini API Key terlebih dahulu.", "⚠️");
-          return;
-        }
-        localStorage.setItem(STORAGE_KEY_API, keyVal);
-        localStorage.setItem(STORAGE_KEY_MODEL, selectGeminiModel.value);
-        updateApiKeyStatusUI();
-        showToast("Gemini API Key tersimpan aman di browser!", "🔐");
-      });
+        const promptText = [
+          'Transkripsikan seluruh lirik lagu yang dinyanyikan dalam audio ini secara akurat baris demi baris.',
+          'Format WAJIB setiap baris: [mm:ss] Teks lirik',
+          'Contoh format:',
+          '[00:04] Kau pungkiri dari semua pertanyaanku',
+          '[00:10] Mestinya ku marah malah ku terlihat bersalah',
+          'Aturan ketat:',
+          '1. Gunakan waktu mulai [mm:ss] tepat saat setiap baris vokal masuk.',
+          '2. Jangan tulis kata pengantar, judul, nomor urut, markdown, atau penutup.',
+          '3. Hanya keluarkan daftar baris [mm:ss] lirik.'
+        ].join('\n');
 
-      selectGeminiModel.addEventListener("change", () => {
-        localStorage.setItem(STORAGE_KEY_MODEL, selectGeminiModel.value);
-      });
+        // Send API key via x-goog-api-key header (works for both AQ.Ab8RN6... and AIzaSy...)
+        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
 
-      btnDeleteKey.addEventListener("click", () => {
-        localStorage.removeItem(STORAGE_KEY_API);
-        inputApiKey.value = "";
-        updateApiKeyStatusUI();
-        showToast("Gemini API Key dihapus dari browser.", "🗑️");
-      });
-
-      // --- 6. FILE TO BASE64 HELPER & GEMINI AUTO-TRANSCRIBE ---
-      function fileToBase64(file) {
-        return new Promise((resolve, reject) => {
-          const reader = new FileReader();
-          reader.onload = () => {
-            const result = reader.result || "";
-            const base64Data = result.split(",")[1];
-            if (!base64Data) {
-              reject(new Error("Gagal mengonversi audio ke Base64."));
-            } else {
-              resolve(base64Data);
-            }
-          };
-          reader.onerror = () => reject(new Error("Gagal membaca file audio."));
-          reader.readAsDataURL(file);
-        });
-      }
-
-      function inferAudioMimeType(file) {
-        if (file.type && file.type.startsWith("audio/")) {
-          return file.type;
-        }
-        const ext = (file.name.split(".").pop() || "").toLowerCase();
-        const map = {
-          mp3: "audio/mp3",
-          wav: "audio/wav",
-          m4a: "audio/mp4",
-          ogg: "audio/ogg",
-          aac: "audio/aac",
-          flac: "audio/flac"
-        };
-        return map[ext] || "audio/mp3";
-      }
-
-      async function transcribeAudioWithGemini() {
-        const apiKey = (inputApiKey.value.trim() || localStorage.getItem(STORAGE_KEY_API) || "").trim();
-        if (!apiKey) {
-          showToast("Isi & simpan Gemini API Key di bagian 1 dulu ya!", "🔑");
-          inputApiKey.focus();
-          return;
-        }
-
-        if (!uploadedAudioFile) {
-          showToast("Upload file audio (MP3/WAV/M4A/OGG) terlebih dahulu!", "🎵");
-          return;
-        }
-
-        if (uploadedAudioFile.size > MAX_GEMINI_FILE_BYTES) {
-          showToast("Ukuran file > 20 MB! Kompres audio dulu agar bisa diproses Gemini API.", "⚠️");
-          return;
-        }
-
-        const model = selectGeminiModel.value || "gemini-2.5-flash";
-
-        // Set Loading UI
-        btnAutoTranscribe.disabled = true;
-        btnAutoTranscribe.classList.add("opacity-70", "cursor-wait");
-        transcribeSpinner.classList.remove("hidden");
-        transcribeBtnLabel.textContent = `Mendengarkan & mentranskrip dengan ${model}...`;
-
-        try {
-          const base64Audio = await fileToBase64(uploadedAudioFile);
-          const mimeType = inferAudioMimeType(uploadedAudioFile);
-
-          const promptInstruction =
-            "Dengarkan file audio lagu ini dengan teliti dan buat transkrip lirik lagunya secara akurat dari awal sampai akhir. " +
-            "WAJIB sertakan timestamp akurat dalam format [mm:ss] di awal setiap baris lirik (contoh: [00:04] Kau pungkiri dari semua pertanyaanku). " +
-            "Tulis HANYA daftar baris lirik dengan format [mm:ss] teks lirik, tanpa teks pembuka, tanpa penjelasan penutup, tanpa nomor urut, dan tanpa markdown code block (```).";
-
-          const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
-
-          const response = await fetch(endpoint, {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-              contents: [
+        const response = await fetch(endpoint, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-goog-api-key': apiKey
+          },
+          body: JSON.stringify({
+            contents: [{
+              parts: [
+                { text: promptText },
                 {
-                  parts: [
-                    { text: promptInstruction },
-                    {
-                      inlineData: {
-                        mimeType: mimeType,
-                        data: base64Audio
-                      }
-                    }
-                  ]
+                  inlineData: {
+                    mimeType: mimeType,
+                    data: base64Audio
+                  }
                 }
-              ],
-              generationConfig: {
-                temperature: 0.15
-              }
-            })
-          });
-
-          const data = await response.json();
-
-          if (!response.ok) {
-            const errMsg = data?.error?.message || `HTTP Error ${response.status}`;
-            throw new Error(errMsg);
-          }
-
-          let rawOutput = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
-          // Clean any accidental markdown fences if returned
-          rawOutput = rawOutput
-            .replace(/```[a-z]*\n?/gi, "")
-            .replace(/```/g, "")
-            .trim();
-
-          if (!rawOutput) {
-            throw new Error("Gemini tidak mengembalikan teks lirik.");
-          }
-
-          // Update textarea, parse lyrics, and reset player to 00:00
-          lyricsEditor.value = rawOutput;
-          parseLyrics(rawOutput);
-          resetToStart();
-
-          // Auto-save valid key if user forgot to click Simpan
-          if (!localStorage.getItem(STORAGE_KEY_API)) {
-            localStorage.setItem(STORAGE_KEY_API, apiKey);
-            updateApiKeyStatusUI();
-          }
-
-          showToast(`Berhasil! ${lyricsList.length} baris lirik otomatis terisi.`, "✨");
-        } catch (err) {
-          console.error("Gemini Transcription Error:", err);
-          showToast(`Gagal transkrip: ${err.message}`, "❌");
-        } finally {
-          btnAutoTranscribe.disabled = false;
-          btnAutoTranscribe.classList.remove("opacity-70", "cursor-wait");
-          transcribeSpinner.classList.add("hidden");
-          transcribeBtnLabel.textContent = "✨ Auto-Transkrip Lirik dari MP3";
-        }
-      }
-
-      btnAutoTranscribe.addEventListener("click", transcribeAudioWithGemini);
-
-      // --- 7. LYRICS PARSER ([mm:ss]) ---
-      function parseLyrics(rawText) {
-        const lines = rawText.split("\n");
-        const parsed = [];
-        const regex = /^\[(?:(\d+):)?(\d+(?:\.\d+)?)\]\s*(.+)$/;
-
-        for (const line of lines) {
-          const trimmed = line.trim();
-          if (!trimmed) continue;
-          const match = trimmed.match(regex);
-          if (match) {
-            const mins = match[1] ? parseInt(match[1], 10) : 0;
-            const secs = parseFloat(match[2]);
-            const timeInSeconds = mins * 60 + secs;
-            const text = match[3].trim();
-            parsed.push({ time: timeInSeconds, text });
-          }
-        }
-
-        parsed.sort((a, b) => a.time - b.time);
-        lyricsList = parsed;
-        parsedCountLabel.textContent = `${lyricsList.length} baris aktif`;
-        activeLineIndex = -1;
-      }
-
-      btnApplyLyrics.addEventListener("click", () => {
-        parseLyrics(lyricsEditor.value);
-        showToast(`${lyricsList.length} baris lirik diterapkan ke kanvas!`, "✓");
-      });
-
-      lyricsEditor.addEventListener("input", () => {
-        parseLyrics(lyricsEditor.value);
-      });
-
-      // --- 8. NEON THEMES ---
-      function setTheme(key) {
-        const t = THEMES[key];
-        if (!t) return;
-        activeTheme = t;
-        document.documentElement.style.setProperty("--primary", t.primary);
-        document.documentElement.style.setProperty("--secondary", t.secondary);
-        document.documentElement.style.setProperty("--primary-rgb", t.primaryRgb);
-        document.documentElement.style.setProperty("--secondary-rgb", t.secondaryRgb);
-
-        document.querySelectorAll(".theme-btn").forEach(btn => {
-          const isSelected = btn.dataset.theme === key;
-          btn.style.borderColor = isSelected ? t.primary : "rgba(51, 65, 85, 0.85)";
-          btn.style.color = isSelected ? t.primary : "#cbd5e1";
-          btn.style.backgroundColor = isSelected ? `rgba(${t.primaryRgb}, 0.14)` : "rgba(2, 6, 23, 0.65)";
-        });
-      }
-
-      document.querySelectorAll(".theme-btn").forEach(btn => {
-        btn.addEventListener("click", () => setTheme(btn.dataset.theme));
-      });
-
-      // --- 9. WEB AUDIO API SETUP ---
-      function ensureAudioGraph() {
-        if (!audioCtx) {
-          const AudioCtx = window.AudioContext || window.webkitAudioContext;
-          audioCtx = new AudioCtx();
-          analyser = audioCtx.createAnalyser();
-          analyser.fftSize = 128;
-          analyser.smoothingTimeConstant = 0.8;
-          freqData = new Uint8Array(analyser.frequencyBinCount);
-
-          mediaSourceNode = audioCtx.createMediaElementSource(audioEl);
-          streamDestNode = audioCtx.createMediaStreamDestination();
-
-          mediaSourceNode.connect(analyser);
-          analyser.connect(audioCtx.destination);
-          analyser.connect(streamDestNode);
-        }
-        if (audioCtx.state === "suspended") {
-          audioCtx.resume();
-        }
-      }
-
-      // --- 10. HANDLE AUDIO FILE UPLOAD & DRAG-DROP ---
-      function formatFileSize(bytes) {
-        if (bytes < 1024 * 1024) {
-          return `${(bytes / 1024).toFixed(1)} KB`;
-        }
-        return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
-      }
-
-      function handleAudioFile(file) {
-        if (!file) return;
-        try {
-          uploadedAudioFile = file;
-          const objectUrl = URL.createObjectURL(file);
-          audioEl.src = objectUrl;
-          hasAudioFile = true;
-
-          // Strip extension for clean <judul>.lyrics.js tab
-          const cleanTitle = file.name.replace(/\.[^/.]+$/, "");
-          inputSongTitle.value = cleanTitle;
-
-          uploadedFilename.textContent = file.name;
-          uploadedFilesize.textContent = `Ukuran: ${formatFileSize(file.size)} • Siap transkrip & render`;
-          audioStatusBadge.textContent = "Audio Siap ✓";
-          audioStatusBadge.className = "text-[11px] font-mono-code px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30";
-
-          // Check 20MB limit
-          if (file.size > MAX_GEMINI_FILE_BYTES) {
-            fileSizeWarning.classList.remove("hidden");
-          } else {
-            fileSizeWarning.classList.add("hidden");
-          }
-
-          audioEl.onloadedmetadata = () => {
-            totalDuration = Math.max(1, audioEl.duration);
-            timelineSlider.max = totalDuration.toFixed(1);
-            updateTimeDisplay();
-          };
-
-          audioEl.onended = () => {
-            if (isRecording) {
-              stopAndDownloadRecording();
-            } else {
-              setPlaying(false);
+              ]
+            }],
+            generationConfig: {
+              temperature: 0.2
             }
-          };
+          })
+        });
 
-          ensureAudioGraph();
-          resetToStart();
-          showToast(`Audio "${file.name}" dimuat! Klik Auto-Transkrip jika ingin buat lirik otomatis.`, "🎵");
-        } catch (err) {
-          showToast("Gagal membaca file audio.", "⚠️");
+        const data = await response.json();
+
+        if (!response.ok) {
+          const errMsg = data?.error?.message || `HTTP ${response.status}`;
+          throw new Error(errMsg);
         }
+
+        const rawLyrics = data?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('\n').trim();
+        if (!rawLyrics) {
+          throw new Error('Model tidak mengembalikan teks lirik. Coba ulangi.');
+        }
+
+        // Clean potential markdown fences
+        const cleanedLyrics = rawLyrics
+          .replace(/```[a-z]*\n?/gi, '')
+          .replace(/```/g, '')
+          .trim();
+
+        document.getElementById('lyrics-textarea').value = cleanedLyrics;
+        parseAndApplyLyrics(true);
+        restartAudio();
+        showToast('Lirik & timestamp otomatis berhasil dibuat!', 'success');
+      } catch (err) {
+        console.error('Transcribe error:', err);
+        showToast(`Gagal transkrip: ${err.message}`, 'error');
+      } finally {
+        btn.disabled = false;
+        btn.classList.remove('opacity-70', 'cursor-not-allowed');
+        btnText.textContent = 'Auto-Transkrip Lirik dari MP3 (Gemini AI)';
       }
+    }
 
-      audioInput.addEventListener("change", (e) => handleAudioFile(e.target.files[0]));
-
-      dropZone.addEventListener("dragover", (e) => {
-        e.preventDefault();
-        dropZone.style.borderColor = activeTheme.primary;
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const res = reader.result;
+          const idx = res.indexOf(',');
+          resolve(idx >= 0 ? res.slice(idx + 1) : res);
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
       });
-      dropZone.addEventListener("dragleave", () => {
-        dropZone.style.borderColor = "";
-      });
-      dropZone.addEventListener("drop", (e) => {
-        e.preventDefault();
-        dropZone.style.borderColor = "";
-        if (e.dataTransfer.files && e.dataTransfer.files[0]) {
-          handleAudioFile(e.dataTransfer.files[0]);
-        }
-      });
+    }
 
-      // --- 11. PLAYBACK & CLEAN SCREEN-RECORD MODE (H) ---
-      function formatSeconds(sec) {
-        const s = Math.max(0, Math.floor(sec));
-        const m = Math.floor(s / 60).toString().padStart(2, "0");
-        const rem = (s % 60).toString().padStart(2, "0");
-        return `${m}:${rem}`;
-      }
+    // ==========================================
+    // LYRICS PARSER
+    // ==========================================
+    function parseAndApplyLyrics(notify = false) {
+      const raw = document.getElementById('lyrics-textarea').value;
+      const lines = raw.split('\n');
+      const parsed = [];
 
-      function updateTimeDisplay() {
-        timeReadout.textContent = `${formatSeconds(currentTime)} / ${formatSeconds(totalDuration)}`;
-        timelineSlider.value = currentTime;
-      }
+      const regex = /^\[(\d{1,2}):(\d{2}(?:\.\d+)?)\]\s*(.+)$/;
 
-      function setPlaying(shouldPlay) {
-        isPlaying = shouldPlay;
-        if (isPlaying) {
-          if (hasAudioFile) {
-            ensureAudioGraph();
-            audioEl.play().catch(() => {});
-          }
-          lastFrameTime = performance.now();
-          playBtnIcon.textContent = "❚❚";
-          playBtnText.textContent = "Pause";
-        } else {
-          if (hasAudioFile) {
-            audioEl.pause();
-          }
-          playBtnIcon.textContent = "▶";
-          playBtnText.textContent = "Play";
-        }
-      }
-
-      function resetToStart() {
-        currentTime = 0;
-        activeLineIndex = -1;
-        if (hasAudioFile) {
-          audioEl.currentTime = 0;
-        }
-        updateTimeDisplay();
-      }
-
-      function toggleCleanScreenMode() {
-        const active = document.body.classList.toggle("record-screen-mode");
-        btnExitCleanMode.classList.toggle("hidden", !active);
-        if (active) {
-          showToast("Mode Rekam Layar aktif. Tekan [H] untuk kembali.", "🖥️");
-        }
-      }
-
-      btnPlay.addEventListener("click", () => setPlaying(!isPlaying));
-      btnReset.addEventListener("click", () => {
-        resetToStart();
-        setPlaying(true);
-      });
-      btnCleanMode.addEventListener("click", toggleCleanScreenMode);
-      btnExitCleanMode.addEventListener("click", toggleCleanScreenMode);
-
-      document.addEventListener("keydown", (e) => {
-        const tag = (e.target && e.target.tagName) || "";
-        if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
-        if (e.key === "h" || e.key === "H") {
-          toggleCleanScreenMode();
-        } else if (e.code === "Space") {
-          e.preventDefault();
-          setPlaying(!isPlaying);
-        }
-      });
-
-      timelineSlider.addEventListener("input", (e) => {
-        const val = parseFloat(e.target.value);
-        currentTime = val;
-        if (hasAudioFile) {
-          audioEl.currentTime = val;
-        }
-        activeLineIndex = -1;
-        updateTimeDisplay();
-      });
-
-      offsetSlider.addEventListener("input", (e) => {
-        syncOffset = parseFloat(e.target.value);
-        offsetReadout.textContent = `${syncOffset >= 0 ? "+" : ""}${syncOffset.toFixed(1)}s`;
-        activeLineIndex = -1;
-      });
-
-      // --- 12. MEDIARECORDER AUTO-RENDER & DOWNLOAD VIDEO ---
-      function detectSupportedMime() {
-        const candidates = [
-          { mimeType: "video/mp4;codecs=avc1", ext: "mp4", label: "MP4 (H.264)" },
-          { mimeType: "video/mp4", ext: "mp4", label: "MP4" },
-          { mimeType: "video/webm;codecs=vp9,opus", ext: "webm", label: "WebM (VP9)" },
-          { mimeType: "video/webm;codecs=vp8,opus", ext: "webm", label: "WebM (VP8)" },
-          { mimeType: "video/webm", ext: "webm", label: "WebM" }
-        ];
-        if (typeof MediaRecorder === "undefined") {
-          codecBadge.textContent = "Export: Tidak didukung";
-          return;
-        }
-        for (const c of candidates) {
-          if (MediaRecorder.isTypeSupported(c.mimeType)) {
-            selectedMime = c;
-            codecBadge.textContent = `Export: ${c.label}`;
-            return;
-          }
-        }
-      }
-
-      function startAutoRender() {
-        if (isRecording) return;
-
-        if (!hasAudioFile) {
-          showToast("Merekam visual kanvas (upload MP3 jika ingin suara lagu ikut terekam).", "🎬");
-        } else {
-          ensureAudioGraph();
-        }
-
-        resetToStart();
-
-        const canvasStream = canvas.captureStream(30);
-        const combinedTracks = [...canvasStream.getVideoTracks()];
-
-        if (hasAudioFile && streamDestNode) {
-          streamDestNode.stream.getAudioTracks().forEach(track => combinedTracks.push(track));
-        }
-
-        const mixedStream = new MediaStream(combinedTracks);
-        recordedChunks = [];
-
-        try {
-          mediaRecorder = new MediaRecorder(mixedStream, {
-            mimeType: selectedMime.mimeType,
-            videoBitsPerSecond: 5500000
+      for (const line of lines) {
+        const trimmed = line.trim();
+        if (!trimmed) continue;
+        const m = trimmed.match(regex);
+        if (m) {
+          const mins = parseInt(m[1], 10);
+          const secs = parseFloat(m[2]);
+          parsed.push({
+            time: mins * 60 + secs,
+            text: m[3].trim()
           });
-        } catch (err) {
-          mediaRecorder = new MediaRecorder(mixedStream);
+        } else {
+          const lastTime = parsed.length > 0 ? parsed[parsed.length - 1].time + 4 : 0;
+          parsed.push({
+            time: lastTime,
+            text: trimmed
+          });
         }
+      }
 
-        mediaRecorder.ondataavailable = (event) => {
-          if (event.data && event.data.size > 0) {
-            recordedChunks.push(event.data);
-          }
+      parsed.sort((a, b) => a.time - b.time);
+      state.lyrics = parsed;
+
+      if (!state.hasAudioFile && parsed.length > 0) {
+        state.simDuration = Math.max(30, parsed[parsed.length - 1].time + 8);
+        document.getElementById('seek-bar').max = state.simDuration;
+        document.getElementById('time-total').textContent = formatTime(state.simDuration);
+      }
+
+      if (notify) {
+        showToast(`${parsed.length} baris lirik diterapkan ke layar!`, 'success');
+      }
+    }
+
+    // ==========================================
+    // CANVAS RENDERING ENGINE (720x1280 9:16 HD)
+    // ==========================================
+    function getCurrentPlaybackState() {
+      if (state.hasAudioFile) {
+        return {
+          currentTime: audioEl.currentTime || 0,
+          duration: audioEl.duration || 75
         };
-
-        mediaRecorder.onstop = () => {
-          isRecording = false;
-          recordingBanner.classList.add("hidden");
-          btnAutoRender.disabled = false;
-          btnAutoRender.classList.remove("opacity-50", "cursor-not-allowed");
-
-          if (recordedChunks.length === 0) return;
-
-          const blob = new Blob(recordedChunks, { type: selectedMime.mimeType });
-          const downloadUrl = URL.createObjectURL(blob);
-
-          const baseName = (inputSongTitle.value || "amnesia")
-            .replace(/\.[^/.]+$/, "")
-            .replace(/[^a-z0-9_-]/gi, "-")
-            .toLowerCase();
-
-          const a = document.createElement("a");
-          a.style.display = "none";
-          a.href = downloadUrl;
-          a.download = `${baseName}-vibecoding-9x16.${selectedMime.ext}`;
-          document.body.appendChild(a);
-          a.click();
-
-          setTimeout(() => {
-            document.body.removeChild(a);
-            URL.revokeObjectURL(downloadUrl);
-          }, 500);
-
-          showToast(`Render selesai & otomatis terunduh! (.${selectedMime.ext})`, "🎉");
-        };
-
-        isRecording = true;
-        recordStartMs = performance.now();
-        recordingBanner.classList.remove("hidden");
-        btnAutoRender.disabled = true;
-        btnAutoRender.classList.add("opacity-50", "cursor-not-allowed");
-
-        mediaRecorder.start(250);
-        setPlaying(true);
       }
+      return {
+        currentTime: state.simTime,
+        duration: state.simDuration
+      };
+    }
 
-      function stopAndDownloadRecording() {
-        if (!isRecording || !mediaRecorder) return;
-        setPlaying(false);
-        if (mediaRecorder.state !== "inactive") {
-          mediaRecorder.stop();
+    function computeLiveSpectrum(currentTime, isPlaying) {
+      const barCount = 48;
+      const values = new Array(barCount).fill(0.06);
+
+      if (state.hasAudioFile && analyser && isPlaying) {
+        analyser.getByteFrequencyData(freqData);
+        for (let i = 0; i < barCount; i++) {
+          // Symmetric mirror mapping from center for energetic visual balance
+          const distFromCenter = Math.abs(i - (barCount - 1) / 2) / ((barCount - 1) / 2);
+          const binIndex = Math.min(freqData.length - 1, Math.floor(Math.pow(distFromCenter, 1.35) * 75));
+          const rawVal = freqData[binIndex] / 255;
+          // Boost sensitivity for punchier movement
+          const boosted = Math.min(1, Math.pow(rawVal, 0.78) * 1.25);
+          values[i] = Math.max(0.05, boosted);
+        }
+      } else if (isPlaying) {
+        // Energetic rhythmic simulation when previewing without audio file
+        for (let i = 0; i < barCount; i++) {
+          const distFromCenter = Math.abs(i - (barCount - 1) / 2) / ((barCount - 1) / 2);
+          const beat = Math.pow(Math.abs(Math.sin(currentTime * 4.2)), 2.2);
+          const wave1 = Math.sin(currentTime * 9.5 + i * 0.35) * 0.5 + 0.5;
+          const wave2 = Math.cos(currentTime * 15.0 - i * 0.5) * 0.5 + 0.5;
+          const centerWeight = 1 - distFromCenter * 0.55;
+          values[i] = Math.max(0.06, Math.min(1, (beat * 0.55 + wave1 * 0.25 + wave2 * 0.2) * centerWeight));
         }
       }
 
-      btnAutoRender.addEventListener("click", startAutoRender);
-      btnStopRecord.addEventListener("click", stopAndDownloadRecording);
-
-      // --- 13. CANVAS RENDERING HELPERS ---
-      const floatingTokens = [
-        "const", "=>", "{}", "01", "async", "await", "export", "return",
-        "0xF5", "null", "true", "heart()", "[]", "import"
-      ];
-      const bgParticles = Array.from({ length: 26 }, (_, i) => ({
-        x: Math.random() * 720,
-        y: Math.random() * 1280,
-        speed: 0.35 + Math.random() * 0.65,
-        size: 14 + Math.floor(Math.random() * 7),
-        token: floatingTokens[i % floatingTokens.length],
-        alpha: 0.06 + Math.random() * 0.09
-      }));
-
-      function wrapTextLines(context, text, maxWidth) {
-        const words = text.split(" ");
-        const lines = [];
-        let currentLine = "";
-
-        for (let i = 0; i < words.length; i++) {
-          const testLine = currentLine ? `${currentLine} ${words[i]}` : words[i];
-          if (context.measureText(testLine).width > maxWidth && currentLine) {
-            lines.push(currentLine);
-            currentLine = words[i];
-          } else {
-            currentLine = testLine;
-          }
+      // Smooth interpolation + peak caps
+      for (let i = 0; i < barCount; i++) {
+        smoothBars[i] += (values[i] - smoothBars[i]) * 0.38;
+        if (smoothBars[i] >= peakCaps[i]) {
+          peakCaps[i] = smoothBars[i];
+        } else {
+          peakCaps[i] = Math.max(smoothBars[i], peakCaps[i] - 0.014);
         }
-        if (currentLine) {
-          lines.push(currentLine);
-        }
-        return lines;
       }
 
-      function roundRectPath(c, x, y, w, h, r) {
-        c.beginPath();
-        c.moveTo(x + r, y);
-        c.arcTo(x + w, y, x + w, y + h, r);
-        c.arcTo(x + w, y + h, x, y + h, r);
-        c.arcTo(x, y + h, x, y, r);
-        c.arcTo(x, y, x + w, y, r);
-        c.closePath();
-      }
+      return { bars: smoothBars, caps: peakCaps };
+    }
 
-      // --- 14. MAIN 720x1280 HD CANVAS RENDERER ---
-      function renderCanvasFrame(nowMs, effectiveTime) {
-        const W = 720;
-        const H = 1280;
+    function drawFrame(currentTime, duration, spectrumData, animClock) {
+      const W = 720;
+      const H = 1280;
+      const primary = state.primaryColor;
+      const accent = state.accentColor;
+      const bg = state.bgColor;
 
-        // A. Deep Cyberpunk IDE Background
-        ctx.fillStyle = activeTheme.bg;
-        ctx.fillRect(0, 0, W, H);
+      // 1. Background Fill + Ambient Radial Glow
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
 
-        // Ambient Radial Glows
-        const gradTop = ctx.createRadialGradient(W * 0.5, H * 0.22, 20, W * 0.5, H * 0.22, 460);
-        gradTop.addColorStop(0, `rgba(${activeTheme.secondaryRgb}, 0.16)`);
-        gradTop.addColorStop(1, "rgba(0,0,0,0)");
-        ctx.fillStyle = gradTop;
-        ctx.fillRect(0, 0, W, H);
+      const radial = ctx.createRadialGradient(W * 0.5, H * 0.42, 40, W * 0.5, H * 0.45, 620);
+      radial.addColorStop(0, hexToRgba(primary, 0.14));
+      radial.addColorStop(0.55, hexToRgba(accent, 0.06));
+      radial.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      ctx.fillStyle = radial;
+      ctx.fillRect(0, 0, W, H);
 
-        const gradBot = ctx.createRadialGradient(W * 0.5, H * 0.82, 20, W * 0.5, H * 0.82, 480);
-        gradBot.addColorStop(0, `rgba(${activeTheme.primaryRgb}, 0.14)`);
-        gradBot.addColorStop(1, "rgba(0,0,0,0)");
-        ctx.fillStyle = gradBot;
-        ctx.fillRect(0, 0, W, H);
-
-        // Moving Cyber Grid
-        ctx.strokeStyle = `rgba(${activeTheme.primaryRgb}, 0.055)`;
-        ctx.lineWidth = 1;
-        const gridStep = 48;
-        const gridOffsetY = (nowMs * 0.025) % gridStep;
-        for (let x = 0; x <= W; x += gridStep) {
-          ctx.beginPath();
-          ctx.moveTo(x, 0);
-          ctx.lineTo(x, H);
-          ctx.stroke();
-        }
-        for (let y = gridOffsetY - gridStep; y <= H; y += gridStep) {
-          ctx.beginPath();
-          ctx.moveTo(0, y);
-          ctx.lineTo(W, y);
-          ctx.stroke();
-        }
-
-        // Floating Code Tokens
-        bgParticles.forEach(p => {
-          p.y -= isPlaying ? p.speed * 1.4 : p.speed * 0.35;
-          if (p.y < -30) {
-            p.y = H + 30;
-            p.x = 30 + Math.random() * (W - 90);
-          }
-          ctx.font = `600 ${p.size}px 'JetBrains Mono', monospace`;
-          ctx.fillStyle = `rgba(${activeTheme.primaryRgb}, ${p.alpha})`;
-          ctx.fillText(p.token, p.x, p.y);
-        });
-
-        // B. Outer Dark Code Editor Window Frame
-        const winX = 34;
-        const winY = 44;
-        const winW = W - 68;
-        const winH = H - 88;
-
-        ctx.save();
-        roundRectPath(ctx, winX, winY, winW, winH, 24);
-        ctx.fillStyle = activeTheme.cardBg;
-        ctx.fill();
-        ctx.lineWidth = 2;
-        ctx.strokeStyle = `rgba(${activeTheme.primaryRgb}, 0.34)`;
-        ctx.stroke();
-        ctx.restore();
-
-        // Top Window Title Bar
-        const headerH = 64;
-        ctx.save();
-        roundRectPath(ctx, winX, winY, winW, headerH, 24);
-        ctx.clip();
-        ctx.fillStyle = "rgba(15, 23, 42, 0.88)";
-        ctx.fillRect(winX, winY, winW, headerH);
-        ctx.restore();
-
-        ctx.strokeStyle = "rgba(255, 255, 255, 0.08)";
-        ctx.lineWidth = 1.5;
+      // Subtle Cyber Grid
+      ctx.strokeStyle = hexToRgba(primary, 0.055);
+      ctx.lineWidth = 1;
+      const gridStep = 48;
+      for (let x = 0; x <= W; x += gridStep) {
         ctx.beginPath();
-        ctx.moveTo(winX, winY + headerH);
-        ctx.lineTo(winX + winW, winY + headerH);
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, H);
         ctx.stroke();
+      }
+      for (let y = 0; y <= H; y += gridStep) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(W, y);
+        ctx.stroke();
+      }
 
-        // Window Traffic Light Dots (Red, Yellow, Green)
-        const dotY = winY + 32;
-        ["#ff5f56", "#ffbd2e", "#27c93f"].forEach((col, idx) => {
-          ctx.beginPath();
-          ctx.arc(winX + 28 + idx * 22, dotY, 7, 0, Math.PI * 2);
-          ctx.fillStyle = col;
+      // 2. Main IDE Window Container
+      const padX = 36;
+      const topY = 76;
+      const boxW = W - padX * 2;
+      const boxH = H - 152;
+
+      ctx.save();
+      roundRect(ctx, padX, topY, boxW, boxH, 28);
+      ctx.fillStyle = 'rgba(8, 13, 24, 0.84)';
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = hexToRgba(primary, 0.45);
+      ctx.shadowColor = hexToRgba(primary, 0.25);
+      ctx.shadowBlur = 24;
+      ctx.stroke();
+      ctx.restore();
+
+      // 3. Window Top Header Bar
+      const headerH = 68;
+      ctx.save();
+      roundRectTop(ctx, padX, topY, boxW, headerH, 28);
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.92)';
+      ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(padX, topY + headerH);
+      ctx.lineTo(padX + boxW, topY + headerH);
+      ctx.strokeStyle = hexToRgba(primary, 0.22);
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      ctx.restore();
+
+      // Traffic Lights
+      const dotY = topY + headerH / 2;
+      const dots = ['#ff5f56', '#ffbd2e', '#27c93f'];
+      dots.forEach((col, idx) => {
+        ctx.beginPath();
+        ctx.arc(padX + 30 + idx * 24, dotY, 7.5, 0, Math.PI * 2);
+        ctx.fillStyle = col;
+        ctx.fill();
+      });
+
+      // File Tab Pill
+      const tabText = `${state.songTitle}.lyrics.js`;
+      ctx.font = '600 18px "Fira Code", monospace';
+      const maxTabW = 330;
+      const displayTab = truncateText(ctx, tabText, maxTabW - 32);
+      const tabW = Math.min(maxTabW, ctx.measureText(displayTab).width + 32);
+      const tabX = padX + 114;
+      const tabY = topY + 15;
+      const tabH = 38;
+
+      roundRect(ctx, tabX, tabY, tabW, tabH, 10);
+      ctx.fillStyle = hexToRgba(primary, 0.12);
+      ctx.fill();
+      ctx.strokeStyle = hexToRgba(primary, 0.45);
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+
+      ctx.fillStyle = primary;
+      ctx.textBaseline = 'middle';
+      ctx.fillText(displayTab, tabX + 16, tabY + tabH / 2 + 1);
+
+      // REC / LIVE Badge on right of header
+      const recText = '● 9:16 HD';
+      ctx.font = '700 15px "Fira Code", monospace';
+      const recW = ctx.measureText(recText).width + 20;
+      const recX = padX + boxW - recW - 22;
+      roundRect(ctx, recX, tabY + 3, recW, 32, 8);
+      ctx.fillStyle = 'rgba(244, 63, 94, 0.16)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(244, 63, 94, 0.5)';
+      ctx.stroke();
+      ctx.fillStyle = '#fb7185';
+      ctx.fillText(recText, recX + 10, tabY + 19);
+
+      // 4. Code Editor Syntax Intro
+      let cursorY = topY + headerH + 38;
+      const codeX = padX + 82;
+      const lineNumX = padX + 46;
+
+      drawCodeHeaderLine(ctx, '01', lineNumX, codeX, cursorY, [
+        { text: state.watermark || '// @ceritAI.Asix', color: '#64748b' }
+      ]);
+      cursorY += 34;
+
+      drawCodeHeaderLine(ctx, '02', lineNumX, codeX, cursorY, [
+        { text: 'const ', color: accent },
+        { text: 'track ', color: '#e2e8f0' },
+        { text: '= ', color: primary },
+        { text: `"${truncateText(ctx, state.songTitle, 260)}"`, color: '#fbbf24' },
+        { text: ';', color: '#94a3b8' }
+      ]);
+      cursorY += 34;
+
+      drawCodeHeaderLine(ctx, '03', lineNumX, codeX, cursorY, [
+        { text: 'async function ', color: accent },
+        { text: 'playVibe', color: primary },
+        { text: '() {', color: '#e2e8f0' }
+      ]);
+      cursorY += 44;
+
+      // 5. Lyrics Viewport (Clipped Area)
+      const lyricsTopY = cursorY;
+      const lyricsBottomY = topY + boxH - 255;
+      const lyricsViewportH = lyricsBottomY - lyricsTopY;
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(padX + 4, lyricsTopY - 10, boxW - 8, lyricsViewportH + 10);
+      ctx.clip();
+
+      const effectiveTime = currentTime + state.syncOffset;
+      const lyrics = state.lyrics;
+
+      let activeIdx = -1;
+      for (let i = 0; i < lyrics.length; i++) {
+        if (effectiveTime >= lyrics[i].time) {
+          activeIdx = i;
+        } else {
+          break;
+        }
+      }
+
+      // Check if in instrumental break (more than 7.5s since active line started and next line is still > 2s away)
+      let isInstrumental = false;
+      if (activeIdx >= 0 && activeIdx < lyrics.length - 1) {
+        const elapsedSinceLine = effectiveTime - lyrics[activeIdx].time;
+        const timeToNext = lyrics[activeIdx + 1].time - effectiveTime;
+        if (elapsedSinceLine > 7.5 && timeToNext > 2.0) {
+          isInstrumental = true;
+        }
+      } else if (activeIdx === -1 && lyrics.length > 0 && lyrics[0].time - effectiveTime > 2.0) {
+        isInstrumental = true;
+      }
+
+      const rowHeight = 112;
+      const targetFocusIdx = activeIdx >= 0 ? activeIdx : 0;
+      const centerOffsetY = lyricsTopY + lyricsViewportH * 0.36;
+      const scrollOffset = centerOffsetY - targetFocusIdx * rowHeight;
+
+      const maxTextWidth = boxW - 125;
+
+      lyrics.forEach((item, idx) => {
+        const rowY = scrollOffset + idx * rowHeight;
+        if (rowY < lyricsTopY - 120 || rowY > lyricsBottomY + 80) return;
+
+        const isCurrent = idx === activeIdx && !isInstrumental;
+        const isPast = idx < activeIdx || (idx === activeIdx && isInstrumental);
+        const lineNumStr = String(idx + 4).padStart(2, '0');
+
+        // Line Number
+        ctx.font = '500 18px "Fira Code", monospace';
+        ctx.textAlign = 'right';
+        ctx.fillStyle = isCurrent ? primary : 'rgba(100, 116, 139, 0.55)';
+        ctx.fillText(lineNumStr, lineNumX, rowY + 26);
+        ctx.textAlign = 'left';
+
+        if (isCurrent) {
+          // Glowing Active Row Card
+          roundRect(ctx, padX + 64, rowY - 6, boxW - 86, 86, 14);
+          ctx.fillStyle = hexToRgba(primary, 0.13);
           ctx.fill();
-        });
+          ctx.lineWidth = 1.8;
+          ctx.strokeStyle = hexToRgba(primary, 0.65);
+          ctx.stroke();
 
-        // Tab File Name: <judul>.lyrics.js
-        const rawTitle = (inputSongTitle.value.trim() || "amnesia").replace(/\.[^/.]+$/, "");
-        const slugTitle = rawTitle.slice(0, 18);
-        const tabText = `${slugTitle}.lyrics.js`;
-        ctx.font = "600 15px 'JetBrains Mono', monospace";
-        const tabW = Math.min(315, ctx.measureText(tabText).width + 30);
-        const tabX = winX + 102;
+          // Left Accent Bar
+          roundRect(ctx, padX + 64, rowY + 6, 5, 62, 3);
+          ctx.fillStyle = primary;
+          ctx.fill();
 
-        roundRectPath(ctx, tabX, winY + 14, tabW, 36, 10);
-        ctx.fillStyle = `rgba(${activeTheme.primaryRgb}, 0.1)`;
+          // Typewriter character reveal
+          const nextTime = idx < lyrics.length - 1 ? lyrics[idx + 1].time : item.time + 5.5;
+          const lineSpan = Math.max(1.4, Math.min(4.2, (nextTime - item.time) * 0.72));
+          const progress = Math.max(0, Math.min(1, (effectiveTime - item.time) / lineSpan));
+          const charCount = Math.max(1, Math.ceil(item.text.length * progress));
+          const visibleStr = item.text.slice(0, charCount);
+
+          ctx.font = '700 25px "Fira Code", monospace';
+          const wrapped = wrapTextLines(ctx, visibleStr, maxTextWidth, 2);
+
+          ctx.save();
+          ctx.shadowColor = hexToRgba(primary, 0.75);
+          ctx.shadowBlur = 14;
+          ctx.fillStyle = '#ffffff';
+
+          wrapped.forEach((wLine, wIdx) => {
+            const lineY = rowY + 26 + wIdx * 34;
+            ctx.fillText(wLine, codeX, lineY);
+
+            // Blinking neon cursor at end of last visible line
+            if (wIdx === wrapped.length - 1) {
+              const blink = Math.floor(animClock * 3.5) % 2 === 0;
+              if (blink) {
+                const textW = ctx.measureText(wLine).width;
+                ctx.fillStyle = primary;
+                ctx.fillRect(codeX + textW + 6, lineY - 14, 11, 24);
+                ctx.fillStyle = '#ffffff';
+              }
+            }
+          });
+          ctx.restore();
+        } else {
+          // Inactive / Upcoming / Past Line
+          ctx.font = '500 22px "Fira Code", monospace';
+          const wrapped = wrapTextLines(ctx, item.text, maxTextWidth, 2);
+          ctx.fillStyle = isPast ? 'rgba(148, 163, 184, 0.35)' : 'rgba(203, 213, 225, 0.62)';
+          wrapped.forEach((wLine, wIdx) => {
+            ctx.fillText(wLine, codeX, rowY + 26 + wIdx * 30);
+          });
+        }
+      });
+
+      // Instrumental Interlude Banner if active
+      if (isInstrumental) {
+        const pulse = 0.65 + 0.35 * Math.sin(animClock * 5);
+        const instY = lyricsBottomY - 46;
+        roundRect(ctx, codeX, instY, boxW - 118, 38, 10);
+        ctx.fillStyle = hexToRgba(accent, 0.14);
         ctx.fill();
-        ctx.strokeStyle = `rgba(${activeTheme.primaryRgb}, 0.35)`;
-        ctx.lineWidth = 1;
+        ctx.strokeStyle = hexToRgba(accent, 0.45);
         ctx.stroke();
 
-        ctx.fillStyle = activeTheme.primary;
-        ctx.fillText(tabText, tabX + 15, winY + 37);
+        ctx.font = '600 17px "Fira Code", monospace';
+        ctx.fillStyle = hexToRgba(accent, pulse);
+        ctx.fillText('/* ♪ instrumental_vibe.play() ... */', codeX + 16, instY + 20);
+      }
 
-        // Blinking Indicator: ● REC 9:16
-        const recBlink = Math.floor(nowMs / 500) % 2 === 0;
-        const recBadgeText = "● REC 9:16";
-        ctx.font = "700 14px 'JetBrains Mono', monospace";
-        const recBadgeW = ctx.measureText(recBadgeText).width + 22;
-        const recBadgeX = winX + winW - recBadgeW - 18;
+      ctx.restore();
 
-        roundRectPath(ctx, recBadgeX, winY + 15, recBadgeW, 34, 9);
-        ctx.fillStyle = "rgba(244, 63, 94, 0.18)";
+      // Closing brace line
+      const closeLineY = lyricsBottomY + 24;
+      drawCodeHeaderLine(ctx, String(lyrics.length + 4).padStart(2, '0'), lineNumX, codeX, closeLineY, [
+        { text: '}', color: '#e2e8f0' }
+      ]);
+
+      // 6. Dynamic Rainbow Neon Audio Spectrum Box
+      const specBoxX = padX + 24;
+      const specBoxY = topY + boxH - 196;
+      const specBoxW = boxW - 48;
+      const specBoxH = 122;
+
+      roundRect(ctx, specBoxX, specBoxY, specBoxW, specBoxH, 18);
+      ctx.fillStyle = 'rgba(4, 8, 16, 0.88)';
+      ctx.fill();
+      ctx.strokeStyle = hexToRgba(primary, 0.25);
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+
+      const bars = spectrumData.bars;
+      const caps = spectrumData.caps;
+      const barCount = bars.length;
+      const innerPad = 18;
+      const usableW = specBoxW - innerPad * 2;
+      const slotW = usableW / barCount;
+      const barW = Math.max(4, slotW * 0.64);
+      const baseLineY = specBoxY + specBoxH - 16;
+      const maxBarH = specBoxH - 34;
+
+      const hueShift = (animClock * 42) % 360;
+
+      for (let i = 0; i < barCount; i++) {
+        const val = bars[i];
+        const capVal = caps[i];
+        const bHeight = Math.max(6, val * maxBarH);
+        const bx = specBoxX + innerPad + i * slotW + (slotW - barW) / 2;
+        const by = baseLineY - bHeight;
+
+        // Multi-color Rainbow Neon Hue across bars + time shimmer
+        const hue = (hueShift + (i / barCount) * 320) % 360;
+        const barColorTop = `hsl(${hue}, 100%, 62%)`;
+        const barColorBot = `hsl(${(hue + 35) % 360}, 95%, 45%)`;
+
+        const grad = ctx.createLinearGradient(bx, by, bx, baseLineY);
+        grad.addColorStop(0, barColorTop);
+        grad.addColorStop(1, barColorBot);
+
+        ctx.save();
+        ctx.shadowColor = `hsla(${hue}, 100%, 58%, 0.65)`;
+        ctx.shadowBlur = 10;
+        roundRect(ctx, bx, by, barW, bHeight, barW / 2);
+        ctx.fillStyle = grad;
         ctx.fill();
-        ctx.strokeStyle = "rgba(244, 63, 94, 0.45)";
-        ctx.lineWidth = 1;
-        ctx.stroke();
 
-        ctx.fillStyle = recBlink ? "#fb7185" : "rgba(251, 113, 133, 0.45)";
-        ctx.fillText(recBadgeText, recBadgeX + 11, winY + 37);
+        // Floating Peak Cap Dot
+        const capY = baseLineY - Math.max(8, capVal * maxBarH) - 5;
+        ctx.fillStyle = '#ffffff';
+        roundRect(ctx, bx, capY, barW, 3.5, 2);
+        ctx.fill();
+        ctx.restore();
+      }
 
-        // C. Syntax-Highlighted Code Header (Lines 01 - 03)
-        const gutterX = winX + 24;
-        const codeX = winX + 74;
-        let cursorY = winY + 112;
+      // 7. Bottom Progress Bar & Footer Info
+      const progX = padX + 26;
+      const progY = topY + boxH - 52;
+      const progW = boxW - 52;
+      const pct = duration > 0 ? Math.max(0, Math.min(1, currentTime / duration)) : 0;
 
-        // Gutter Vertical Divider
-        ctx.strokeStyle = "rgba(255, 255, 255, 0.06)";
-        ctx.beginPath();
-        ctx.moveTo(winX + 58, winY + headerH + 14);
-        ctx.lineTo(winX + 58, winY + winH - 210);
-        ctx.stroke();
+      roundRect(ctx, progX, progY, progW, 7, 4);
+      ctx.fillStyle = 'rgba(30, 41, 59, 0.9)';
+      ctx.fill();
 
-        const watermarkHandle = inputWatermark.value.trim() || "@ceritAI.Asix";
+      if (pct > 0) {
+        const pGrad = ctx.createLinearGradient(progX, progY, progX + progW, progY);
+        pGrad.addColorStop(0, primary);
+        pGrad.addColorStop(1, accent);
+        roundRect(ctx, progX, progY, Math.max(8, progW * pct), 7, 4);
+        ctx.fillStyle = pGrad;
+        ctx.fill();
+      }
 
-        // Line 01: // @ceritAI.Asix
-        ctx.font = "500 17px 'JetBrains Mono', monospace";
-        ctx.fillStyle = "#475569";
-        ctx.fillText("01", gutterX, cursorY);
-        ctx.fillStyle = "#64748b";
-        ctx.fillText(`// ${watermarkHandle} — vibecoding studio`, codeX, cursorY);
+      ctx.font = '500 16px "Fira Code", monospace';
+      ctx.fillStyle = '#94a3b8';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(`${formatTime(currentTime)} / ${formatTime(duration)}`, progX, progY + 24);
 
-        // Line 02: const track = "<judul>";
-        cursorY += 34;
-        ctx.fillStyle = "#475569";
-        ctx.fillText("02", gutterX, cursorY);
+      ctx.textAlign = 'right';
+      ctx.fillStyle = primary;
+      ctx.fillText(state.watermark || '// @ceritAI.Asix', progX + progW, progY + 24);
+      ctx.textAlign = 'left';
+    }
 
-        let lx = codeX;
-        ctx.fillStyle = activeTheme.secondary;
-        ctx.fillText("const ", lx, cursorY);
-        lx += ctx.measureText("const ").width;
-        ctx.fillStyle = "#e2e8f0";
-        ctx.fillText("track ", lx, cursorY);
-        lx += ctx.measureText("track ").width;
-        ctx.fillStyle = activeTheme.secondary;
-        ctx.fillText("= ", lx, cursorY);
-        lx += ctx.measureText("= ").width;
-        ctx.fillStyle = activeTheme.primary;
-        ctx.fillText(`"${rawTitle.slice(0, 26)}";`, lx, cursorY);
+    function drawCodeHeaderLine(ctx, numStr, numX, codeX, y, tokens) {
+      ctx.font = '500 18px "Fira Code", monospace';
+      ctx.textBaseline = 'middle';
+      ctx.textAlign = 'right';
+      ctx.fillStyle = 'rgba(100, 116, 139, 0.55)';
+      ctx.fillText(numStr, numX, y);
+      ctx.textAlign = 'left';
 
-        // Line 03: async function streamLyrics() {
-        cursorY += 34;
-        ctx.fillStyle = "#475569";
-        ctx.fillText("03", gutterX, cursorY);
+      let curX = codeX;
+      for (const tok of tokens) {
+        ctx.fillStyle = tok.color;
+        ctx.fillText(tok.text, curX, y);
+        curX += ctx.measureText(tok.text).width;
+      }
+    }
 
-        lx = codeX;
-        ctx.fillStyle = activeTheme.secondary;
-        ctx.fillText("async function ", lx, cursorY);
-        lx += ctx.measureText("async function ").width;
-        ctx.fillStyle = activeTheme.primary;
-        ctx.fillText("streamLyrics", lx, cursorY);
-        lx += ctx.measureText("streamLyrics").width;
-        ctx.fillStyle = "#e2e8f0";
-        ctx.fillText("() {", lx, cursorY);
+    // ==========================================
+    // MAIN PREVIEW LOOP
+    // ==========================================
+    function renderLoop(now) {
+      if (!state.isRendering) {
+        const dt = (now - state.lastFrameTime) / 1000;
+        state.lastFrameTime = now;
 
-        // D. Determine Active Lyric & Instrumental Break State
-        let foundIdx = -1;
-        for (let i = 0; i < lyricsList.length; i++) {
-          if (effectiveTime >= lyricsList[i].time) {
-            foundIdx = i;
-          } else {
+        if (!state.hasAudioFile && state.isPlaying) {
+          state.simTime += dt;
+          if (state.simTime >= state.simDuration) {
+            state.simTime = 0;
+          }
+        }
+
+        const { currentTime, duration } = getCurrentPlaybackState();
+
+        if (state.isPlaying) {
+          document.getElementById('seek-bar').value = currentTime;
+          document.getElementById('time-current').textContent = formatTime(currentTime);
+        }
+
+        const spec = computeLiveSpectrum(currentTime, state.isPlaying);
+        drawFrame(currentTime, duration, spec, now / 1000);
+      }
+
+      requestAnimationFrame(renderLoop);
+    }
+
+    // ==========================================
+    // TIKTOK-READY MP4 EXPORTER (H.264 + AAC)
+    // ==========================================
+    async function exportTikTokMP4() {
+      if (state.isRendering) return;
+
+      if (!state.hasAudioFile || !state.audioBuffer) {
+        showToast('Upload file MP3 terlebih dahulu sebelum merender video MP4!', 'warn');
+        return;
+      }
+
+      // Pause live preview if playing
+      if (!audioEl.paused) {
+        audioEl.pause();
+        state.isPlaying = false;
+        updatePlayButton();
+      }
+
+      // Check WebCodecs + Mp4Muxer availability
+      const supportsWebCodecs = typeof VideoEncoder !== 'undefined' &&
+                                typeof AudioEncoder !== 'undefined' &&
+                                typeof Mp4Muxer !== 'undefined';
+
+      if (!supportsWebCodecs) {
+        showToast('Browser ini tidak mendukung WebCodecs MP4. Gunakan Google Chrome terbaru.', 'error');
+        return;
+      }
+
+      state.isRendering = true;
+      const exportBtn = document.getElementById('export-btn');
+      const exportText = document.getElementById('export-btn-text');
+      const progBox = document.getElementById('render-progress-box');
+      const progStatus = document.getElementById('render-status');
+      const progPercent = document.getElementById('render-percent');
+      const progBar = document.getElementById('render-bar');
+
+      exportBtn.disabled = true;
+      exportBtn.classList.add('opacity-70', 'cursor-not-allowed');
+      exportText.textContent = 'Sedang Merender MP4 TikTok...';
+      progBox.classList.remove('hidden');
+      progBox.classList.add('flex');
+
+      try {
+        const audioBuffer = state.audioBuffer;
+        const duration = audioBuffer.duration;
+        const fps = 30;
+        const totalFrames = Math.ceil(duration * fps);
+        const width = 720;
+        const height = 1280;
+
+        // Find supported H.264 codec profile for 720x1280 @ 30fps
+        const candidateCodecs = ['avc1.4d0028', 'avc1.420028', 'avc1.640028', 'avc1.42001f'];
+        let selectedVideoCodec = null;
+        for (const c of candidateCodecs) {
+          const check = await VideoEncoder.isConfigSupported({
+            codec: c,
+            width,
+            height,
+            bitrate: 3_500_000,
+            framerate: fps
+          });
+          if (check.supported) {
+            selectedVideoCodec = c;
             break;
           }
         }
 
-        if (foundIdx !== activeLineIndex) {
-          activeLineIndex = foundIdx;
-          lineActivatedAtMs = nowMs;
+        if (!selectedVideoCodec) {
+          throw new Error('Perangkat tidak mendukung encoding H.264 720x1280.');
         }
 
-        const currentLyric = foundIdx >= 0 ? lyricsList[foundIdx] : null;
-        const prevLyric = foundIdx > 0 ? lyricsList[foundIdx - 1] : null;
-        const nextLyric = foundIdx + 1 < lyricsList.length ? lyricsList[foundIdx + 1] : null;
-
-        // Instrumental Break when gap after current line exceeds 5.2s
-        const isInstrumentalBreak =
-          currentLyric &&
-          nextLyric &&
-          effectiveTime - currentLyric.time >= 5.2 &&
-          nextLyric.time - effectiveTime > 0.8;
-
-        // E. Center Lyrics Stage
-        const maxLyricTextWidth = winW - 135;
-
-        // 1. Previous Lyric (Faded)
-        const prevY = 345;
-        ctx.font = "500 17px 'JetBrains Mono', monospace";
-        ctx.fillStyle = "#334155";
-        const prevLineNo = foundIdx > 0 ? (foundIdx + 4).toString().padStart(2, "0") : "04";
-        ctx.fillText(prevLineNo, gutterX, prevY);
-
-        ctx.font = "500 20px 'JetBrains Mono', monospace";
-        ctx.fillStyle = "rgba(148, 163, 184, 0.36)";
-        const prevDisplay = prevLyric ? `// ${prevLyric.text}` : "// waiting_for_beat...";
-        const wrappedPrev = wrapTextLines(ctx, prevDisplay, maxLyricTextWidth);
-        wrappedPrev.slice(0, 2).forEach((line, idx) => {
-          ctx.fillText(line, codeX, prevY + idx * 28);
+        const sampleRate = audioBuffer.sampleRate;
+        const audioCheck = await AudioEncoder.isConfigSupported({
+          codec: 'mp4a.40.2',
+          sampleRate,
+          numberOfChannels: 2,
+          bitrate: 128_000
         });
 
-        // 2. Active Lyric Neon Highlight Box
-        const cardX = codeX - 10;
-        const cardY = 435;
-        const cardW = winW - 102;
-        const cardH = 315;
+        if (!audioCheck.supported) {
+          throw new Error('Perangkat tidak mendukung encoding audio AAC.');
+        }
 
-        const activeLineNo = foundIdx >= 0 ? (foundIdx + 5).toString().padStart(2, "0") : "05";
-        ctx.font = "700 18px 'JetBrains Mono', monospace";
-        ctx.fillStyle = activeTheme.primary;
-        ctx.fillText(activeLineNo, gutterX, cardY + 38);
+        const muxer = new Mp4Muxer.Muxer({
+          target: new Mp4Muxer.ArrayBufferTarget(),
+          video: {
+            codec: 'avc',
+            width,
+            height
+          },
+          audio: {
+            codec: 'aac',
+            numberOfChannels: 2,
+            sampleRate
+          },
+          fastStart: 'in-memory'
+        });
 
-        ctx.save();
-        roundRectPath(ctx, cardX, cardY, cardW, cardH, 18);
-        ctx.fillStyle = `rgba(${activeTheme.primaryRgb}, 0.065)`;
-        ctx.fill();
-        ctx.lineWidth = 2;
-        ctx.strokeStyle = `rgba(${activeTheme.primaryRgb}, 0.58)`;
-        ctx.shadowColor = activeTheme.primary;
-        ctx.shadowBlur = 18;
-        ctx.stroke();
-        ctx.restore();
+        let encoderError = null;
 
-        // Left Neon Accent Strip
-        roundRectPath(ctx, cardX + 16, cardY + 56, 5, cardH - 96, 3);
-        ctx.fillStyle = activeTheme.primary;
-        ctx.fill();
+        const videoEncoder = new VideoEncoder({
+          output: (chunk, meta) => muxer.addVideoChunk(chunk, meta),
+          error: (e) => { encoderError = e; }
+        });
 
-        // Top Function Wrapper inside Active Card
-        ctx.font = "600 17px 'JetBrains Mono', monospace";
-        ctx.fillStyle = activeTheme.secondary;
-        ctx.fillText("await ", cardX + 20, cardY + 36);
-        const awaitW = ctx.measureText("await ").width;
-        ctx.fillStyle = activeTheme.primary;
-        ctx.fillText("sing", cardX + 20 + awaitW, cardY + 36);
-        const fnW = ctx.measureText("sing").width;
-        ctx.fillStyle = "#94a3b8";
-        ctx.fillText("(`", cardX + 20 + awaitW + fnW, cardY + 36);
+        videoEncoder.configure({
+          codec: selectedVideoCodec,
+          width,
+          height,
+          bitrate: 3_500_000,
+          framerate: fps
+        });
 
-        // Main Active Lyric Text with Smooth Character Typewriter + Blinking Neon Cursor
-        const textAreaX = cardX + 36;
-        const textAreaY = cardY + 96;
-        const innerMaxW = cardW - 60;
+        const audioEncoder = new AudioEncoder({
+          output: (chunk, meta) => muxer.addAudioChunk(chunk, meta),
+          error: (e) => { encoderError = e; }
+        });
 
-        let displayMainText = "";
-        let isSpecialCode = false;
+        audioEncoder.configure({
+          codec: 'mp4a.40.2',
+          sampleRate,
+          numberOfChannels: 2,
+          bitrate: 128_000
+        });
 
-        if (!currentLyric) {
-          displayMainText = "// [intro_sequence.exe] ♪ ♫ ♪";
-          isSpecialCode = true;
-        } else if (isInstrumentalBreak) {
-          displayMainText = "// [instrumental_break.exe] ♪ ♫ ♪";
-          isSpecialCode = true;
+        // 1. Encode Audio Track (Stereo Planar Float32)
+        progStatus.textContent = 'Meng-encode audio AAC...';
+        const leftChan = audioBuffer.getChannelData(0);
+        const rightChan = audioBuffer.numberOfChannels > 1 ? audioBuffer.getChannelData(1) : leftChan;
+        const totalSamples = audioBuffer.length;
+        const chunkSamples = 1024;
+
+        for (let offset = 0; offset < totalSamples; offset += chunkSamples) {
+          if (encoderError) throw encoderError;
+          const len = Math.min(chunkSamples, totalSamples - offset);
+          const planar = new Float32Array(len * 2);
+          planar.set(leftChan.subarray(offset, offset + len), 0);
+          planar.set(rightChan.subarray(offset, offset + len), len);
+
+          const timestampUs = Math.round((offset / sampleRate) * 1_000_000);
+          const audioData = new AudioData({
+            format: 'f32-planar',
+            sampleRate,
+            numberOfFrames: len,
+            numberOfChannels: 2,
+            timestamp: timestampUs,
+            data: planar
+          });
+
+          audioEncoder.encode(audioData);
+          audioData.close();
+
+          if (offset % (chunkSamples * 200) === 0) {
+            await new Promise(r => setTimeout(r, 0));
+          }
+        }
+        await audioEncoder.flush();
+
+        // 2. Encode Video Frames (Offline Waveform FFT + 720x1280 H.264)
+        progStatus.textContent = 'Merender frame video H.264...';
+        const offlineBars = new Array(48).fill(0.05);
+        const offlineCaps = new Array(48).fill(0.05);
+
+        for (let frameIdx = 0; frameIdx < totalFrames; frameIdx++) {
+          if (encoderError) throw encoderError;
+
+          const currentTime = frameIdx / fps;
+          const spec = computeOfflineSpectrum(leftChan, rightChan, sampleRate, currentTime, offlineBars, offlineCaps);
+
+          drawFrame(currentTime, duration, spec, currentTime);
+
+          const timestampUs = Math.round((frameIdx / fps) * 1_000_000);
+          const durationUs = Math.round(1_000_000 / fps);
+          const videoFrame = new VideoFrame(canvas, {
+            timestamp: timestampUs,
+            duration: durationUs
+          });
+
+          const isKeyFrame = frameIdx % (fps * 2) === 0;
+          videoEncoder.encode(videoFrame, { keyFrame: isKeyFrame });
+          videoFrame.close();
+
+          // Backpressure & UI progress update
+          if (videoEncoder.encodeQueueSize > 8) {
+            await videoEncoder.flush();
+          }
+
+          if (frameIdx % 6 === 0 || frameIdx === totalFrames - 1) {
+            const pct = Math.round(((frameIdx + 1) / totalFrames) * 100);
+            progPercent.textContent = `${pct}%`;
+            progBar.style.width = `${pct}%`;
+            progStatus.textContent = `Render frame ${frameIdx + 1}/${totalFrames}...`;
+            await new Promise(r => setTimeout(r, 0));
+          }
+        }
+
+        progStatus.textContent = 'Menyusun file MP4...';
+        await videoEncoder.flush();
+        muxer.finalize();
+
+        const mp4Buffer = muxer.target.buffer;
+        const blob = new Blob([mp4Buffer], { type: 'video/mp4' });
+        const url = URL.createObjectURL(blob);
+
+        const safeName = (state.songTitle || 'asix-lirik').replace(/[^a-zA-Z0-9_-]/g, '_');
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${safeName}_tiktok_9x16.mp4`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+
+        showToast('Video MP4 (H.264 + AAC) siap & langsung kompatibel upload ke TikTok!', 'success');
+      } catch (err) {
+        console.error('Export MP4 error:', err);
+        showToast(`Gagal render MP4: ${err.message}`, 'error');
+      } finally {
+        state.isRendering = false;
+        exportBtn.disabled = false;
+        exportBtn.classList.remove('opacity-70', 'cursor-not-allowed');
+        exportText.textContent = 'Render & Download MP4 TikTok';
+        setTimeout(() => {
+          progBox.classList.add('hidden');
+          progBox.classList.remove('flex');
+          progBar.style.width = '0%';
+        }, 2500);
+      }
+    }
+
+    function computeOfflineSpectrum(leftChan, rightChan, sampleRate, currentTime, barsArr, capsArr) {
+      const barCount = 48;
+      const centerSample = Math.floor(currentTime * sampleRate);
+      const windowSize = 1024;
+      const start = Math.max(0, centerSample - windowSize / 2);
+      const end = Math.min(leftChan.length, start + windowSize);
+
+      // Compute multi-band energy directly from PCM samples for crisp beat response
+      let rms = 0;
+      let highDiff = 0;
+      let prev = 0;
+      for (let i = start; i < end; i++) {
+        const s = (leftChan[i] + rightChan[i]) * 0.5;
+        rms += s * s;
+        highDiff += Math.abs(s - prev);
+        prev = s;
+      }
+      const count = Math.max(1, end - start);
+      const energy = Math.min(1, Math.sqrt(rms / count) * 3.4);
+      const treble = Math.min(1, (highDiff / count) * 4.5);
+
+      for (let i = 0; i < barCount; i++) {
+        const distFromCenter = Math.abs(i - (barCount - 1) / 2) / ((barCount - 1) / 2);
+        const ripple = Math.sin(currentTime * 11 + i * 0.42) * 0.5 + 0.5;
+        const bandMix = (1 - distFromCenter) * energy + distFromCenter * treble * 0.85;
+        const target = Math.max(0.05, Math.min(1, bandMix * (0.65 + ripple * 0.55)));
+
+        barsArr[i] += (target - barsArr[i]) * 0.42;
+        if (barsArr[i] >= capsArr[i]) {
+          capsArr[i] = barsArr[i];
         } else {
-          // Smooth character-by-character typewriter reveal (0.55s)
-          const elapsedLineSec = (nowMs - lineActivatedAtMs) / 1000;
-          const revealDur = 0.55;
-          const fullStr = currentLyric.text;
-          if (isPlaying && elapsedLineSec < revealDur) {
-            const chars = Math.max(1, Math.floor((elapsedLineSec / revealDur) * fullStr.length));
-            displayMainText = fullStr.slice(0, chars);
-          } else {
-            displayMainText = fullStr;
-          }
+          capsArr[i] = Math.max(barsArr[i], capsArr[i] - 0.016);
         }
-
-        ctx.save();
-        if (isSpecialCode) {
-          ctx.font = "700 25px 'JetBrains Mono', monospace";
-          ctx.fillStyle = activeTheme.primary;
-          ctx.shadowColor = activeTheme.primary;
-          ctx.shadowBlur = 14;
-        } else {
-          ctx.font = "800 35px 'Plus Jakarta Sans', sans-serif";
-          ctx.fillStyle = "#ffffff";
-          ctx.shadowColor = activeTheme.primary;
-          ctx.shadowBlur = 16;
-        }
-
-        const wrappedActive = wrapTextLines(ctx, displayMainText, innerMaxW);
-        const lineHeight = isSpecialCode ? 38 : 48;
-
-        wrappedActive.slice(0, 4).forEach((wLine, idx) => {
-          const ly = textAreaY + idx * lineHeight;
-          ctx.fillText(wLine, textAreaX, ly);
-
-          // Blinking Neon Cursor at end of last visible line
-          if (idx === Math.min(wrappedActive.length, 4) - 1) {
-            const blinkOn = Math.floor(nowMs / 440) % 2 === 0;
-            if (blinkOn) {
-              const lineW = ctx.measureText(wLine).width;
-              ctx.fillStyle = activeTheme.primary;
-              ctx.fillText("█", textAreaX + lineW + 6, ly);
-            }
-          }
-        });
-        ctx.restore();
-
-        // Bottom Closing of Active Card
-        ctx.font = "600 17px 'JetBrains Mono', monospace";
-        ctx.fillStyle = "#94a3b8";
-        ctx.fillText("`);", cardX + 20, cardY + cardH - 18);
-
-        // 3. Next Upcoming Line Preview
-        const nextY = 802;
-        const nextLineNo = foundIdx >= 0 ? (foundIdx + 6).toString().padStart(2, "0") : "06";
-        ctx.font = "500 17px 'JetBrains Mono', monospace";
-        ctx.fillStyle = "#475569";
-        ctx.fillText(nextLineNo, gutterX, nextY);
-
-        ctx.font = "500 20px 'JetBrains Mono', monospace";
-        ctx.fillStyle = "rgba(203, 213, 225, 0.48)";
-        const nextDisplay = nextLyric ? `next => "${nextLyric.text}"` : "// return track.complete();";
-        const wrappedNext = wrapTextLines(ctx, nextDisplay, maxLyricTextWidth);
-        wrappedNext.slice(0, 2).forEach((line, idx) => {
-          ctx.fillText(line, codeX, nextY + idx * 28);
-        });
-
-        // F. Closing Syntax Lines (07 - 08)
-        const closeY1 = 895;
-        ctx.font = "500 17px 'JetBrains Mono', monospace";
-        ctx.fillStyle = "#475569";
-        ctx.fillText("07", gutterX, closeY1);
-        ctx.fillStyle = "#e2e8f0";
-        ctx.fillText("}", codeX, closeY1);
-
-        const closeY2 = 928;
-        ctx.fillStyle = "#475569";
-        ctx.fillText("08", gutterX, closeY2);
-        lx = codeX;
-        ctx.fillStyle = activeTheme.secondary;
-        ctx.fillText("export default ", lx, closeY2);
-        lx += ctx.measureText("export default ").width;
-        ctx.fillStyle = activeTheme.primary;
-        ctx.fillText("streamLyrics;", lx, closeY2);
-
-        // G. Bottom Real-Time 48-Bar Music Spectrum Visualizer
-        const vizX = winX + 26;
-        const vizY = winY + winH - 185;
-        const vizW = winW - 52;
-        const vizH = 92;
-
-        roundRectPath(ctx, vizX, vizY, vizW, vizH, 14);
-        ctx.fillStyle = "rgba(0, 0, 0, 0.36)";
-        ctx.fill();
-        ctx.strokeStyle = "rgba(255, 255, 255, 0.06)";
-        ctx.lineWidth = 1;
-        ctx.stroke();
-
-        const barCount = 48;
-        const barGap = 4;
-        const innerVizW = vizW - 24;
-        const barW = (innerVizW - barGap * (barCount - 1)) / barCount;
-
-        if (hasAudioFile && analyser && isPlaying) {
-          analyser.getByteFrequencyData(freqData);
-        }
-
-        for (let i = 0; i < barCount; i++) {
-          let level = 0.08;
-          if (hasAudioFile && analyser && isPlaying) {
-            const bin = Math.floor((i / barCount) * (freqData.length * 0.72));
-            level = Math.max(0.08, freqData[bin] / 255);
-          } else if (isPlaying) {
-            const t = nowMs / 1000;
-            const w1 = Math.sin(t * 4.2 + i * 0.28);
-            const w2 = Math.cos(t * 2.3 - i * 0.19);
-            const centerEnvelope = 1 - Math.abs(i - barCount / 2) / (barCount * 0.65);
-            level = Math.max(0.1, (0.38 + 0.32 * w1 + 0.22 * w2) * Math.max(0.28, centerEnvelope));
-          } else {
-            level = 0.08 + 0.04 * Math.sin(nowMs / 450 + i * 0.25);
-          }
-
-          const bHeight = level * (vizH - 18);
-          const bx = vizX + 12 + i * (barW + barGap);
-          const by = vizY + vizH - 9 - bHeight;
-
-          const barGrad = ctx.createLinearGradient(0, by, 0, vizY + vizH - 9);
-          barGrad.addColorStop(0, activeTheme.primary);
-          barGrad.addColorStop(1, activeTheme.secondary);
-
-          ctx.fillStyle = barGrad;
-          roundRectPath(ctx, bx, by, barW, bHeight, 3);
-          ctx.fill();
-        }
-
-        // H. Bottom Track Progress Bar
-        const progX = winX + 26;
-        const progY = winY + winH - 72;
-        const progW = winW - 52;
-        const progH = 8;
-
-        roundRectPath(ctx, progX, progY, progW, progH, 4);
-        ctx.fillStyle = "rgba(255, 255, 255, 0.1)";
-        ctx.fill();
-
-        const ratio = Math.min(1, Math.max(0, currentTime / Math.max(1, totalDuration)));
-        if (ratio > 0) {
-          const pGrad = ctx.createLinearGradient(progX, 0, progX + progW, 0);
-          pGrad.addColorStop(0, activeTheme.primary);
-          pGrad.addColorStop(1, activeTheme.secondary);
-
-          ctx.save();
-          roundRectPath(ctx, progX, progY, Math.max(8, progW * ratio), progH, 4);
-          ctx.fillStyle = pGrad;
-          ctx.shadowColor = activeTheme.primary;
-          ctx.shadowBlur = 10;
-          ctx.fill();
-          ctx.restore();
-        }
-
-        // I. Bottom Timestamp & Watermark Footer
-        const footerTextY = winY + winH - 34;
-        ctx.font = "600 17px 'JetBrains Mono', monospace";
-        ctx.fillStyle = "#94a3b8";
-        ctx.fillText(`${formatSeconds(currentTime)} / ${formatSeconds(totalDuration)}`, progX, footerTextY);
-
-        const watermarkText = `// ${watermarkHandle}`;
-        ctx.fillStyle = activeTheme.primary;
-        const wmWidth = ctx.measureText(watermarkText).width;
-        ctx.fillText(watermarkText, progX + progW - wmWidth, footerTextY);
       }
 
-      // --- 15. ANIMATION LOOP ---
-      function loop(nowMs) {
-        if (isPlaying) {
-          if (hasAudioFile) {
-            currentTime = audioEl.currentTime;
-          } else {
-            const dt = (nowMs - lastFrameTime) / 1000;
-            currentTime += dt;
-            if (currentTime >= totalDuration) {
-              currentTime = totalDuration;
-              if (isRecording) {
-                stopAndDownloadRecording();
-              } else {
-                setPlaying(false);
-              }
-            }
-          }
-          lastFrameTime = nowMs;
-          updateTimeDisplay();
-        }
+      return { bars: barsArr, caps: capsArr };
+    }
 
-        if (isRecording) {
-          const recSec = (nowMs - recordStartMs) / 1000;
-          recElapsedLabel.textContent = formatSeconds(recSec);
-        }
-
-        const effectiveTime = currentTime + syncOffset;
-        renderCanvasFrame(nowMs, effectiveTime);
-
-        requestAnimationFrame(loop);
+    // ==========================================
+    // RECORD MODE & HELPERS
+    // ==========================================
+    function toggleRecordMode(enable) {
+      if (enable) {
+        document.body.classList.add('record-mode');
+      } else {
+        document.body.classList.remove('record-mode');
       }
+    }
 
-      // --- 16. INITIALIZATION ---
-      window.onload = function () {
-        initApiKeySettings();
-        detectSupportedMime();
-        setTheme("cyber");
-        parseLyrics(lyricsEditor.value);
-        updateTimeDisplay();
-        requestAnimationFrame(loop);
-      };
-    })();
+    document.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+      if (e.key.toLowerCase() === 'h') {
+        toggleRecordMode(!document.body.classList.contains('record-mode'));
+      } else if (e.code === 'Space') {
+        e.preventDefault();
+        togglePlay();
+      }
+    });
+
+    function formatTime(sec) {
+      if (!isFinite(sec) || sec < 0) sec = 0;
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function hexToRgba(hex, alpha) {
+      let c = hex.replace('#', '');
+      if (c.length === 3) c = c.split('').map(x => x + x).join('');
+      const num = parseInt(c, 16);
+      const r = (num >> 16) & 255;
+      const g = (num >> 8) & 255;
+      const b = num & 255;
+      return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+    }
+
+    function roundRect(ctx, x, y, w, h, r) {
+      r = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    function roundRectTop(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.lineTo(x + w, y + h);
+      ctx.lineTo(x, y + h);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    function truncateText(ctx, text, maxW) {
+      if (ctx.measureText(text).width <= maxW) return text;
+      let t = text;
+      while (t.length > 1 && ctx.measureText(t + '…').width > maxW) {
+        t = t.slice(0, -1);
+      }
+      return t + '…';
+    }
+
+    function wrapTextLines(ctx, text, maxW, maxLines) {
+      const words = text.split(' ');
+      const lines = [];
+      let current = '';
+
+      for (const word of words) {
+        const test = current ? `${current} ${word}` : word;
+        if (ctx.measureText(test).width <= maxW) {
+          current = test;
+        } else {
+          if (current) lines.push(current);
+          current = word;
+          if (lines.length === maxLines) break;
+        }
+      }
+      if (current && lines.length < maxLines) {
+        lines.push(current);
+      }
+      if (lines.length === maxLines) {
+        lines[maxLines - 1] = truncateText(ctx, lines[maxLines - 1], maxW);
+      }
+      return lines.length ? lines : [''];
+    }
+
+    // Boot
+    init();
   </script>
 </body>
 </html>
