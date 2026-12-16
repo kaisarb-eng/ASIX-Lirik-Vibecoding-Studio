@@ -128,7 +128,7 @@
   <header id="top-navbar" class="sticky top-0 z-30 bg-[#070d19]/90 backdrop-blur-md border-b border-slate-800/80 px-3 sm:px-4 py-2.5">
     <div class="max-w-7xl mx-auto flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5 min-w-0">
-        <!-- Official Asix Musix / ASIX Logo -->
+        <!-- Official ASIX Logo -->
         <div class="w-10 h-10 rounded-full bg-white p-0.5 flex items-center justify-center ring-2 ring-orange-400/70 shadow-lg shadow-orange-500/20 shrink-0 overflow-hidden">
           <img src="/icon-192.png" alt="ASIX Motion Card"
             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
@@ -138,7 +138,7 @@
         <div class="min-w-0">
           <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-white flex items-center gap-1.5 truncate">
             <span class="truncate">ASIX Motion Card</span>
-            <span class="text-[10px] font-code px-1.5 py-0.5 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 shrink-0">v4.0</span>
+            <span class="text-[10px] font-code px-1.5 py-0.5 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 shrink-0">v4.1</span>
           </h1>
           <p class="text-[11px] text-slate-400 hidden sm:block">ASIX AJA • Studio Kartu Infografis Animasi 9:16 & 16:9 MP4</p>
         </div>
@@ -200,9 +200,9 @@
         <!-- Scrubber / Seekbar -->
         <div class="flex items-center gap-2 text-[11px] font-code text-slate-400">
           <span id="time-current">00:00</span>
-          <input id="seek-bar" type="range" min="0" max="34" step="0.1" value="0"
+          <input id="seek-bar" type="range" min="0" max="54" step="0.1" value="0"
             class="flex-1 accent-cyan-400 h-1.5 bg-slate-800 rounded-lg cursor-pointer" />
-          <span id="time-total">00:34</span>
+          <span id="time-total">00:54</span>
         </div>
 
         <!-- Primary Export MP4 Button -->
@@ -266,7 +266,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           <div>
             <label class="block text-[11px] text-slate-400 mb-1">Judul Seri / Header Topik</label>
-            <input id="topic-title-input" type="text" value="ASIX Academy • Tutorial GAS" oninput="updateMetaSettings()"
+            <input id="topic-title-input" type="text" value="ASIX Academy • Arsitektur Web UMKM" oninput="updateMetaSettings()"
               class="w-full bg-slate-950 border border-slate-700 focus:border-cyan-400 rounded-xl px-3 py-2 text-xs font-code text-slate-100 outline-none" />
           </div>
           <div>
@@ -301,12 +301,16 @@
               Format: <code class="text-cyan-300">[mm:ss - mm:ss] Ikon | Badge | Judul Kartu | Sorotan Utama</code>
             </label>
           </div>
-          <textarea id="cards-textarea" rows="8" oninput="parseAndApplyCards(false)"
-            class="w-full bg-slate-950 border border-slate-700 focus:border-cyan-400 rounded-xl p-3 text-xs font-code text-slate-200 leading-relaxed outline-none">[00:00 - 00:07] 🚀 | HOOK • 01/05 | Bikin Aplikasi Tanpa Koding? | 100% GRATIS • Cukup Modal Akun Google Biasa
-[00:07 - 00:15] 📂 | LANGKAH 1 • 02/05 | Buka Google Apps Script | Google Drive → + Baru → Lainnya → Google Apps Script
-[00:15 - 00:22] 🤖 | LANGKAH 2 • 03/05 | Minta Kode ke Gemini AI | Tulis kebutuhan aplikasimu → Copy-Paste kode ke editor GAS
-[00:22 - 00:29] 🌐 | LANGKAH 3 • 04/05 | Deploy Jadi Link Web | Klik Terapkan → Aplikasi Web → Langsung aktif di HP & Laptop
-[00:29 - 00:34] 🔥 | FOLLOW • 05/05 | ASIX AJA | Simpan & Follow biar nggak ketinggalan trik AI praktis lainnya!</textarea>
+          <textarea id="cards-textarea" rows="9" oninput="parseAndApplyCards(false)"
+            class="w-full bg-slate-950 border border-slate-700 focus:border-cyan-400 rounded-xl p-3 text-xs font-code text-slate-200 leading-relaxed outline-none">[00:00 - 00:07] 💡 | HOOK • 01/09 | 1 Aplikasi untuk Banyak Toko? | Rahasia Arsitektur Front-End & Back-End Terpisah
+[00:07 - 00:13] 🧩 | KONSEP • 02/09 | Pisahkan Tampilan & Database | Front-End (Tampilan Depan) ↔ Back-End (Mesin Data)
+[00:13 - 00:19] 🚀 | FRONT-END • 03/09 | GitHub + Vercel (Gratis) | Tampilan UI Modern, Responsif & Akses Super Cepat
+[00:19 - 00:24] ⚙️ | BACK-END • 04/09 | Google Apps Script + Sheets | Database Aman, Gratis & Mudah Dikelola Pemula
+[00:24 - 00:31] 🔗 | KUNCI UTAMA • 05/09 | 1 Web Bisa Ganti-Ganti Back-End | Cukup Ubah Link URL API Apps Script di Pengaturan
+[00:31 - 00:38] 🎨 | AUTO CUSTOM • 06/09 | Identitas Toko Berubah Otomatis | Nama Toko • Tema Warna • Katalog • No. Rekening
+[00:38 - 00:45] 🏪 | SOLUSI UMKM • 07/09 | Cocok untuk Berbagai Usaha | Aplikasi Kasir • Katalog Order • Manajemen Warga
+[00:45 - 00:50] ♻️ | SKALABEL • 08/09 | Sekali Buat, Pakai Berkali-Kali | 1 Template Front-End untuk Puluhan Klien Berbeda
+[00:50 - 00:54] 🔥 | FOLLOW • 09/09 | ASIX AJA | Simpan & Follow untuk Trik Aplikasi AI Praktis Lainnya!</textarea>
         </div>
       </div>
 
@@ -340,14 +344,14 @@
         </div>
       </div>
 
-      <!-- 4. Tema Warna Neon, Animasi Ikon & Custom Color Picker -->
+      <!-- 4. Tema Warna Neon, Animasi Ikon, Teks Sorotan & Spektrum -->
       <div class="bg-[#0b1221] border border-slate-800/90 rounded-2xl p-4 flex flex-col gap-3">
         <div class="flex items-center justify-between">
           <h2 class="text-sm font-bold text-white flex items-center gap-2">
             <span class="w-6 h-6 rounded-lg bg-pink-500/15 text-pink-300 font-code text-xs flex items-center justify-center border border-pink-500/30">4</span>
-            Tema Warna Neon & Gaya Animasi Ikon
+            Tema Warna Neon, Efek Teks & Spektrum
           </h2>
-          <span class="text-[11px] font-code text-pink-300">Rainbow Bar ON</span>
+          <span class="text-[11px] font-code text-pink-300">Turbo Spectrum ON</span>
         </div>
 
         <!-- 4 Presets -->
@@ -389,15 +393,26 @@
           </div>
         </div>
 
-        <!-- Icon Animation Style -->
-        <div class="flex items-center justify-between gap-3 bg-slate-950/80 border border-slate-800 rounded-xl px-3 py-2">
-          <span class="text-xs text-slate-300">Gaya Animasi Ikon Kartu:</span>
-          <select id="icon-anim-select" onchange="updateIconAnimStyle()"
-            class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-code text-cyan-300 outline-none">
-            <option value="orbit" selected>Orbit Ring + Floating Pulse</option>
-            <option value="bounce">Energetic Bounce + Glow</option>
-            <option value="radar">Radar Wave + Zoom</option>
-          </select>
+        <!-- Icon & Highlight Text Animation Styles -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div class="flex items-center justify-between gap-2 bg-slate-950/80 border border-slate-800 rounded-xl px-3 py-2">
+            <span class="text-xs text-slate-300">Animasi Ikon:</span>
+            <select id="icon-anim-select" onchange="updateVisualEffects()"
+              class="bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs font-code text-cyan-300 outline-none">
+              <option value="orbit" selected>Orbit Ring + Pulse</option>
+              <option value="bounce">Energetic Bounce</option>
+              <option value="radar">Radar Wave + Zoom</option>
+            </select>
+          </div>
+          <div class="flex items-center justify-between gap-2 bg-slate-950/80 border border-slate-800 rounded-xl px-3 py-2">
+            <span class="text-xs text-slate-300">Efek Teks Sorotan:</span>
+            <select id="text-anim-select" onchange="updateVisualEffects()"
+              class="bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs font-code text-pink-300 outline-none">
+              <option value="pulse-rainbow" selected>Zoom Pulse + Neon Warna</option>
+              <option value="pulse-theme">Zoom Pulse + Warna Tema</option>
+              <option value="steady">Statis Bersih</option>
+            </select>
+          </div>
         </div>
       </div>
 
@@ -411,7 +426,7 @@
           <span class="text-[11px] text-slate-400">1-Klik Pindah Perangkat</span>
         </div>
         <p class="text-[11px] text-slate-400">
-          Simpan konfigurasi warna tema custom, running text, rasio pilihan, dan watermark Anda menjadi kode backup untuk dipindahkan antar-perangkat.
+          Simpan konfigurasi warna tema custom, efek teks, running text, rasio pilihan, dan watermark Anda menjadi kode backup untuk dipindahkan antar-perangkat.
         </p>
         <div class="grid grid-cols-2 gap-2.5">
           <button onclick="copyBackupToken()"
@@ -487,16 +502,21 @@
     }
 
     // ==========================================
-    // STATE & DEFAULT DATA
+    // STATE & DEFAULT DATA (v4.1)
     // ==========================================
-    const STORAGE_KEY = 'asix_motion_card_v4_0';
+    const STORAGE_KEY = 'asix_motion_card_v4_1';
+    const PREV_STORAGE_KEY = 'asix_motion_card_v4_0';
     const DEFAULT_WATERMARK = '// ASIX AJA';
 
-    const SAMPLE_CARDS_TEXT = `[00:00 - 00:07] 🚀 | HOOK • 01/05 | Bikin Aplikasi Tanpa Koding? | 100% GRATIS • Cukup Modal Akun Google Biasa
-[00:07 - 00:15] 📂 | LANGKAH 1 • 02/05 | Buka Google Apps Script | Google Drive → + Baru → Lainnya → Google Apps Script
-[00:15 - 00:22] 🤖 | LANGKAH 2 • 03/05 | Minta Kode ke Gemini AI | Tulis kebutuhan aplikasimu → Copy-Paste kode ke editor GAS
-[00:22 - 00:29] 🌐 | LANGKAH 3 • 04/05 | Deploy Jadi Link Web | Klik Terapkan → Aplikasi Web → Langsung aktif di HP & Laptop
-[00:29 - 00:34] 🔥 | FOLLOW • 05/05 | ASIX AJA | Simpan & Follow biar nggak ketinggalan trik AI praktis lainnya!`;
+    const SAMPLE_CARDS_TEXT = `[00:00 - 00:07] 💡 | HOOK • 01/09 | 1 Aplikasi untuk Banyak Toko? | Rahasia Arsitektur Front-End & Back-End Terpisah
+[00:07 - 00:13] 🧩 | KONSEP • 02/09 | Pisahkan Tampilan & Database | Front-End (Tampilan Depan) ↔ Back-End (Mesin Data)
+[00:13 - 00:19] 🚀 | FRONT-END • 03/09 | GitHub + Vercel (Gratis) | Tampilan UI Modern, Responsif & Akses Super Cepat
+[00:19 - 00:24] ⚙️ | BACK-END • 04/09 | Google Apps Script + Sheets | Database Aman, Gratis & Mudah Dikelola Pemula
+[00:24 - 00:31] 🔗 | KUNCI UTAMA • 05/09 | 1 Web Bisa Ganti-Ganti Back-End | Cukup Ubah Link URL API Apps Script di Pengaturan
+[00:31 - 00:38] 🎨 | AUTO CUSTOM • 06/09 | Identitas Toko Berubah Otomatis | Nama Toko • Tema Warna • Katalog • No. Rekening
+[00:38 - 00:45] 🏪 | SOLUSI UMKM • 07/09 | Cocok untuk Berbagai Usaha | Aplikasi Kasir • Katalog Order • Manajemen Warga
+[00:45 - 00:50] ♻️ | SKALABEL • 08/09 | Sekali Buat, Pakai Berkali-Kali | 1 Template Front-End untuk Puluhan Klien Berbeda
+[00:50 - 00:54] 🔥 | FOLLOW • 09/09 | ASIX AJA | Simpan & Follow untuk Trik Aplikasi AI Praktis Lainnya!`;
 
     const PRESETS = {
       cyan:   { primary: '#00f5d4', accent: '#00bbf9', bg: '#060b14' },
@@ -510,20 +530,21 @@
       primaryColor: '#00f5d4',
       accentColor: '#00bbf9',
       bgColor: '#060b14',
-      topicTitle: 'ASIX Academy • Tutorial GAS',
+      topicTitle: 'ASIX Academy • Arsitektur Web UMKM',
       watermark: DEFAULT_WATERMARK,
       syncOffset: 0,
       tickerEnabled: true,
       tickerText: 'Minggu ini fokus materi dan konten Google Apps Script dan penerapannya',
       tickerSpeed: 110,
       iconAnim: 'orbit',
+      textAnim: 'pulse-rainbow',
       cards: [],
       hasAudioFile: false,
       audioFile: null,
       audioBuffer: null,
       isPlaying: false,
       simTime: 0,
-      simDuration: 34,
+      simDuration: 54,
       lastFrameTime: performance.now(),
       isRendering: false
     };
@@ -532,8 +553,9 @@
     let analyser = null;
     let sourceNode = null;
     let freqData = new Uint8Array(128);
-    let peakCaps = new Array(48).fill(0);
-    let smoothBars = new Array(48).fill(4);
+    const BAR_COUNT = 52;
+    let peakCaps = new Array(BAR_COUNT).fill(0);
+    let smoothBars = new Array(BAR_COUNT).fill(0.12);
 
     const canvas = document.getElementById('motion-canvas');
     const ctx = canvas.getContext('2d');
@@ -552,7 +574,7 @@
 
     function loadSettings() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(PREV_STORAGE_KEY);
         if (raw) {
           const saved = JSON.parse(raw);
           if (saved.aspectRatio === 'landscape' || saved.aspectRatio === 'portrait') {
@@ -561,13 +583,13 @@
           if (saved.primaryColor) state.primaryColor = saved.primaryColor;
           if (saved.accentColor) state.accentColor = saved.accentColor;
           if (saved.bgColor) state.bgColor = saved.bgColor;
-          if (saved.topicTitle) state.topicTitle = saved.topicTitle;
           if (saved.watermark !== undefined) state.watermark = saved.watermark;
           if (typeof saved.syncOffset === 'number') state.syncOffset = saved.syncOffset;
           if (typeof saved.tickerEnabled === 'boolean') state.tickerEnabled = saved.tickerEnabled;
           if (saved.tickerText !== undefined) state.tickerText = saved.tickerText;
           if (saved.tickerSpeed) state.tickerSpeed = Number(saved.tickerSpeed) || 110;
           if (saved.iconAnim) state.iconAnim = saved.iconAnim;
+          if (saved.textAnim) state.textAnim = saved.textAnim;
         }
       } catch (e) {
         console.warn('Gagal memuat setting lokal:', e);
@@ -584,6 +606,7 @@
       document.getElementById('ticker-text-input').value = state.tickerText;
       document.getElementById('ticker-speed-select').value = String(state.tickerSpeed);
       document.getElementById('icon-anim-select').value = state.iconAnim;
+      document.getElementById('text-anim-select').value = state.textAnim;
     }
 
     function persistSettings() {
@@ -593,13 +616,13 @@
           primaryColor: state.primaryColor,
           accentColor: state.accentColor,
           bgColor: state.bgColor,
-          topicTitle: state.topicTitle,
           watermark: state.watermark,
           syncOffset: state.syncOffset,
           tickerEnabled: state.tickerEnabled,
           tickerText: state.tickerText,
           tickerSpeed: state.tickerSpeed,
-          iconAnim: state.iconAnim
+          iconAnim: state.iconAnim,
+          textAnim: state.textAnim
         }));
       } catch (e) {
         console.warn('Gagal menyimpan setting lokal:', e);
@@ -718,8 +741,9 @@
       persistSettings();
     }
 
-    function updateIconAnimStyle() {
+    function updateVisualEffects() {
       state.iconAnim = document.getElementById('icon-anim-select').value;
+      state.textAnim = document.getElementById('text-anim-select').value;
       persistSettings();
     }
 
@@ -740,7 +764,7 @@
     // ==========================================
     function copyBackupToken() {
       const payload = {
-        v: 4,
+        v: 4.1,
         aspectRatio: state.aspectRatio,
         primaryColor: state.primaryColor,
         accentColor: state.accentColor,
@@ -750,7 +774,8 @@
         tickerEnabled: state.tickerEnabled,
         tickerText: state.tickerText,
         tickerSpeed: state.tickerSpeed,
-        iconAnim: state.iconAnim
+        iconAnim: state.iconAnim,
+        textAnim: state.textAnim
       };
       const token = 'ASIXMC_' + btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -789,6 +814,7 @@
         if (data.tickerText !== undefined) state.tickerText = data.tickerText;
         if (data.tickerSpeed) state.tickerSpeed = data.tickerSpeed;
         if (data.iconAnim) state.iconAnim = data.iconAnim;
+        if (data.textAnim) state.textAnim = data.textAnim;
 
         persistSettings();
         loadSettings();
@@ -830,7 +856,7 @@
       audioEl.load();
 
       audioEl.onloadedmetadata = () => {
-        document.getElementById('seek-bar').max = audioEl.duration || 34;
+        document.getElementById('seek-bar').max = audioEl.duration || 54;
         document.getElementById('time-total').textContent = formatTime(audioEl.duration || 0);
       };
 
@@ -856,7 +882,7 @@
         audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         analyser = audioCtx.createAnalyser();
         analyser.fftSize = 256;
-        analyser.smoothingTimeConstant = 0.78;
+        analyser.smoothingTimeConstant = 0.72;
         sourceNode = audioCtx.createMediaElementSource(audioEl);
         sourceNode.connect(analyser);
         analyser.connect(audioCtx.destination);
@@ -927,10 +953,6 @@
       const lines = raw.split('\n');
       const parsed = [];
 
-      // Supports:
-      // [00:00 - 00:07] 🚀 | BADGE | TITLE | HIGHLIGHT
-      // 00:00 - 00:07 🚀 | BADGE | TITLE | HIGHLIGHT
-      // [00:00] 🚀 | BADGE | TITLE | HIGHLIGHT
       const rangeRegex = /^\[?(\d{1,2}):(\d{2}(?:\.\d+)?)\s*[-–—]\s*(\d{1,2}):(\d{2}(?:\.\d+)?)\]?\s*(.+)$/;
       const singleRegex = /^\[?(\d{1,2}):(\d{2}(?:\.\d+)?)\]?\s*(.+)$/;
 
@@ -991,7 +1013,6 @@
 
       parsed.sort((a, b) => a.startTime - b.startTime);
 
-      // Fill missing endTimes seamlessly
       for (let i = 0; i < parsed.length; i++) {
         if (parsed[i].endTime === null || parsed[i].endTime <= parsed[i].startTime) {
           parsed[i].endTime = i < parsed.length - 1 ? parsed[i + 1].startTime : parsed[i].startTime + 6;
@@ -1012,7 +1033,7 @@
     }
 
     // ==========================================
-    // MOTION CARD RENDERING ENGINE (9:16 & 16:9)
+    // HIGH-ENERGY SPECTRUM & MOTION RENDERING (v4.1)
     // ==========================================
     function getCurrentPlaybackState() {
       if (state.hasAudioFile) {
@@ -1027,36 +1048,46 @@
       };
     }
 
-    function computeLiveSpectrum(currentTime, isPlaying) {
-      const barCount = 48;
-      const values = new Array(barCount).fill(0.06);
+    function computeLiveSpectrum(currentTime, isPlaying, animClock) {
+      const values = new Array(BAR_COUNT).fill(0.1);
 
       if (state.hasAudioFile && analyser && isPlaying) {
         analyser.getByteFrequencyData(freqData);
-        for (let i = 0; i < barCount; i++) {
-          const distFromCenter = Math.abs(i - (barCount - 1) / 2) / ((barCount - 1) / 2);
-          const binIndex = Math.min(freqData.length - 1, Math.floor(Math.pow(distFromCenter, 1.35) * 75));
+        for (let i = 0; i < BAR_COUNT; i++) {
+          // Dual-wing symmetric mapping from center outward so both sides bounce dynamically
+          const distFromCenter = Math.abs(i - (BAR_COUNT - 1) / 2) / ((BAR_COUNT - 1) / 2);
+          const binIndex = Math.min(freqData.length - 1, Math.floor(Math.pow(distFromCenter, 1.25) * 64));
           const rawVal = freqData[binIndex] / 255;
-          const boosted = Math.min(1, Math.pow(rawVal, 0.78) * 1.25);
-          values[i] = Math.max(0.05, boosted);
+          // High sensitivity boost for voice-over frequencies so bars reach 75%-100% height!
+          const ripple = 0.85 + 0.15 * Math.sin(animClock * 14 + i * 0.45);
+          const boosted = Math.min(1, Math.pow(rawVal, 0.58) * 1.65 * ripple);
+          values[i] = Math.max(0.1, boosted);
         }
       } else if (isPlaying) {
-        for (let i = 0; i < barCount; i++) {
-          const distFromCenter = Math.abs(i - (barCount - 1) / 2) / ((barCount - 1) / 2);
-          const beat = Math.pow(Math.abs(Math.sin(currentTime * 4.2)), 2.2);
-          const wave1 = Math.sin(currentTime * 9.5 + i * 0.35) * 0.5 + 0.5;
-          const wave2 = Math.cos(currentTime * 15.0 - i * 0.5) * 0.5 + 0.5;
-          const centerWeight = 1 - distFromCenter * 0.55;
-          values[i] = Math.max(0.06, Math.min(1, (beat * 0.55 + wave1 * 0.25 + wave2 * 0.2) * centerWeight));
+        // Energetic simulated multi-peak equalizer wave
+        for (let i = 0; i < BAR_COUNT; i++) {
+          const distFromCenter = Math.abs(i - (BAR_COUNT - 1) / 2) / ((BAR_COUNT - 1) / 2);
+          const beat = Math.pow(Math.abs(Math.sin(currentTime * 4.6)), 1.6);
+          const wave1 = Math.sin(currentTime * 10.5 + i * 0.36) * 0.5 + 0.5;
+          const wave2 = Math.cos(currentTime * 16.0 - i * 0.52) * 0.5 + 0.5;
+          const centerWeight = 1 - distFromCenter * 0.42;
+          values[i] = Math.max(0.12, Math.min(1, (beat * 0.52 + wave1 * 0.28 + wave2 * 0.25) * centerWeight));
+        }
+      } else {
+        // Gentle breathing wave even when paused so preview looks alive
+        for (let i = 0; i < BAR_COUNT; i++) {
+          const distFromCenter = Math.abs(i - (BAR_COUNT - 1) / 2) / ((BAR_COUNT - 1) / 2);
+          const idleWave = (Math.sin(animClock * 3.2 - distFromCenter * 5.0) * 0.5 + 0.5) * 0.34;
+          values[i] = 0.1 + idleWave * (1 - distFromCenter * 0.4);
         }
       }
 
-      for (let i = 0; i < barCount; i++) {
-        smoothBars[i] += (values[i] - smoothBars[i]) * 0.38;
+      for (let i = 0; i < BAR_COUNT; i++) {
+        smoothBars[i] += (values[i] - smoothBars[i]) * 0.46;
         if (smoothBars[i] >= peakCaps[i]) {
           peakCaps[i] = smoothBars[i];
         } else {
-          peakCaps[i] = Math.max(smoothBars[i], peakCaps[i] - 0.014);
+          peakCaps[i] = Math.max(smoothBars[i], peakCaps[i] - 0.015);
         }
       }
 
@@ -1069,29 +1100,26 @@
       ctx.save();
 
       if (style === 'orbit') {
-        // Outer glowing halo
-        const pulseR = baseRadius + 16 + Math.sin(animClock * 4) * 5 + energy * 14;
-        const grad = ctx.createRadialGradient(cx, cy, baseRadius * 0.3, cx, cy, pulseR + 18);
-        grad.addColorStop(0, hexToRgba(primary, 0.28));
-        grad.addColorStop(0.65, hexToRgba(accent, 0.12));
+        const pulseR = baseRadius + 16 + Math.sin(animClock * 4) * 5 + energy * 18;
+        const grad = ctx.createRadialGradient(cx, cy, baseRadius * 0.3, cx, cy, pulseR + 20);
+        grad.addColorStop(0, hexToRgba(primary, 0.32));
+        grad.addColorStop(0.65, hexToRgba(accent, 0.14));
         grad.addColorStop(1, 'rgba(0,0,0,0)');
         ctx.fillStyle = grad;
         ctx.beginPath();
-        ctx.arc(cx, cy, pulseR + 18, 0, Math.PI * 2);
+        ctx.arc(cx, cy, pulseR + 20, 0, Math.PI * 2);
         ctx.fill();
 
-        // Rotating dashed neon ring
         ctx.save();
         ctx.translate(cx, cy);
-        ctx.rotate(animClock * 1.1);
+        ctx.rotate(animClock * 1.15);
         ctx.setLineDash([14, 10]);
-        ctx.lineWidth = 2.5;
-        ctx.strokeStyle = hexToRgba(primary, 0.75);
+        ctx.lineWidth = 2.6;
+        ctx.strokeStyle = hexToRgba(primary, 0.8);
         ctx.beginPath();
         ctx.arc(0, 0, baseRadius + 14, 0, Math.PI * 2);
         ctx.stroke();
 
-        // Orbiting satellite dots
         ctx.setLineDash([]);
         for (let k = 0; k < 2; k++) {
           const ang = k * Math.PI;
@@ -1099,46 +1127,42 @@
           const oy = Math.sin(ang) * (baseRadius + 14);
           ctx.fillStyle = k === 0 ? primary : '#fbbf24';
           ctx.beginPath();
-          ctx.arc(ox, oy, 5, 0, Math.PI * 2);
+          ctx.arc(ox, oy, 5.5, 0, Math.PI * 2);
           ctx.fill();
         }
         ctx.restore();
 
-        // Inner circular badge
         ctx.fillStyle = 'rgba(10, 17, 32, 0.92)';
         ctx.beginPath();
         ctx.arc(cx, cy, baseRadius, 0, Math.PI * 2);
         ctx.fill();
-        ctx.lineWidth = 2;
-        ctx.strokeStyle = hexToRgba(accent, 0.7);
+        ctx.lineWidth = 2.2;
+        ctx.strokeStyle = hexToRgba(accent, 0.75);
         ctx.stroke();
 
-        // Floating Emoji Icon
         const bobY = Math.sin(animClock * 4.5) * 5;
-        const scale = 1 + Math.sin(animClock * 4.5) * 0.05 + energy * 0.08;
+        const scale = 1 + Math.sin(animClock * 4.5) * 0.06 + energy * 0.1;
         ctx.translate(cx, cy + bobY);
         ctx.scale(scale, scale);
-        ctx.font = `${Math.round(baseRadius * 1.12)}px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif`;
+        ctx.font = `${Math.round(baseRadius * 1.14)}px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif`;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillText(iconStr, 0, 2);
 
       } else if (style === 'bounce') {
-        const bounceY = -Math.abs(Math.sin(animClock * 5.2)) * (12 + energy * 10);
+        const bounceY = -Math.abs(Math.sin(animClock * 5.2)) * (12 + energy * 12);
         const squashX = 1 + Math.cos(animClock * 10.4) * 0.06;
         const squashY = 1 - Math.cos(animClock * 10.4) * 0.06;
 
-        // Ground shadow
         ctx.fillStyle = hexToRgba(primary, 0.25);
         ctx.beginPath();
         ctx.ellipse(cx, cy + baseRadius + 10, baseRadius * 0.75, 8, 0, 0, Math.PI * 2);
         ctx.fill();
 
-        // Glowing rounded square card
         ctx.translate(cx, cy + bounceY);
         ctx.scale(squashX, squashY);
         roundRect(ctx, -baseRadius, -baseRadius, baseRadius * 2, baseRadius * 2, 24);
-        ctx.fillStyle = hexToRgba(primary, 0.14);
+        ctx.fillStyle = hexToRgba(primary, 0.15);
         ctx.fill();
         ctx.lineWidth = 2.2;
         ctx.strokeStyle = primary;
@@ -1153,13 +1177,12 @@
         ctx.fillText(iconStr, 0, 2);
 
       } else {
-        // 'radar' wave + zoom
         for (let rIdx = 0; rIdx < 3; rIdx++) {
           const waveProgress = ((animClock * 0.8 + rIdx * 0.33) % 1);
-          const rad = baseRadius * 0.8 + waveProgress * (baseRadius * 1.2);
-          const alpha = (1 - waveProgress) * 0.55;
+          const rad = baseRadius * 0.8 + waveProgress * (baseRadius * 1.25);
+          const alpha = (1 - waveProgress) * 0.58;
           ctx.strokeStyle = hexToRgba(primary, alpha);
-          ctx.lineWidth = 2;
+          ctx.lineWidth = 2.2;
           ctx.beginPath();
           ctx.arc(cx, cy, rad, 0, Math.PI * 2);
           ctx.stroke();
@@ -1173,14 +1196,71 @@
         ctx.strokeStyle = primary;
         ctx.stroke();
 
-        const zoom = 1 + Math.sin(animClock * 6) * 0.08 + energy * 0.1;
+        const zoom = 1 + Math.sin(animClock * 6) * 0.08 + energy * 0.12;
         ctx.translate(cx, cy);
         ctx.scale(zoom, zoom);
-        ctx.font = `${Math.round(baseRadius * 1.12)}px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif`;
+        ctx.font = `${Math.round(baseRadius * 1.14)}px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif`;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillText(iconStr, 0, 2);
       }
+
+      ctx.restore();
+    }
+
+    function drawHighlightTextBlock(ctx, lines, centerX, centerY, lineHeight, fontSize, animClock, energy, primary, accent) {
+      const mode = state.textAnim || 'pulse-rainbow';
+
+      ctx.save();
+      ctx.translate(centerX, centerY);
+
+      if (mode !== 'steady') {
+        // Smooth rhythmic breathing zoom (membesar - mengecil)
+        const pulseScale = 1 + Math.sin(animClock * 4.2) * 0.048 + energy * 0.035;
+        ctx.scale(pulseScale, pulseScale);
+      }
+
+      ctx.font = `700 ${fontSize}px "Plus Jakarta Sans", sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+
+      const startY = -((lines.length - 1) * lineHeight) / 2;
+
+      lines.forEach((line, idx) => {
+        const y = startY + idx * lineHeight;
+        const lineW = Math.max(120, ctx.measureText(line).width);
+
+        if (mode === 'pulse-rainbow') {
+          // Dynamic multi-color neon gradient sweep across the text
+          const grad = ctx.createLinearGradient(-lineW * 0.55, y, lineW * 0.55, y);
+          const h1 = (animClock * 95 + idx * 45) % 360;
+          const h2 = (h1 + 75) % 360;
+          const h3 = (h1 + 155) % 360;
+          grad.addColorStop(0, `hsl(${h1}, 100%, 72%)`);
+          grad.addColorStop(0.5, `hsl(${h2}, 100%, 78%)`);
+          grad.addColorStop(1, `hsl(${h3}, 100%, 72%)`);
+
+          ctx.shadowColor = `hsla(${h2}, 100%, 60%, 0.65)`;
+          ctx.shadowBlur = 16;
+          ctx.fillStyle = grad;
+        } else if (mode === 'pulse-theme') {
+          // Alternating theme primary <-> white <-> accent shimmer
+          const grad = ctx.createLinearGradient(-lineW * 0.55, y, lineW * 0.55, y);
+          const shift = (Math.sin(animClock * 3.5) + 1) * 0.5;
+          grad.addColorStop(0, primary);
+          grad.addColorStop(Math.max(0.15, Math.min(0.85, shift)), '#ffffff');
+          grad.addColorStop(1, accent);
+
+          ctx.shadowColor = hexToRgba(primary, 0.6);
+          ctx.shadowBlur = 14;
+          ctx.fillStyle = grad;
+        } else {
+          ctx.shadowBlur = 0;
+          ctx.fillStyle = '#f1f5f9';
+        }
+
+        ctx.fillText(line, 0, y);
+      });
 
       ctx.restore();
     }
@@ -1222,11 +1302,11 @@
         ctx.stroke();
       }
 
-      // Compute average audio energy for icon pulse
+      // Compute average audio energy
       const bars = spectrumData.bars;
       let avgEnergy = 0;
       for (let i = 0; i < bars.length; i++) avgEnergy += bars[i];
-      avgEnergy = bars.length ? avgEnergy / bars.length : 0.1;
+      avgEnergy = bars.length ? avgEnergy / bars.length : 0.15;
 
       // 2. Determine Active Card with Sync Offset
       const effectiveTime = currentTime + state.syncOffset;
@@ -1242,23 +1322,23 @@
       const card = cards[activeIdx] || {
         startTime: 0,
         endTime: 10,
-        icon: '🚀',
+        icon: '💡',
         badge: 'ASIX MOTION CARD',
         title: 'Siap Membuat Konten Edukasi',
         highlight: 'Tambahkan poin kartu di panel editor'
       };
 
-      // Entrance animation progress (first 0.45s of each card)
+      // Entrance transition (first 0.42s of each card)
       const timeInCard = Math.max(0, effectiveTime - card.startTime);
-      const enterProgress = Math.min(1, timeInCard / 0.45);
+      const enterProgress = Math.min(1, timeInCard / 0.42);
       const easeOut = 1 - Math.pow(1 - enterProgress, 3);
-      const slideOffsetY = (1 - easeOut) * 28;
+      const slideOffsetY = (1 - easeOut) * 26;
 
       // 3. Outer Frame Container
       const padX = isLandscape ? 42 : 34;
-      const topY = isLandscape ? 28 : 54;
+      const topY = isLandscape ? 26 : 50;
       const tickerH = state.tickerEnabled && state.tickerText.trim() ? (isLandscape ? 44 : 48) : 0;
-      const botMargin = (isLandscape ? 26 : 46) + tickerH;
+      const botMargin = (isLandscape ? 24 : 44) + tickerH;
       const boxW = W - padX * 2;
       const boxH = H - topY - botMargin;
 
@@ -1273,8 +1353,8 @@
       ctx.stroke();
       ctx.restore();
 
-      // 4. Top Header Bar (Topic Pill + Card Step Indicators)
-      const headerH = isLandscape ? 60 : 68;
+      // 4. Top Header Bar (Topic Pill + Card Step Dots)
+      const headerH = isLandscape ? 58 : 66;
       ctx.save();
       roundRectTop(ctx, padX, topY, boxW, headerH, 28);
       ctx.fillStyle = 'rgba(15, 23, 42, 0.92)';
@@ -1288,10 +1368,10 @@
       ctx.restore();
 
       // Topic Pill on Left
-      ctx.font = '700 17px "Fira Code", monospace';
-      const maxTopicW = isLandscape ? 440 : 340;
-      const topicDisplay = truncateText(ctx, state.topicTitle, maxTopicW - 28);
-      const topicW = ctx.measureText(topicDisplay).width + 28;
+      ctx.font = '700 16px "Fira Code", monospace';
+      const maxTopicW = isLandscape ? 460 : 350;
+      const topicDisplay = truncateText(ctx, state.topicTitle, maxTopicW - 26);
+      const topicW = ctx.measureText(topicDisplay).width + 26;
       roundRect(ctx, padX + 20, topY + (headerH - 36) / 2, topicW, 36, 10);
       ctx.fillStyle = hexToRgba(primary, 0.14);
       ctx.fill();
@@ -1300,21 +1380,21 @@
       ctx.stroke();
       ctx.fillStyle = primary;
       ctx.textBaseline = 'middle';
-      ctx.fillText(topicDisplay, padX + 34, topY + headerH / 2 + 1);
+      ctx.fillText(topicDisplay, padX + 33, topY + headerH / 2 + 1);
 
       // Step Progress Dots on Right of Header
       if (cards.length > 0) {
-        const dotR = 6;
-        const dotGap = 18;
+        const dotR = 5.5;
+        const dotGap = cards.length > 7 ? 15 : 18;
         const totalDotsW = (cards.length - 1) * dotGap;
-        const startDotX = padX + boxW - 28 - totalDotsW;
+        const startDotX = padX + boxW - 26 - totalDotsW;
         const dotCenterY = topY + headerH / 2;
 
         for (let i = 0; i < cards.length; i++) {
           const dx = startDotX + i * dotGap;
           ctx.beginPath();
           if (i === activeIdx) {
-            roundRect(ctx, dx - 10, dotCenterY - 5, 20, 10, 5);
+            roundRect(ctx, dx - 9, dotCenterY - 4.5, 18, 9, 4.5);
             ctx.fillStyle = primary;
             ctx.fill();
           } else {
@@ -1331,9 +1411,10 @@
       ctx.translate(0, slideOffsetY);
 
       const contentTop = topY + headerH;
-      const specBoxH = isLandscape ? 88 : 112;
+      // Taller, more expressive spectrum box height!
+      const specBoxH = isLandscape ? 116 : 156;
       const footerH = 44;
-      const contentBottom = topY + boxH - specBoxH - footerH - 22;
+      const contentBottom = topY + boxH - specBoxH - footerH - 18;
       const contentH = contentBottom - contentTop;
 
       if (!isLandscape) {
@@ -1341,11 +1422,11 @@
         const centerX = padX + boxW / 2;
 
         // Animated Big Icon at Top-Center
-        const iconY = contentTop + contentH * 0.21;
-        drawAnimatedIcon(ctx, card.icon, centerX, iconY, 64, animClock, avgEnergy, primary, accent);
+        const iconY = contentTop + contentH * 0.20;
+        drawAnimatedIcon(ctx, card.icon, centerX, iconY, 62, animClock, avgEnergy, primary, accent);
 
         // Step Badge Pill
-        const badgeY = iconY + 104;
+        const badgeY = iconY + 100;
         ctx.font = '700 18px "Fira Code", monospace';
         const badgeStr = card.badge.toUpperCase();
         const badgeW = Math.min(boxW - 80, ctx.measureText(badgeStr).width + 36);
@@ -1362,72 +1443,75 @@
         ctx.fillText(badgeStr, centerX, badgeY + 20);
 
         // Card Main Headline Title
-        const titleStartY = badgeY + 68;
-        ctx.font = '800 42px "Plus Jakarta Sans", sans-serif';
+        const titleStartY = badgeY + 66;
+        ctx.font = '800 41px "Plus Jakarta Sans", sans-serif';
         const titleLines = wrapTextLines(ctx, card.title, boxW - 76, 3);
         ctx.fillStyle = '#ffffff';
         ctx.shadowColor = hexToRgba(primary, 0.35);
         ctx.shadowBlur = 16;
         titleLines.forEach((line, lIdx) => {
-          ctx.fillText(line, centerX, titleStartY + lIdx * 52);
+          ctx.fillText(line, centerX, titleStartY + lIdx * 50);
         });
         ctx.shadowBlur = 0;
 
-        // Highlight Callout Box
-        const hlBoxY = titleStartY + titleLines.length * 52 + 22;
-        const hlBoxW = boxW - 68;
-        const hlBoxH = Math.max(126, contentBottom - hlBoxY - 12);
-        const hlBoxX = padX + 34;
+        // Highlight Callout Box with Pulsing & Colored Text
+        const hlBoxY = titleStartY + titleLines.length * 50 + 20;
+        const hlBoxW = boxW - 64;
+        const hlBoxH = Math.max(120, contentBottom - hlBoxY - 10);
+        const hlBoxX = padX + 32;
 
         roundRect(ctx, hlBoxX, hlBoxY, hlBoxW, hlBoxH, 20);
-        ctx.fillStyle = hexToRgba(primary, 0.1);
+        ctx.fillStyle = hexToRgba(primary, 0.11);
         ctx.fill();
         ctx.lineWidth = 2;
-        ctx.strokeStyle = hexToRgba(primary, 0.55);
+        ctx.strokeStyle = hexToRgba(primary, 0.58);
         ctx.stroke();
 
         // Top accent bar inside highlight box
-        roundRect(ctx, centerX - 36, hlBoxY + 14, 72, 5, 3);
+        roundRect(ctx, centerX - 36, hlBoxY + 13, 72, 5, 3);
         ctx.fillStyle = primary;
         ctx.fill();
 
-        ctx.font = '600 26px "Plus Jakarta Sans", sans-serif';
-        const hlLines = wrapTextLines(ctx, card.highlight, hlBoxW - 48, 3);
-        ctx.fillStyle = '#e2e8f0';
-        const hlTextStartY = hlBoxY + hlBoxH / 2 - ((hlLines.length - 1) * 36) / 2 + 8;
-        hlLines.forEach((line, lIdx) => {
-          ctx.fillText(line, centerX, hlTextStartY + lIdx * 36);
-        });
+        ctx.font = '700 27px "Plus Jakarta Sans", sans-serif';
+        const hlLines = wrapTextLines(ctx, card.highlight, hlBoxW - 56, 3);
+        drawHighlightTextBlock(
+          ctx,
+          hlLines,
+          centerX,
+          hlBoxY + hlBoxH / 2 + 8,
+          36,
+          27,
+          animClock,
+          avgEnergy,
+          primary,
+          accent
+        );
 
         ctx.textAlign = 'left';
 
       } else {
         // === LANDSCAPE 16:9 LAYOUT (1280 x 720) ===
-        const leftZoneW = 310;
+        const leftZoneW = 300;
         const iconCenterX = padX + leftZoneW * 0.54;
         const iconCenterY = contentTop + contentH * 0.5;
 
-        // Vertical divider line
         ctx.beginPath();
-        ctx.moveTo(padX + leftZoneW, contentTop + 24);
-        ctx.lineTo(padX + leftZoneW, contentBottom - 16);
+        ctx.moveTo(padX + leftZoneW, contentTop + 22);
+        ctx.lineTo(padX + leftZoneW, contentBottom - 14);
         ctx.strokeStyle = hexToRgba(primary, 0.2);
         ctx.lineWidth = 1.5;
         ctx.stroke();
 
-        // Big Animated Icon on Left Side
-        drawAnimatedIcon(ctx, card.icon, iconCenterX, iconCenterY, 76, animClock, avgEnergy, primary, accent);
+        drawAnimatedIcon(ctx, card.icon, iconCenterX, iconCenterY, 72, animClock, avgEnergy, primary, accent);
 
-        // Right Zone Content
-        const rightX = padX + leftZoneW + 38;
-        const rightW = boxW - leftZoneW - 74;
+        const rightX = padX + leftZoneW + 36;
+        const rightW = boxW - leftZoneW - 72;
 
-        // Badge Pill
-        const badgeY = contentTop + 26;
-        ctx.font = '700 17px "Fira Code", monospace';
+        const badgeY = contentTop + 22;
+        ctx.font = '700 16px "Fira Code", monospace';
         const badgeStr = card.badge.toUpperCase();
-        const badgeW = Math.min(rightW, ctx.measureText(badgeStr).width + 32);
-        roundRect(ctx, rightX, badgeY, badgeW, 36, 18);
+        const badgeW = Math.min(rightW, ctx.measureText(badgeStr).width + 30);
+        roundRect(ctx, rightX, badgeY, badgeW, 34, 17);
         ctx.fillStyle = hexToRgba(accent, 0.18);
         ctx.fill();
         ctx.strokeStyle = hexToRgba(accent, 0.65);
@@ -1437,90 +1521,113 @@
         ctx.fillStyle = accent;
         ctx.textAlign = 'left';
         ctx.textBaseline = 'middle';
-        ctx.fillText(badgeStr, rightX + 16, badgeY + 19);
+        ctx.fillText(badgeStr, rightX + 15, badgeY + 18);
 
-        // Main Headline Title
-        const titleY = badgeY + 66;
-        ctx.font = '800 40px "Plus Jakarta Sans", sans-serif';
+        const titleY = badgeY + 60;
+        ctx.font = '800 38px "Plus Jakarta Sans", sans-serif';
         const titleLines = wrapTextLines(ctx, card.title, rightW, 2);
         ctx.fillStyle = '#ffffff';
         ctx.shadowColor = hexToRgba(primary, 0.35);
         ctx.shadowBlur = 14;
         titleLines.forEach((line, lIdx) => {
-          ctx.fillText(line, rightX, titleY + lIdx * 48);
+          ctx.fillText(line, rightX, titleY + lIdx * 46);
         });
         ctx.shadowBlur = 0;
 
-        // Highlight Callout Card
-        const hlBoxY = titleY + titleLines.length * 48 + 14;
-        const hlBoxH = Math.max(96, contentBottom - hlBoxY - 10);
+        const hlBoxY = titleY + titleLines.length * 46 + 12;
+        const hlBoxH = Math.max(88, contentBottom - hlBoxY - 8);
         roundRect(ctx, rightX, hlBoxY, rightW, hlBoxH, 18);
-        ctx.fillStyle = hexToRgba(primary, 0.1);
+        ctx.fillStyle = hexToRgba(primary, 0.11);
         ctx.fill();
         ctx.lineWidth = 2;
-        ctx.strokeStyle = hexToRgba(primary, 0.55);
+        ctx.strokeStyle = hexToRgba(primary, 0.58);
         ctx.stroke();
 
-        // Left vertical accent bar inside highlight box
-        roundRect(ctx, rightX + 14, hlBoxY + 16, 6, hlBoxH - 32, 3);
+        roundRect(ctx, rightX + 14, hlBoxY + 14, 6, hlBoxH - 28, 3);
         ctx.fillStyle = primary;
         ctx.fill();
 
-        ctx.font = '600 25px "Plus Jakarta Sans", sans-serif';
-        const hlLines = wrapTextLines(ctx, card.highlight, rightW - 48, 2);
-        ctx.fillStyle = '#e2e8f0';
-        const hlTextStartY = hlBoxY + hlBoxH / 2 - ((hlLines.length - 1) * 34) / 2;
-        hlLines.forEach((line, lIdx) => {
-          ctx.fillText(line, rightX + 34, hlTextStartY + lIdx * 34);
-        });
+        ctx.font = '700 25px "Plus Jakarta Sans", sans-serif';
+        const hlLines = wrapTextLines(ctx, card.highlight, rightW - 56, 2);
+        drawHighlightTextBlock(
+          ctx,
+          hlLines,
+          rightX + 22 + (rightW - 36) / 2,
+          hlBoxY + hlBoxH / 2,
+          34,
+          25,
+          animClock,
+          avgEnergy,
+          primary,
+          accent
+        );
       }
 
       ctx.restore();
 
-      // 6. Dynamic Rainbow Neon Audio Spectrum Box
+      // 6. ATTRACTIVE MIRROR-WAVE RAINBOW SPECTRUM BOX (v4.1 UPGRADE)
       const specBoxX = padX + 24;
       const specBoxY = topY + boxH - specBoxH - footerH - 8;
       const specBoxW = boxW - 48;
 
-      roundRect(ctx, specBoxX, specBoxY, specBoxW, specBoxH, 16);
-      ctx.fillStyle = 'rgba(4, 8, 16, 0.88)';
+      roundRect(ctx, specBoxX, specBoxY, specBoxW, specBoxH, 18);
+      ctx.fillStyle = 'rgba(4, 8, 16, 0.9)';
       ctx.fill();
-      ctx.strokeStyle = hexToRgba(primary, 0.25);
-      ctx.lineWidth = 1.2;
+      ctx.strokeStyle = hexToRgba(primary, 0.32);
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+
+      // Subtle center horizon line inside spectrum box
+      const midSpecY = specBoxY + specBoxH * 0.72;
+      ctx.beginPath();
+      ctx.moveTo(specBoxX + 16, midSpecY);
+      ctx.lineTo(specBoxX + specBoxW - 16, midSpecY);
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.14)';
+      ctx.lineWidth = 1;
       ctx.stroke();
 
       const caps = spectrumData.caps;
       const barCount = bars.length;
-      const innerPad = 18;
+      const innerPad = 16;
       const usableW = specBoxW - innerPad * 2;
       const slotW = usableW / barCount;
-      const barW = Math.max(4, slotW * 0.62);
-      const baseLineY = specBoxY + specBoxH - 14;
-      const maxBarH = specBoxH - 28;
-      const hueShift = (animClock * 42) % 360;
+      const barW = Math.max(4.5, slotW * 0.66);
+      const maxUpH = specBoxH * 0.62;
+      const maxDownH = specBoxH * 0.21;
+      const hueShift = (animClock * 55) % 360;
 
       for (let i = 0; i < barCount; i++) {
         const val = bars[i];
         const capVal = caps[i];
-        const bHeight = Math.max(5, val * maxBarH);
+        const upH = Math.max(8, val * maxUpH);
+        const downH = Math.max(4, val * maxDownH);
         const bx = specBoxX + innerPad + i * slotW + (slotW - barW) / 2;
-        const by = baseLineY - bHeight;
+        const by = midSpecY - upH;
 
-        const hue = (hueShift + (i / barCount) * 320) % 360;
-        const grad = ctx.createLinearGradient(bx, by, bx, baseLineY);
-        grad.addColorStop(0, `hsl(${hue}, 100%, 62%)`);
-        grad.addColorStop(1, `hsl(${(hue + 35) % 360}, 95%, 45%)`);
+        const hue = (hueShift + (i / barCount) * 340) % 360;
+        const gradUp = ctx.createLinearGradient(bx, by, bx, midSpecY);
+        gradUp.addColorStop(0, `hsl(${hue}, 100%, 66%)`);
+        gradUp.addColorStop(1, `hsl(${(hue + 40) % 360}, 95%, 48%)`);
 
         ctx.save();
-        ctx.shadowColor = `hsla(${hue}, 100%, 58%, 0.6)`;
-        ctx.shadowBlur = 9;
-        roundRect(ctx, bx, by, barW, bHeight, barW / 2);
-        ctx.fillStyle = grad;
+        ctx.shadowColor = `hsla(${hue}, 100%, 58%, 0.75)`;
+        ctx.shadowBlur = 12;
+
+        // Upper main neon bar
+        roundRect(ctx, bx, by, barW, upH, barW / 2);
+        ctx.fillStyle = gradUp;
         ctx.fill();
 
-        const capY = baseLineY - Math.max(7, capVal * maxBarH) - 4;
+        // Lower mirror reflection bar
+        ctx.shadowBlur = 0;
+        ctx.fillStyle = `hsla(${hue}, 100%, 58%, 0.32)`;
+        roundRect(ctx, bx, midSpecY + 3, barW, downH, barW / 2);
+        ctx.fill();
+
+        // Floating white peak cap dot
+        const capY = midSpecY - Math.max(10, capVal * maxUpH) - 6;
         ctx.fillStyle = '#ffffff';
-        roundRect(ctx, bx, capY, barW, 3, 2);
+        roundRect(ctx, bx, capY, barW, 3.5, 2);
         ctx.fill();
         ctx.restore();
       }
@@ -1564,15 +1671,13 @@
         ctx.fillStyle = 'rgba(7, 13, 25, 0.96)';
         ctx.fillRect(0, barY, W, barH);
 
-        // Top glowing border of ticker
         ctx.beginPath();
         ctx.moveTo(0, barY);
         ctx.lineTo(W, barY);
-        ctx.strokeStyle = hexToRgba(primary, 0.6);
+        ctx.strokeStyle = hexToRgba(primary, 0.65);
         ctx.lineWidth = 2;
         ctx.stroke();
 
-        // Left "INFO" Badge Tag
         const tagText = '⚡ INFO';
         ctx.font = '800 15px "Fira Code", monospace';
         const tagW = ctx.measureText(tagText).width + 24;
@@ -1582,7 +1687,6 @@
         ctx.textBaseline = 'middle';
         ctx.fillText(tagText, 12, barY + barH / 2 + 1);
 
-        // Scrolling Marquee Text inside clipped region
         ctx.beginPath();
         ctx.rect(tagW, barY, W - tagW, barH);
         ctx.clip();
@@ -1624,8 +1728,9 @@
           document.getElementById('time-current').textContent = formatTime(currentTime);
         }
 
-        const spec = computeLiveSpectrum(currentTime, state.isPlaying);
-        drawMotionFrame(currentTime, duration, spec, now / 1000);
+        const animClock = now / 1000;
+        const spec = computeLiveSpectrum(currentTime, state.isPlaying, animClock);
+        drawMotionFrame(currentTime, duration, spec, animClock);
       }
 
       requestAnimationFrame(renderLoop);
@@ -1698,8 +1803,8 @@
       const duration = audioBuffer.duration;
       const fps = 30;
       const totalFrames = Math.ceil(duration * fps);
-      const width = canvas.width;   // 720 or 1280
-      const height = canvas.height; // 1280 or 720
+      const width = canvas.width;
+      const height = canvas.height;
 
       const candidateCodecs = ['avc1.4d0028', 'avc1.420028', 'avc1.640028', 'avc1.42001f'];
       let selectedVideoCodec = null;
@@ -1801,8 +1906,8 @@
 
       // 2. Encode Video Frames
       progStatus.textContent = `Merender frame ${width}x${height} H.264...`;
-      const offlineBars = new Array(48).fill(0.05);
-      const offlineCaps = new Array(48).fill(0.05);
+      const offlineBars = new Array(BAR_COUNT).fill(0.1);
+      const offlineCaps = new Array(BAR_COUNT).fill(0.1);
 
       for (let frameIdx = 0; frameIdx < totalFrames; frameIdx++) {
         if (encoderError) throw encoderError;
@@ -1900,7 +2005,7 @@
           progBar.style.width = `${pct}%`;
           progStatus.textContent = `Merekam real-time ${formatTime(cur)} / ${formatTime(duration)}...`;
 
-          const spec = computeLiveSpectrum(cur, true);
+          const spec = computeLiveSpectrum(cur, true, cur);
           drawMotionFrame(cur, duration, spec, cur);
 
           if (audioEl.ended || audioEl.paused) {
@@ -1935,7 +2040,6 @@
     }
 
     function computeOfflineSpectrum(leftChan, rightChan, sampleRate, currentTime, barsArr, capsArr) {
-      const barCount = 48;
       const centerSample = Math.floor(currentTime * sampleRate);
       const windowSize = 1024;
       const start = Math.max(0, centerSample - windowSize / 2);
@@ -1951,16 +2055,16 @@
         prev = s;
       }
       const count = Math.max(1, end - start);
-      const energy = Math.min(1, Math.sqrt(rms / count) * 3.4);
-      const treble = Math.min(1, (highDiff / count) * 4.5);
+      const energy = Math.min(1, Math.pow(Math.sqrt(rms / count), 0.72) * 2.8);
+      const treble = Math.min(1, Math.pow(highDiff / count, 0.75) * 3.6);
 
-      for (let i = 0; i < barCount; i++) {
-        const distFromCenter = Math.abs(i - (barCount - 1) / 2) / ((barCount - 1) / 2);
-        const ripple = Math.sin(currentTime * 11 + i * 0.42) * 0.5 + 0.5;
-        const bandMix = (1 - distFromCenter) * energy + distFromCenter * treble * 0.85;
-        const target = Math.max(0.05, Math.min(1, bandMix * (0.65 + ripple * 0.55)));
+      for (let i = 0; i < BAR_COUNT; i++) {
+        const distFromCenter = Math.abs(i - (BAR_COUNT - 1) / 2) / ((BAR_COUNT - 1) / 2);
+        const ripple = Math.sin(currentTime * 13 + i * 0.45) * 0.5 + 0.5;
+        const bandMix = (1 - distFromCenter) * energy + distFromCenter * treble * 0.9;
+        const target = Math.max(0.1, Math.min(1, bandMix * (0.72 + ripple * 0.48)));
 
-        barsArr[i] += (target - barsArr[i]) * 0.42;
+        barsArr[i] += (target - barsArr[i]) * 0.48;
         if (barsArr[i] >= capsArr[i]) {
           capsArr[i] = barsArr[i];
         } else {
