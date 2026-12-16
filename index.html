@@ -127,9 +127,9 @@
         <div class="min-w-0">
           <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-white flex items-center gap-1.5 truncate">
             <span class="truncate">ASIX Lirik Vibecoding</span>
-            <span class="text-[10px] font-code px-1.5 py-0.5 rounded bg-orange-500/15 text-orange-300 border border-orange-500/30 shrink-0">v3.0</span>
+            <span class="text-[10px] font-code px-1.5 py-0.5 rounded bg-orange-500/15 text-orange-300 border border-orange-500/30 shrink-0">v3.1</span>
           </h1>
-          <p class="text-[11px] text-slate-400 hidden sm:block">Asix Musix Studio • Neon 9:16 TikTok MP4 Ready</p>
+          <p class="text-[11px] text-slate-400 hidden sm:block">ASIX AJA Studio • Turbo Transkrip & TikTok 9:16 MP4</p>
         </div>
       </div>
 
@@ -175,7 +175,7 @@
           <span id="time-current">00:00</span>
           <input id="seek-bar" type="range" min="0" max="100" step="0.1" value="0"
             class="flex-1 accent-cyan-400 h-1.5 bg-slate-800 rounded-lg cursor-pointer" />
-          <span id="time-total">01:15</span>
+          <span id="time-total">00:00</span>
         </div>
 
         <!-- Primary Export Button -->
@@ -201,31 +201,38 @@
     <!-- RIGHT / BOTTOM: Control Panel -->
     <section id="control-panel" class="lg:col-span-7 flex flex-col gap-4 order-2 pb-10">
 
-      <!-- 1. Upload MP3 & Auto-Transkrip Gemini -->
+      <!-- 1. Upload MP3 & Auto-Transkrip Otomatis -->
       <div class="bg-[#0b1221] border border-slate-800/90 rounded-2xl p-4 flex flex-col gap-3">
-        <div class="flex items-center justify-between">
+        <div class="flex items-center justify-between gap-2">
           <h2 class="text-sm font-bold text-white flex items-center gap-2">
             <span class="w-6 h-6 rounded-lg bg-cyan-500/15 text-cyan-300 font-code text-xs flex items-center justify-center border border-cyan-500/30">1</span>
-            Audio MP3 & Auto-Transkrip Lirik
+            Audio MP3 & Auto-Transkrip Otomatis
           </h2>
-          <span id="audio-badge" class="text-[11px] font-code text-slate-400 truncate max-w-[150px]">Demo: Amnesia</span>
+          <span id="audio-badge" class="text-[11px] font-code text-slate-400 truncate max-w-[150px]">Belum ada file</span>
         </div>
 
         <label class="flex flex-col items-center justify-center gap-1.5 border-2 border-dashed border-slate-700/80 hover:border-cyan-400/70 bg-slate-900/50 rounded-xl p-4 cursor-pointer transition text-center">
           <span class="text-xl">🎵</span>
           <span id="file-label" class="text-xs sm:text-sm font-semibold text-slate-200">Pilih / Upload File MP3 Baru</span>
-          <span class="text-[11px] text-slate-400">Mendukung MP3, WAV, M4A, OGG (Maks. 20 MB untuk Auto-Transkrip)</span>
+          <span class="text-[11px] text-slate-400">Otomatis hapus lirik lama & langsung menyalin lirik lagu baru (MP3, WAV, M4A, OGG)</span>
           <input id="audio-input" type="file" accept="audio/*" class="hidden" onchange="handleAudioUpload(event)" />
+        </label>
+
+        <!-- Auto-transcribe on upload toggle -->
+        <label class="flex items-center justify-between gap-2 bg-slate-950/80 border border-slate-800 rounded-xl px-3 py-2 cursor-pointer">
+          <span class="text-xs text-slate-300">⚡ Langsung transkrip otomatis begitu pilih MP3 baru</span>
+          <input id="auto-on-upload-chk" type="checkbox" checked onchange="toggleAutoOnUpload(this.checked)"
+            class="w-4 h-4 accent-cyan-400 rounded cursor-pointer" />
         </label>
 
         <button id="transcribe-btn" onclick="autoTranscribeLyrics()"
           class="w-full py-2.5 px-4 rounded-xl font-bold text-xs sm:text-sm bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 hover:opacity-95 text-white transition flex items-center justify-center gap-2 shadow-lg shadow-purple-500/20">
-          <span>✨</span>
-          <span id="transcribe-btn-text">Auto-Transkrip Lirik dari MP3 (Gemini AI)</span>
+          <span>⚡</span>
+          <span id="transcribe-btn-text">Transkrip Ulang Lirik dari MP3 (Mode Kilat)</span>
         </button>
       </div>
 
-      <!-- 2. Gemini API Key & Model Selector (Support AQxxx, AIzaSy & Custom Model) -->
+      <!-- 2. Gemini API Key & Model Selector -->
       <div class="bg-[#0b1221] border border-slate-800/90 rounded-2xl p-4 flex flex-col gap-3">
         <div class="flex items-center justify-between">
           <h2 class="text-sm font-bold text-white flex items-center gap-2">
@@ -245,9 +252,9 @@
           </div>
           <select id="model-select" onchange="handleModelSelectChange()"
             class="bg-slate-950 border border-slate-700 focus:border-cyan-400 rounded-xl px-3 py-2.5 text-xs font-code text-slate-200 outline-none">
-            <option value="gemini-3.8-flash">gemini-3.8-flash (Utama)</option>
+            <option value="gemini-3.8-flash-lite">gemini-3.8-flash-lite (Tercepat)</option>
+            <option value="gemini-3.8-flash">gemini-3.8-flash</option>
             <option value="gemini-4-argon">gemini-4-argon</option>
-            <option value="gemini-3.8-flash-lite">gemini-3.8-flash-lite</option>
             <option value="gemini-2.5-flash">gemini-2.5-flash</option>
             <option value="custom">✏️ Ketik Nama Model Manual...</option>
           </select>
@@ -256,15 +263,15 @@
           </button>
         </div>
 
-        <!-- Custom Model Input Box (Shown when 'custom' selected) -->
+        <!-- Custom Model Input Box -->
         <div id="custom-model-box" class="hidden flex-col sm:flex-row items-stretch sm:items-center gap-2 bg-slate-950/90 border border-cyan-500/30 rounded-xl p-2.5">
           <span class="text-[11px] font-code text-cyan-300 shrink-0">Model ID Manual:</span>
-          <input id="custom-model-input" type="text" placeholder="Contoh: gemini-3.8-flash atau gemini-4-argon"
+          <input id="custom-model-input" type="text" placeholder="Contoh: gemini-3.8-flash-lite"
             class="flex-1 bg-slate-900 border border-slate-700 focus:border-cyan-400 rounded-lg px-3 py-1.5 text-xs font-code text-white outline-none" />
         </div>
 
         <p class="text-[11px] text-slate-400 leading-relaxed">
-          Default memakai <code class="text-cyan-300">gemini-3.8-flash</code> + auto-fallback anti-gagal. Mendukung penuh kunci <code class="text-cyan-300">AQ.Ab8RN6...</code> maupun <code class="text-cyan-300">AIzaSy...</code>.
+          Memakai <code class="text-cyan-300">gemini-3.8-flash-lite</code> tanpa jeda thinking (<code class="text-cyan-300">thinkingBudget: 0</code>) + kompresi audio pintar agar transkrip selesai dalam hitungan detik.
         </p>
       </div>
 
@@ -325,15 +332,20 @@
             <span class="w-6 h-6 rounded-lg bg-amber-500/15 text-amber-300 font-code text-xs flex items-center justify-center border border-amber-500/30">4</span>
             Editor Lirik, Judul & Watermark
           </h2>
-          <button onclick="parseAndApplyLyrics(true)" class="text-xs font-semibold text-cyan-300 hover:text-cyan-200">
-            ✓ Terapkan Lirik
-          </button>
+          <div class="flex items-center gap-3">
+            <button onclick="clearLyricsBox()" class="text-xs font-medium text-slate-400 hover:text-rose-300">
+              Hapus
+            </button>
+            <button onclick="parseAndApplyLyrics(true)" class="text-xs font-semibold text-cyan-300 hover:text-cyan-200">
+              ✓ Terapkan Lirik
+            </button>
+          </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           <div>
             <label class="block text-[11px] text-slate-400 mb-1">Judul Lagu / Nama Tab</label>
-            <input id="song-title-input" type="text" value="amnesia" oninput="updateMetaSettings()"
+            <input id="song-title-input" type="text" value="asix_musix" oninput="updateMetaSettings()"
               class="w-full bg-slate-950 border border-slate-700 focus:border-cyan-400 rounded-xl px-3 py-2 text-xs font-code text-slate-100 outline-none" />
           </div>
           <div>
@@ -351,17 +363,9 @@
 
         <div>
           <label class="block text-[11px] text-slate-400 mb-1">Daftar Lirik & Timestamp <code class="text-slate-300">[mm:ss] Teks lirik</code></label>
-          <textarea id="lyrics-textarea" rows="8" oninput="parseAndApplyLyrics(false)"
-            class="w-full bg-slate-950 border border-slate-700 focus:border-cyan-400 rounded-xl p-3 text-xs font-code text-slate-200 leading-relaxed outline-none">[00:01] Kau pungkiri dari semua pertanyaanku
-[00:07] Mestinya ku marah malah ku terlihat bersalah
-[00:14] Apa kau amnesia, apa kau amnesia
-[00:20] Terus kerutkan kening dan geleng kepala
-[00:34] Ku tak percaya ini telah terjadi
-[00:41] Kau tersenyum mesra dan genggam tangannya
-[00:47] Siapakah dia yang bersamamu
-[00:54] Bukankah diriku ini masih kekasihmu
-[01:00] Apa kau amnesia, apa kau amnesia
-[01:06] Terus kerutkan kening dan geleng kepala</textarea>
+          <textarea id="lyrics-textarea" rows="7" placeholder="Upload file MP3 di atas untuk mengisi lirik & timestamp [mm:ss] secara otomatis, atau ketik/tempel lirik di sini..."
+            oninput="parseAndApplyLyrics(false)"
+            class="w-full bg-slate-950 border border-slate-700 focus:border-cyan-400 rounded-xl p-3 text-xs font-code text-slate-200 leading-relaxed outline-none"></textarea>
         </div>
       </div>
 
@@ -453,9 +457,11 @@
     // ==========================================
     // STATE & CONFIGURATION
     // ==========================================
-    const STORAGE_KEY = 'asix_vibecoding_settings_v3';
-    const LEGACY_KEY = 'asix_vibecoding_settings_v2';
-    const DEFAULT_MODEL = 'gemini-3.8-flash';
+    const STORAGE_KEY = 'asix_vibecoding_settings_v3_1';
+    const PREV_KEYS = ['asix_vibecoding_settings_v3', 'asix_vibecoding_settings_v2'];
+    const DEFAULT_MODEL = 'gemini-3.8-flash-lite';
+    const FALLBACK_MODEL = 'gemini-3.8-flash';
+    const DEFAULT_WATERMARK = '// ASIX AJA';
 
     const PRESETS = {
       cyan:   { primary: '#00f5d4', accent: '#00bbf9', bg: '#060b14' },
@@ -468,11 +474,12 @@
       apiKey: '',
       model: DEFAULT_MODEL,
       customModel: '',
+      autoOnUpload: true,
       primaryColor: '#00f5d4',
       accentColor: '#00bbf9',
       bgColor: '#060b14',
-      songTitle: 'amnesia',
-      watermark: '// @ceritAI.Asix',
+      songTitle: 'asix_musix',
+      watermark: DEFAULT_WATERMARK,
       syncOffset: 0,
       lyrics: [],
       hasAudioFile: false,
@@ -480,9 +487,11 @@
       audioBuffer: null,
       isPlaying: false,
       simTime: 0,
-      simDuration: 75,
+      simDuration: 30,
       lastFrameTime: performance.now(),
-      isRendering: false
+      isRendering: false,
+      isTranscribing: false,
+      transcribeElapsed: 0
     };
 
     let audioCtx = null;
@@ -506,22 +515,42 @@
       requestAnimationFrame(renderLoop);
     }
 
+    function migrateWatermark(wm) {
+      if (!wm) return DEFAULT_WATERMARK;
+      if (/ceritai\.?asix|ceritaiasix/i.test(wm)) return DEFAULT_WATERMARK;
+      return wm;
+    }
+
     function loadSettings() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_KEY);
+        let raw = localStorage.getItem(STORAGE_KEY);
+        let isFromLegacy = false;
+        if (!raw) {
+          for (const k of PREV_KEYS) {
+            raw = localStorage.getItem(k);
+            if (raw) {
+              isFromLegacy = true;
+              break;
+            }
+          }
+        }
+
         if (raw) {
           const saved = JSON.parse(raw);
           if (saved.apiKey) state.apiKey = saved.apiKey;
           if (saved.model) {
-            // Auto-migrate deprecated gemini-2.5-pro to gemini-3.8-flash
-            state.model = saved.model === 'gemini-2.5-pro' ? DEFAULT_MODEL : saved.model;
+            if (saved.model === 'gemini-2.5-pro' || (isFromLegacy && saved.model === 'gemini-3.8-flash')) {
+              state.model = DEFAULT_MODEL;
+            } else {
+              state.model = saved.model;
+            }
           }
           if (saved.customModel) state.customModel = saved.customModel;
+          if (typeof saved.autoOnUpload === 'boolean') state.autoOnUpload = saved.autoOnUpload;
           if (saved.primaryColor) state.primaryColor = saved.primaryColor;
           if (saved.accentColor) state.accentColor = saved.accentColor;
           if (saved.bgColor) state.bgColor = saved.bgColor;
-          if (saved.songTitle) state.songTitle = saved.songTitle;
-          if (saved.watermark) state.watermark = saved.watermark;
+          if (saved.watermark !== undefined) state.watermark = migrateWatermark(saved.watermark);
           if (typeof saved.syncOffset === 'number') state.syncOffset = saved.syncOffset;
         }
       } catch (e) {
@@ -540,6 +569,7 @@
       document.getElementById('custom-model-input').value = state.customModel || '';
       handleModelSelectChange(false);
 
+      document.getElementById('auto-on-upload-chk').checked = state.autoOnUpload;
       document.getElementById('color-primary').value = state.primaryColor;
       document.getElementById('color-accent').value = state.accentColor;
       document.getElementById('color-bg').value = state.bgColor;
@@ -557,10 +587,10 @@
           apiKey: state.apiKey,
           model: state.model,
           customModel: state.customModel,
+          autoOnUpload: state.autoOnUpload,
           primaryColor: state.primaryColor,
           accentColor: state.accentColor,
           bgColor: state.bgColor,
-          songTitle: state.songTitle,
           watermark: state.watermark,
           syncOffset: state.syncOffset
         }));
@@ -587,7 +617,7 @@
         icon.textContent = '⚠️';
       } else {
         toast.classList.add('bg-slate-900/95', 'border-cyan-500/40', 'text-cyan-100');
-        icon.textContent = '✨';
+        icon.textContent = '⚡';
       }
 
       text.textContent = msg;
@@ -596,14 +626,19 @@
       clearTimeout(window._toastTimer);
       window._toastTimer = setTimeout(() => {
         toast.classList.add('hidden');
-      }, 5000);
+      }, 4800);
     }
 
     // ==========================================
-    // API KEY & MODEL MANAGEMENT (ANTI-GAGAL)
+    // API KEY & MODEL MANAGEMENT
     // ==========================================
     function cleanApiKey(raw) {
       return (raw || '').trim().replace(/^["']|["']$/g, '').replace(/\s+/g, '');
+    }
+
+    function toggleAutoOnUpload(val) {
+      state.autoOnUpload = !!val;
+      persistSettings();
     }
 
     function handleModelSelectChange(shouldPersist = true) {
@@ -715,14 +750,15 @@
     }
 
     // ==========================================
-    // BACKUP & RESTORE SETTINGS (HP <-> LAPTOP)
+    // BACKUP & RESTORE SETTINGS
     // ==========================================
     function copyBackupToken() {
       const payload = {
-        v: 3,
+        v: 3.1,
         apiKey: state.apiKey,
         model: getActiveModelName(),
         customModel: state.customModel,
+        autoOnUpload: state.autoOnUpload,
         primaryColor: state.primaryColor,
         accentColor: state.accentColor,
         bgColor: state.bgColor,
@@ -758,10 +794,11 @@
         if (data.apiKey !== undefined) state.apiKey = cleanApiKey(data.apiKey);
         if (data.model) state.model = data.model === 'gemini-2.5-pro' ? DEFAULT_MODEL : data.model;
         if (data.customModel !== undefined) state.customModel = data.customModel;
+        if (typeof data.autoOnUpload === 'boolean') state.autoOnUpload = data.autoOnUpload;
         if (data.primaryColor) state.primaryColor = data.primaryColor;
         if (data.accentColor) state.accentColor = data.accentColor;
         if (data.bgColor) state.bgColor = data.bgColor;
-        if (data.watermark) state.watermark = data.watermark;
+        if (data.watermark !== undefined) state.watermark = migrateWatermark(data.watermark);
 
         persistSettings();
         loadSettings();
@@ -775,14 +812,28 @@
     }
 
     // ==========================================
-    // AUDIO UPLOAD & PLAYBACK
+    // AUDIO UPLOAD, CLEAR OLD LYRICS & AUTO-TRANSCRIBE
     // ==========================================
     async function handleAudioUpload(event) {
       const file = event.target.files[0];
       if (!file) return;
 
+      // 1. Stop current audio & reset timeline to 00:00 immediately
+      if (!audioEl.paused) {
+        audioEl.pause();
+      }
+      state.isPlaying = false;
+      state.simTime = 0;
+      updatePlayButton();
+      document.getElementById('seek-bar').value = 0;
+      document.getElementById('time-current').textContent = '00:00';
+
+      // 2. Immediately clear old lyrics so previous song text disappears right away
+      clearLyricsBox();
+
       state.audioFile = file;
       state.hasAudioFile = true;
+      state.audioBuffer = null;
 
       const baseName = file.name.replace(/\.[^/.]+$/, '');
       state.songTitle = baseName;
@@ -804,15 +855,32 @@
         updatePlayButton();
       };
 
-      try {
-        const arrayBuf = await file.arrayBuffer();
-        const tempCtx = new (window.AudioContext || window.webkitAudioContext)();
-        state.audioBuffer = await tempCtx.decodeAudioData(arrayBuf);
-        await tempCtx.close();
-        showToast('Audio siap! Klik "Auto-Transkrip Lirik" untuk ekstraksi lirik otomatis.', 'success');
-      } catch (err) {
-        console.warn('Decode audio warning:', err);
-        showToast('Audio dimuat untuk pemutaran.', 'info');
+      // Decode audio buffer in background (used for MP4 export & smart compression if file > 1.5 MB)
+      const decodePromise = (async () => {
+        try {
+          const arrayBuf = await file.arrayBuffer();
+          const tempCtx = new (window.AudioContext || window.webkitAudioContext)();
+          state.audioBuffer = await tempCtx.decodeAudioData(arrayBuf);
+          await tempCtx.close();
+        } catch (err) {
+          console.warn('Decode audio warning:', err);
+        }
+      })();
+
+      // 3. Opsi B: Trigger auto-transcribe immediately when MP3 is uploaded!
+      const apiKey = cleanApiKey(document.getElementById('api-key-input').value || state.apiKey);
+      if (state.autoOnUpload) {
+        if (apiKey) {
+          // Wait briefly for decode if file is large (>1.5MB) so compression can shrink it
+          if (file.size > 1.5 * 1024 * 1024) {
+            await decodePromise;
+          }
+          autoTranscribeLyrics();
+        } else {
+          showToast('Lagu baru dimuat! Masukkan Gemini API Key di bagian 2 lalu klik tombol transkrip.', 'warn');
+        }
+      } else {
+        showToast('Lagu baru siap! Klik tombol transkrip di atas untuk membuat lirik.', 'info');
       }
     }
 
@@ -876,8 +944,69 @@
     });
 
     // ==========================================
-    // GEMINI AUTO-TRANSCRIBE (ANTI-GAGAL + FALLBACK)
+    // SMART AUDIO COMPRESSION FOR FAST AI UPLOAD
     // ==========================================
+    async function prepareAudioForAI(file, audioBuffer) {
+      // If file is already compact (<= 1.5 MB), send original MP3 directly (fastest!)
+      if (file.size <= 1.5 * 1024 * 1024 || !audioBuffer) {
+        const b64 = await fileToBase64(file);
+        return { base64: b64, mimeType: detectCleanAudioMime(file) };
+      }
+
+      // Otherwise downsample to lightweight 12kHz Mono 16-bit WAV (~24 KB/sec) for fast upload
+      try {
+        const targetRate = 12000;
+        const duration = audioBuffer.duration;
+        const frameCount = Math.ceil(duration * targetRate);
+        const offlineCtx = new OfflineAudioContext(1, frameCount, targetRate);
+        const src = offlineCtx.createBufferSource();
+        src.buffer = audioBuffer;
+        src.connect(offlineCtx.destination);
+        src.start(0);
+        const rendered = await offlineCtx.startRendering();
+        const wavBytes = encodeMonoWav16(rendered.getChannelData(0), targetRate);
+        const wavBlob = new Blob([wavBytes], { type: 'audio/wav' });
+        const b64 = await fileToBase64(wavBlob);
+        return { base64: b64, mimeType: 'audio/wav' };
+      } catch (e) {
+        console.warn('Fallback to raw audio upload:', e);
+        const b64 = await fileToBase64(file);
+        return { base64: b64, mimeType: detectCleanAudioMime(file) };
+      }
+    }
+
+    function encodeMonoWav16(samples, sampleRate) {
+      const buffer = new ArrayBuffer(44 + samples.length * 2);
+      const view = new DataView(buffer);
+
+      const writeStr = (offset, str) => {
+        for (let i = 0; i < str.length; i++) {
+          view.setUint8(offset + i, str.charCodeAt(i));
+        }
+      };
+
+      writeStr(0, 'RIFF');
+      view.setUint32(4, 36 + samples.length * 2, true);
+      writeStr(8, 'WAVE');
+      writeStr(12, 'fmt ');
+      view.setUint32(16, 16, true);
+      view.setUint16(20, 1, true); // PCM
+      view.setUint16(22, 1, true); // Mono
+      view.setUint32(24, sampleRate, true);
+      view.setUint32(28, sampleRate * 2, true);
+      view.setUint16(32, 2, true);
+      view.setUint16(34, 16, true);
+      writeStr(36, 'data');
+      view.setUint32(40, samples.length * 2, true);
+
+      let offset = 44;
+      for (let i = 0; i < samples.length; i++, offset += 2) {
+        const s = Math.max(-1, Math.min(1, samples[i]));
+        view.setInt16(offset, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
+      }
+      return buffer;
+    }
+
     function detectCleanAudioMime(file) {
       const name = (file.name || '').toLowerCase();
       if (name.endsWith('.mp3')) return 'audio/mpeg';
@@ -891,61 +1020,78 @@
       return 'audio/mpeg';
     }
 
-    async function callGeminiTranscribe(apiKey, modelName, mimeType, base64Audio) {
+    // ==========================================
+    // TURBO GEMINI AUTO-TRANSCRIBE (NO THINKING DELAY)
+    // ==========================================
+    async function callGeminiTranscribe(apiKey, modelName, mimeType, base64Audio, disableThinking = true) {
       const promptText = [
-        'Transkripsikan seluruh lirik lagu yang dinyanyikan dalam audio ini secara akurat baris demi baris.',
-        'Format WAJIB setiap baris: [mm:ss] Teks lirik',
-        'Contoh format:',
-        '[00:04] Kau pungkiri dari semua pertanyaanku',
-        '[00:10] Mestinya ku marah malah ku terlihat bersalah',
-        'Aturan ketat:',
-        '1. Gunakan waktu mulai [mm:ss] tepat saat setiap baris vokal masuk.',
-        '2. Jangan tulis kata pengantar, judul, nomor urut, markdown, atau penutup.',
-        '3. Hanya keluarkan daftar baris [mm:ss] lirik.'
+        'Salin lirik lagu dari audio ini baris per baris dengan format waktu [mm:ss].',
+        'Contoh:',
+        '[00:02] Baris pertama lirik lagu',
+        '[00:08] Baris kedua lirik lagu',
+        'Aturan: Tulis HANYA baris [mm:ss] diikuti teks lirik tanpa pembuka, penutup, atau markdown.'
       ].join('\n');
 
       const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelName)}:generateContent`;
 
-      const response = await fetch(endpoint, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'x-goog-api-key': apiKey
-        },
-        body: JSON.stringify({
-          contents: [{
-            parts: [
-              { text: promptText },
-              {
-                inlineData: {
-                  mimeType: mimeType,
-                  data: base64Audio
+      const genConfig = { temperature: 0.1 };
+      if (disableThinking && /flash|lite/i.test(modelName)) {
+        genConfig.thinkingConfig = { thinkingBudget: 0 };
+      }
+
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 45000);
+
+      try {
+        const response = await fetch(endpoint, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-goog-api-key': apiKey
+          },
+          signal: controller.signal,
+          body: JSON.stringify({
+            contents: [{
+              parts: [
+                { text: promptText },
+                {
+                  inlineData: {
+                    mimeType: mimeType,
+                    data: base64Audio
+                  }
                 }
-              }
-            ]
-          }],
-          generationConfig: {
-            temperature: 0.2
-          }
-        })
-      });
+              ]
+            }],
+            generationConfig: genConfig
+          })
+        });
 
-      const data = await response.json();
-      if (!response.ok) {
-        const errMsg = data?.error?.message || `HTTP ${response.status}`;
-        const err = new Error(errMsg);
-        err.status = response.status;
-        throw err;
-      }
+        const data = await response.json();
+        if (!response.ok) {
+          const errMsg = data?.error?.message || `HTTP ${response.status}`;
+          const err = new Error(errMsg);
+          err.status = response.status;
+          throw err;
+        }
 
-      const rawLyrics = data?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('\n').trim();
-      if (!rawLyrics) {
-        throw new Error('Model tidak mengembalikan teks lirik. Coba ulangi.');
+        const rawLyrics = data?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('\n').trim();
+        if (!rawLyrics) {
+          throw new Error('Model tidak mengembalikan teks lirik. Coba ulangi.');
+        }
+        return rawLyrics;
+      } catch (e) {
+        if (e.name === 'AbortError') {
+          throw new Error('Waktu tunggu habis (45 detik). Periksa koneksi internet lalu coba lagi.');
+        }
+        throw e;
+      } finally {
+        clearTimeout(timeoutId);
       }
-      return rawLyrics;
     }
 
     async function autoTranscribeLyrics() {
+      if (state.isTranscribing) return;
+
       const apiKey = cleanApiKey(document.getElementById('api-key-input').value || state.apiKey);
       const chosenModel = getActiveModelName();
 
@@ -963,30 +1109,42 @@
         return;
       }
 
+      state.isTranscribing = true;
+      state.transcribeElapsed = 0;
+
       const btn = document.getElementById('transcribe-btn');
       const btnText = document.getElementById('transcribe-btn-text');
       btn.disabled = true;
-      btn.classList.add('opacity-70', 'cursor-not-allowed');
-      btnText.textContent = `Mendengarkan via ${chosenModel}...`;
+      btn.classList.add('opacity-75', 'cursor-not-allowed');
+
+      const startTime = performance.now();
+      let activeLabelModel = chosenModel;
+      const timerInterval = setInterval(() => {
+        state.transcribeElapsed = (performance.now() - startTime) / 1000;
+        btnText.textContent = `Menyalin via ${activeLabelModel}... (${state.transcribeElapsed.toFixed(1)}d)`;
+      }, 100);
 
       try {
-        const base64Audio = await fileToBase64(state.audioFile);
-        const mimeType = detectCleanAudioMime(state.audioFile);
+        const { base64, mimeType } = await prepareAudioForAI(state.audioFile, state.audioBuffer);
 
         let rawLyrics = null;
         try {
-          rawLyrics = await callGeminiTranscribe(apiKey, chosenModel, mimeType, base64Audio);
+          rawLyrics = await callGeminiTranscribe(apiKey, chosenModel, mimeType, base64, true);
         } catch (firstErr) {
-          // Auto-fallback to gemini-3.8-flash if chosen model is unavailable/deprecated
-          const isModelIssue = firstErr.status === 404 ||
-                               /no longer available|not found|not supported/i.test(firstErr.message);
-          if (isModelIssue && chosenModel !== DEFAULT_MODEL) {
-            btnText.textContent = `Auto-Fallback ke ${DEFAULT_MODEL}...`;
-            rawLyrics = await callGeminiTranscribe(apiKey, DEFAULT_MODEL, mimeType, base64Audio);
-            document.getElementById('model-select').value = DEFAULT_MODEL;
-            handleModelSelectChange(true);
+          // Retry without thinkingConfig if model rejects thinkingBudget parameter
+          if (/thinking/i.test(firstErr.message)) {
+            rawLyrics = await callGeminiTranscribe(apiKey, chosenModel, mimeType, base64, false);
           } else {
-            throw firstErr;
+            const isModelIssue = firstErr.status === 404 ||
+                                 /no longer available|not found|not supported/i.test(firstErr.message);
+            if (isModelIssue && chosenModel !== FALLBACK_MODEL) {
+              activeLabelModel = FALLBACK_MODEL;
+              rawLyrics = await callGeminiTranscribe(apiKey, FALLBACK_MODEL, mimeType, base64, true);
+              document.getElementById('model-select').value = FALLBACK_MODEL;
+              handleModelSelectChange(true);
+            } else {
+              throw firstErr;
+            }
           }
         }
 
@@ -995,21 +1153,24 @@
           .replace(/```/g, '')
           .trim();
 
+        const elapsedSec = ((performance.now() - startTime) / 1000).toFixed(1);
         document.getElementById('lyrics-textarea').value = cleanedLyrics;
-        parseAndApplyLyrics(true);
+        parseAndApplyLyrics(false);
         restartAudio();
-        showToast('Lirik & timestamp otomatis berhasil dibuat!', 'success');
+        showToast(`Selesai dalam ${elapsedSec} detik! (${state.lyrics.length} baris lirik siap)`, 'success');
       } catch (err) {
         console.error('Transcribe error:', err);
         showToast(`Gagal transkrip: ${err.message}`, 'error');
       } finally {
+        clearInterval(timerInterval);
+        state.isTranscribing = false;
         btn.disabled = false;
-        btn.classList.remove('opacity-70', 'cursor-not-allowed');
-        btnText.textContent = 'Auto-Transkrip Lirik dari MP3 (Gemini AI)';
+        btn.classList.remove('opacity-75', 'cursor-not-allowed');
+        btnText.textContent = 'Transkrip Ulang Lirik dari MP3 (Mode Kilat)';
       }
     }
 
-    function fileToBase64(file) {
+    function fileToBase64(blob) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onload = () => {
@@ -1018,13 +1179,18 @@
           resolve(idx >= 0 ? res.slice(idx + 1) : res);
         };
         reader.onerror = reject;
-        reader.readAsDataURL(file);
+        reader.readAsDataURL(blob);
       });
     }
 
     // ==========================================
-    // LYRICS PARSER
+    // LYRICS PARSER & CLEAR
     // ==========================================
+    function clearLyricsBox() {
+      document.getElementById('lyrics-textarea').value = '';
+      state.lyrics = [];
+    }
+
     function parseAndApplyLyrics(notify = false) {
       const raw = document.getElementById('lyrics-textarea').value;
       const lines = raw.split('\n');
@@ -1073,7 +1239,7 @@
       if (state.hasAudioFile) {
         return {
           currentTime: audioEl.currentTime || 0,
-          duration: audioEl.duration || 75
+          duration: audioEl.duration || 0
         };
       }
       return {
@@ -1095,10 +1261,11 @@
           const boosted = Math.min(1, Math.pow(rawVal, 0.78) * 1.25);
           values[i] = Math.max(0.05, boosted);
         }
-      } else if (isPlaying) {
+      } else if (isPlaying || state.isTranscribing) {
+        const speed = state.isTranscribing ? 6.5 : 4.2;
         for (let i = 0; i < barCount; i++) {
           const distFromCenter = Math.abs(i - (barCount - 1) / 2) / ((barCount - 1) / 2);
-          const beat = Math.pow(Math.abs(Math.sin(currentTime * 4.2)), 2.2);
+          const beat = Math.pow(Math.abs(Math.sin(currentTime * speed)), 2.2);
           const wave1 = Math.sin(currentTime * 9.5 + i * 0.35) * 0.5 + 0.5;
           const wave2 = Math.cos(currentTime * 15.0 - i * 0.5) * 0.5 + 0.5;
           const centerWeight = 1 - distFromCenter * 0.55;
@@ -1234,7 +1401,7 @@
       const lineNumX = padX + 46;
 
       drawCodeHeaderLine(ctx, '01', lineNumX, codeX, cursorY, [
-        { text: state.watermark || '// @ceritAI.Asix', color: '#64748b' }
+        { text: state.watermark || DEFAULT_WATERMARK, color: '#64748b' }
       ]);
       cursorY += 34;
 
@@ -1267,110 +1434,135 @@
       const effectiveTime = currentTime + state.syncOffset;
       const lyrics = state.lyrics;
 
-      let activeIdx = -1;
-      for (let i = 0; i < lyrics.length; i++) {
-        if (effectiveTime >= lyrics[i].time) {
-          activeIdx = i;
-        } else {
-          break;
-        }
-      }
-
-      let isInstrumental = false;
-      if (activeIdx >= 0 && activeIdx < lyrics.length - 1) {
-        const elapsedSinceLine = effectiveTime - lyrics[activeIdx].time;
-        const timeToNext = lyrics[activeIdx + 1].time - effectiveTime;
-        if (elapsedSinceLine > 7.5 && timeToNext > 2.0) {
-          isInstrumental = true;
-        }
-      } else if (activeIdx === -1 && lyrics.length > 0 && lyrics[0].time - effectiveTime > 2.0) {
-        isInstrumental = true;
-      }
-
-      const rowHeight = 112;
-      const targetFocusIdx = activeIdx >= 0 ? activeIdx : 0;
-      const centerOffsetY = lyricsTopY + lyricsViewportH * 0.36;
-      const scrollOffset = centerOffsetY - targetFocusIdx * rowHeight;
-
-      const maxTextWidth = boxW - 125;
-
-      lyrics.forEach((item, idx) => {
-        const rowY = scrollOffset + idx * rowHeight;
-        if (rowY < lyricsTopY - 120 || rowY > lyricsBottomY + 80) return;
-
-        const isCurrent = idx === activeIdx && !isInstrumental;
-        const isPast = idx < activeIdx || (idx === activeIdx && isInstrumental);
-        const lineNumStr = String(idx + 4).padStart(2, '0');
-
-        ctx.font = '500 18px "Fira Code", monospace';
-        ctx.textAlign = 'right';
-        ctx.fillStyle = isCurrent ? primary : 'rgba(100, 116, 139, 0.55)';
-        ctx.fillText(lineNumStr, lineNumX, rowY + 26);
-        ctx.textAlign = 'left';
-
-        if (isCurrent) {
-          roundRect(ctx, padX + 64, rowY - 6, boxW - 86, 86, 14);
-          ctx.fillStyle = hexToRgba(primary, 0.13);
-          ctx.fill();
-          ctx.lineWidth = 1.8;
-          ctx.strokeStyle = hexToRgba(primary, 0.65);
-          ctx.stroke();
-
-          roundRect(ctx, padX + 64, rowY + 6, 5, 62, 3);
-          ctx.fillStyle = primary;
-          ctx.fill();
-
-          const nextTime = idx < lyrics.length - 1 ? lyrics[idx + 1].time : item.time + 5.5;
-          const lineSpan = Math.max(1.4, Math.min(4.2, (nextTime - item.time) * 0.72));
-          const progress = Math.max(0, Math.min(1, (effectiveTime - item.time) / lineSpan));
-          const charCount = Math.max(1, Math.ceil(item.text.length * progress));
-          const visibleStr = item.text.slice(0, charCount);
-
-          ctx.font = '700 25px "Fira Code", monospace';
-          const wrapped = wrapTextLines(ctx, visibleStr, maxTextWidth, 2);
-
-          ctx.save();
-          ctx.shadowColor = hexToRgba(primary, 0.75);
-          ctx.shadowBlur = 14;
-          ctx.fillStyle = '#ffffff';
-
-          wrapped.forEach((wLine, wIdx) => {
-            const lineY = rowY + 26 + wIdx * 34;
-            ctx.fillText(wLine, codeX, lineY);
-
-            if (wIdx === wrapped.length - 1) {
-              const blink = Math.floor(animClock * 3.5) % 2 === 0;
-              if (blink) {
-                const textW = ctx.measureText(wLine).width;
-                ctx.fillStyle = primary;
-                ctx.fillRect(codeX + textW + 6, lineY - 14, 11, 24);
-                ctx.fillStyle = '#ffffff';
-              }
-            }
-          });
-          ctx.restore();
-        } else {
-          ctx.font = '500 22px "Fira Code", monospace';
-          const wrapped = wrapTextLines(ctx, item.text, maxTextWidth, 2);
-          ctx.fillStyle = isPast ? 'rgba(148, 163, 184, 0.35)' : 'rgba(203, 213, 225, 0.62)';
-          wrapped.forEach((wLine, wIdx) => {
-            ctx.fillText(wLine, codeX, rowY + 26 + wIdx * 30);
-          });
-        }
-      });
-
-      if (isInstrumental) {
-        const pulse = 0.65 + 0.35 * Math.sin(animClock * 5);
-        const instY = lyricsBottomY - 46;
-        roundRect(ctx, codeX, instY, boxW - 118, 38, 10);
-        ctx.fillStyle = hexToRgba(accent, 0.14);
+      if (lyrics.length === 0) {
+        // Clean Empty / Live Transcribing Status inside IDE
+        const centerCardY = lyricsTopY + lyricsViewportH * 0.34;
+        roundRect(ctx, padX + 64, centerCardY, boxW - 86, 120, 16);
+        ctx.fillStyle = hexToRgba(primary, 0.08);
         ctx.fill();
-        ctx.strokeStyle = hexToRgba(accent, 0.45);
+        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = hexToRgba(primary, 0.4);
         ctx.stroke();
 
-        ctx.font = '600 17px "Fira Code", monospace';
-        ctx.fillStyle = hexToRgba(accent, pulse);
-        ctx.fillText('/* ♪ instrumental_vibe.play() ... */', codeX + 16, instY + 20);
+        ctx.font = '700 21px "Fira Code", monospace';
+        ctx.fillStyle = primary;
+        if (state.isTranscribing) {
+          ctx.fillText(`⚡ AI menyalin lirik... (${state.transcribeElapsed.toFixed(1)}d)`, codeX + 6, centerCardY + 44);
+          ctx.font = '500 17px "Fira Code", monospace';
+          ctx.fillStyle = '#94a3b8';
+          ctx.fillText('// Mohon tunggu sebentar...', codeX + 6, centerCardY + 82);
+        } else {
+          ctx.fillText('// Siap membuat video lirik', codeX + 6, centerCardY + 44);
+          ctx.font = '500 17px "Fira Code", monospace';
+          ctx.fillStyle = '#94a3b8';
+          ctx.fillText('Upload MP3 untuk auto-transkrip lirik', codeX + 6, centerCardY + 82);
+        }
+      } else {
+        let activeIdx = -1;
+        for (let i = 0; i < lyrics.length; i++) {
+          if (effectiveTime >= lyrics[i].time) {
+            activeIdx = i;
+          } else {
+            break;
+          }
+        }
+
+        let isInstrumental = false;
+        if (activeIdx >= 0 && activeIdx < lyrics.length - 1) {
+          const elapsedSinceLine = effectiveTime - lyrics[activeIdx].time;
+          const timeToNext = lyrics[activeIdx + 1].time - effectiveTime;
+          if (elapsedSinceLine > 7.5 && timeToNext > 2.0) {
+            isInstrumental = true;
+          }
+        } else if (activeIdx === -1 && lyrics.length > 0 && lyrics[0].time - effectiveTime > 2.0) {
+          isInstrumental = true;
+        }
+
+        const rowHeight = 112;
+        const targetFocusIdx = activeIdx >= 0 ? activeIdx : 0;
+        const centerOffsetY = lyricsTopY + lyricsViewportH * 0.36;
+        const scrollOffset = centerOffsetY - targetFocusIdx * rowHeight;
+
+        const maxTextWidth = boxW - 125;
+
+        lyrics.forEach((item, idx) => {
+          const rowY = scrollOffset + idx * rowHeight;
+          if (rowY < lyricsTopY - 120 || rowY > lyricsBottomY + 80) return;
+
+          const isCurrent = idx === activeIdx && !isInstrumental;
+          const isPast = idx < activeIdx || (idx === activeIdx && isInstrumental);
+          const lineNumStr = String(idx + 4).padStart(2, '0');
+
+          ctx.font = '500 18px "Fira Code", monospace';
+          ctx.textAlign = 'right';
+          ctx.fillStyle = isCurrent ? primary : 'rgba(100, 116, 139, 0.55)';
+          ctx.fillText(lineNumStr, lineNumX, rowY + 26);
+          ctx.textAlign = 'left';
+
+          if (isCurrent) {
+            roundRect(ctx, padX + 64, rowY - 6, boxW - 86, 86, 14);
+            ctx.fillStyle = hexToRgba(primary, 0.13);
+            ctx.fill();
+            ctx.lineWidth = 1.8;
+            ctx.strokeStyle = hexToRgba(primary, 0.65);
+            ctx.stroke();
+
+            roundRect(ctx, padX + 64, rowY + 6, 5, 62, 3);
+            ctx.fillStyle = primary;
+            ctx.fill();
+
+            const nextTime = idx < lyrics.length - 1 ? lyrics[idx + 1].time : item.time + 5.5;
+            const lineSpan = Math.max(1.4, Math.min(4.2, (nextTime - item.time) * 0.72));
+            const progress = Math.max(0, Math.min(1, (effectiveTime - item.time) / lineSpan));
+            const charCount = Math.max(1, Math.ceil(item.text.length * progress));
+            const visibleStr = item.text.slice(0, charCount);
+
+            ctx.font = '700 25px "Fira Code", monospace';
+            const wrapped = wrapTextLines(ctx, visibleStr, maxTextWidth, 2);
+
+            ctx.save();
+            ctx.shadowColor = hexToRgba(primary, 0.75);
+            ctx.shadowBlur = 14;
+            ctx.fillStyle = '#ffffff';
+
+            wrapped.forEach((wLine, wIdx) => {
+              const lineY = rowY + 26 + wIdx * 34;
+              ctx.fillText(wLine, codeX, lineY);
+
+              if (wIdx === wrapped.length - 1) {
+                const blink = Math.floor(animClock * 3.5) % 2 === 0;
+                if (blink) {
+                  const textW = ctx.measureText(wLine).width;
+                  ctx.fillStyle = primary;
+                  ctx.fillRect(codeX + textW + 6, lineY - 14, 11, 24);
+                  ctx.fillStyle = '#ffffff';
+                }
+              }
+            });
+            ctx.restore();
+          } else {
+            ctx.font = '500 22px "Fira Code", monospace';
+            const wrapped = wrapTextLines(ctx, item.text, maxTextWidth, 2);
+            ctx.fillStyle = isPast ? 'rgba(148, 163, 184, 0.35)' : 'rgba(203, 213, 225, 0.62)';
+            wrapped.forEach((wLine, wIdx) => {
+              ctx.fillText(wLine, codeX, rowY + 26 + wIdx * 30);
+            });
+          }
+        });
+
+        if (isInstrumental) {
+          const pulse = 0.65 + 0.35 * Math.sin(animClock * 5);
+          const instY = lyricsBottomY - 46;
+          roundRect(ctx, codeX, instY, boxW - 118, 38, 10);
+          ctx.fillStyle = hexToRgba(accent, 0.14);
+          ctx.fill();
+          ctx.strokeStyle = hexToRgba(accent, 0.45);
+          ctx.stroke();
+
+          ctx.font = '600 17px "Fira Code", monospace';
+          ctx.fillStyle = hexToRgba(accent, pulse);
+          ctx.fillText('/* ♪ instrumental_vibe.play() ... */', codeX + 16, instY + 20);
+        }
       }
 
       ctx.restore();
@@ -1461,7 +1653,7 @@
 
       ctx.textAlign = 'right';
       ctx.fillStyle = primary;
-      ctx.fillText(state.watermark || '// @ceritAI.Asix', progX + progW, progY + 24);
+      ctx.fillText(state.watermark || DEFAULT_WATERMARK, progX + progW, progY + 24);
       ctx.textAlign = 'left';
     }
 
@@ -1503,7 +1695,8 @@
           document.getElementById('time-current').textContent = formatTime(currentTime);
         }
 
-        const spec = computeLiveSpectrum(currentTime, state.isPlaying);
+        const specTime = state.isTranscribing ? now / 1000 : currentTime;
+        const spec = computeLiveSpectrum(specTime, state.isPlaying);
         drawFrame(currentTime, duration, spec, now / 1000);
       }
 

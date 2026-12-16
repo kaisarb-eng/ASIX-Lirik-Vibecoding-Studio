@@ -1,4 +1,4 @@
-const CACHE_NAME = 'asix-lirik-vibecoding-v3';
+const CACHE_NAME = 'asix-lirik-vibecoding-v3-1';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
@@ -28,10 +28,8 @@ self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
 
-  // Never intercept Gemini API calls
   if (req.url.includes('generativelanguage.googleapis.com')) return;
 
-  // Network-first for HTML navigation so Vercel deploys update right away
   if (req.mode === 'navigate' || (req.headers.get('accept') || '').includes('text/html')) {
     event.respondWith(
       fetch(req)
@@ -45,7 +43,6 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Cache-first for icons & static files
   event.respondWith(
     caches.match(req).then((cached) => {
       if (cached) return cached;
