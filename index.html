@@ -138,7 +138,7 @@
         <div class="min-w-0">
           <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-white flex items-center gap-1.5 truncate">
             <span class="truncate">ASIX Motion Card</span>
-            <span class="text-[10px] font-code px-1.5 py-0.5 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 shrink-0">v4.1</span>
+            <span class="text-[10px] font-code px-1.5 py-0.5 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 shrink-0">v4.2</span>
           </h1>
           <p class="text-[11px] text-slate-400 hidden sm:block">ASIX AJA • Studio Kartu Infografis Animasi 9:16 & 16:9 MP4</p>
         </div>
@@ -192,17 +192,17 @@
             <span id="play-text">Putar Preview</span>
           </button>
           <button onclick="restartAudio()"
-            class="py-2.5 px-3 rounded-xl font-semibold text-xs bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition" title="Ulang dari 00:00">
-            ↺ 00:00
+            class="py-2.5 px-3.5 rounded-xl font-semibold text-xs bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition" title="Kembali ke Awal (00:00)">
+            ↺ Awal
           </button>
         </div>
 
         <!-- Scrubber / Seekbar -->
         <div class="flex items-center gap-2 text-[11px] font-code text-slate-400">
           <span id="time-current">00:00</span>
-          <input id="seek-bar" type="range" min="0" max="54" step="0.1" value="0"
+          <input id="seek-bar" type="range" min="0" max="60" step="0.1" value="0"
             class="flex-1 accent-cyan-400 h-1.5 bg-slate-800 rounded-lg cursor-pointer" />
-          <span id="time-total">00:54</span>
+          <span id="time-total">01:00</span>
         </div>
 
         <!-- Primary Export MP4 Button -->
@@ -248,17 +248,20 @@
 
       <!-- 2. Editor Kartu Motion Grafis & Sinkronisasi (-10s s/d +10s) -->
       <div class="bg-[#0b1221] border border-slate-800/90 rounded-2xl p-4 flex flex-col gap-3">
-        <div class="flex items-center justify-between">
+        <div class="flex flex-wrap items-center justify-between gap-2">
           <h2 class="text-sm font-bold text-white flex items-center gap-2">
             <span class="w-6 h-6 rounded-lg bg-amber-500/15 text-amber-300 font-code text-xs flex items-center justify-center border border-amber-500/30">2</span>
             Editor Kartu Motion Grafis & Waktu
           </h2>
-          <div class="flex items-center gap-3">
-            <button onclick="loadSampleCards()" class="text-xs font-medium text-slate-400 hover:text-amber-300">
+          <div class="flex items-center gap-2">
+            <button onclick="clearCardsEditor()" class="px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-[11px] font-semibold text-rose-300 transition">
+              🗑️ Kosongkan
+            </button>
+            <button onclick="loadSampleCards()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-medium text-slate-300 transition">
               Reset Contoh
             </button>
-            <button onclick="parseAndApplyCards(true)" class="text-xs font-semibold text-cyan-300 hover:text-cyan-200">
-              ✓ Terapkan Kartu
+            <button onclick="parseAndApplyCards(true)" class="px-2.5 py-1 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-500/40 text-[11px] font-semibold text-cyan-300 transition">
+              ✓ Terapkan
             </button>
           </div>
         </div>
@@ -266,7 +269,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           <div>
             <label class="block text-[11px] text-slate-400 mb-1">Judul Seri / Header Topik</label>
-            <input id="topic-title-input" type="text" value="ASIX Academy • Arsitektur Web UMKM" oninput="updateMetaSettings()"
+            <input id="topic-title-input" type="text" value="ASIX Academy • Prompt GAS Anti-Error" oninput="updateMetaSettings()"
               class="w-full bg-slate-950 border border-slate-700 focus:border-cyan-400 rounded-xl px-3 py-2 text-xs font-code text-slate-100 outline-none" />
           </div>
           <div>
@@ -289,9 +292,9 @@
           <input id="offset-slider" type="range" min="-10" max="10" step="0.1" value="0" oninput="updateOffset(this.value)"
             class="w-full accent-cyan-400 cursor-pointer" />
           <div class="flex justify-between text-[10px] font-code text-slate-500">
-            <span>-10.0s (Mundur)</span>
-            <span>0.0s</span>
-            <span>+10.0s (Maju)</span>
+            <span>-10.0s (Tunda)</span>
+            <span>0.0s (Normal)</span>
+            <span>+10.0s (Lebih Cepat)</span>
           </div>
         </div>
 
@@ -302,28 +305,29 @@
             </label>
           </div>
           <textarea id="cards-textarea" rows="9" oninput="parseAndApplyCards(false)"
-            class="w-full bg-slate-950 border border-slate-700 focus:border-cyan-400 rounded-xl p-3 text-xs font-code text-slate-200 leading-relaxed outline-none">[00:00 - 00:07] 💡 | HOOK • 01/09 | 1 Aplikasi untuk Banyak Toko? | Rahasia Arsitektur Front-End & Back-End Terpisah
-[00:07 - 00:13] 🧩 | KONSEP • 02/09 | Pisahkan Tampilan & Database | Front-End (Tampilan Depan) ↔ Back-End (Mesin Data)
-[00:13 - 00:19] 🚀 | FRONT-END • 03/09 | GitHub + Vercel (Gratis) | Tampilan UI Modern, Responsif & Akses Super Cepat
-[00:19 - 00:24] ⚙️ | BACK-END • 04/09 | Google Apps Script + Sheets | Database Aman, Gratis & Mudah Dikelola Pemula
-[00:24 - 00:31] 🔗 | KUNCI UTAMA • 05/09 | 1 Web Bisa Ganti-Ganti Back-End | Cukup Ubah Link URL API Apps Script di Pengaturan
-[00:31 - 00:38] 🎨 | AUTO CUSTOM • 06/09 | Identitas Toko Berubah Otomatis | Nama Toko • Tema Warna • Katalog • No. Rekening
-[00:38 - 00:45] 🏪 | SOLUSI UMKM • 07/09 | Cocok untuk Berbagai Usaha | Aplikasi Kasir • Katalog Order • Manajemen Warga
-[00:45 - 00:50] ♻️ | SKALABEL • 08/09 | Sekali Buat, Pakai Berkali-Kali | 1 Template Front-End untuk Puluhan Klien Berbeda
-[00:50 - 00:54] 🔥 | FOLLOW • 09/09 | ASIX AJA | Simpan & Follow untuk Trik Aplikasi AI Praktis Lainnya!</textarea>
+            placeholder="Tempel kode kartu grafis di sini..."
+            class="w-full bg-slate-950 border border-slate-700 focus:border-cyan-400 rounded-xl p-3 text-xs font-code text-slate-200 leading-relaxed outline-none">[00:00 - 00:07] 🧠 | HOOK • 01/09 | Kode Apps Script dari AI Sering Error? | Ini Rahasia 4 Rumus Prompt Wajib Supaya Sekali Tempel Langsung Jalan!
+[00:07 - 00:15] ⚠️ | KESALAHAN UMUM • 02/09 | Hindari Prompt Terlalu Singkat | Jangan Cuma Tulis: "Buatin Aplikasi Kasir" → Kode Rawan Gagal Konek
+[00:15 - 00:20] 🎯 | FORMULA PROMPT • 03/09 | Gunakan 4 Rumus Wajib Ini | Struktur Jelas = Hasil Kode AI Anti-Kepotong & Siap Pakai
+[00:20 - 00:28] 📂 | RUMUS 1 • 04/09 | Tentukan Peran & Struktur File | Pisahkan Backend (Code.gs) & Tampilan Depan (index.html) dalam 1 Proyek
+[00:28 - 00:36] 📊 | RUMUS 2 • 05/09 | Sebutkan Tab & Kolom Spesifik | Kunci Nama Tab Google Sheets (Produk, Transaksi) & Urutan Kolomnya
+[00:36 - 00:43] 🔗 | RUMUS 3 • 06/09 | Wajibkan google.script.run | Jembatan Resmi Penghubung Tombol di Layar ke Database Spreadsheet
+[00:43 - 00:51] 🛡️ | RUMUS 4 • 07/09 | Tambahkan Aturan Anti-Error | Tulis Kode Lengkap Tanpa Disingkat + Penanganan Error Jika Data Kosong
+[00:51 - 00:56] 🚀 | HASIL AKHIR • 08/09 | Kode Rapi & Siap Deploy | Minim Revisi, Lebih Stabil & Langsung Online Jadi Aplikasi Web
+[00:56 - 01:00] 🔥 | FOLLOW • 09/09 | ASIX AJA | Simpan & Follow untuk Template Prompt & Trik Aplikasi AI Praktis Lainnya!</textarea>
         </div>
       </div>
 
-      <!-- 3. Running Text (Ticker Berjalan Bisa Diedit) -->
+      <!-- 3. Running Text di Header Video (Posisi Atas Anti-Tertutup UI TikTok/Reels) -->
       <div class="bg-[#0b1221] border border-slate-800/90 rounded-2xl p-4 flex flex-col gap-3">
         <div class="flex items-center justify-between">
           <h2 class="text-sm font-bold text-white flex items-center gap-2">
             <span class="w-6 h-6 rounded-lg bg-emerald-500/15 text-emerald-300 font-code text-xs flex items-center justify-center border border-emerald-500/30">3</span>
-            Running Text (Teks Berjalan di Video)
+            Running Text (Header Atas Video)
           </h2>
           <label class="flex items-center gap-1.5 text-xs text-slate-300 cursor-pointer">
             <input id="ticker-enabled-chk" type="checkbox" checked onchange="updateTickerSettings()" class="w-4 h-4 accent-emerald-400 rounded" />
-            <span>Tampilkan</span>
+            <span>Tampilkan di Atas</span>
           </label>
         </div>
 
@@ -344,11 +348,52 @@
         </div>
       </div>
 
-      <!-- 4. Tema Warna Neon, Animasi Ikon, Teks Sorotan & Spektrum -->
+      <!-- 4. Riwayat Generate MP4 (7 Hari / Maks 10 Video + Opsional Backup Google Drive) -->
+      <div class="bg-[#0b1221] border border-slate-800/90 rounded-2xl p-4 flex flex-col gap-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-sm font-bold text-white flex items-center gap-2">
+            <span class="w-6 h-6 rounded-lg bg-sky-500/15 text-sky-300 font-code text-xs flex items-center justify-center border border-sky-500/30">4</span>
+            Riwayat Generate MP4 (7 Hari • Maks 10 Video)
+          </h2>
+          <button onclick="clearAllHistory()" class="text-[11px] font-medium text-slate-400 hover:text-rose-300 transition">
+            Hapus Semua Riwayat
+          </button>
+        </div>
+
+        <!-- Optional Google Apps Script Cloud Backup Config -->
+        <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-3 flex flex-col gap-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-sky-300 flex items-center gap-1.5">
+              <span>☁️</span>
+              <span>Backup Permanen ke Google Drive (Opsional via GAS)</span>
+            </span>
+            <label class="flex items-center gap-1.5 text-[11px] text-slate-300 cursor-pointer">
+              <input id="gdrive-autobackup-chk" type="checkbox" onchange="updateGasSettings()" class="w-3.5 h-3.5 accent-sky-400 rounded" />
+              <span>Auto-Backup</span>
+            </label>
+          </div>
+          <input id="gas-url-input" type="url"
+            placeholder="Tempel URL Web App Google Apps Script (https://script.google.com/macros/s/.../exec)"
+            oninput="updateGasSettings()"
+            class="w-full bg-slate-900 border border-slate-700 focus:border-sky-400 rounded-lg px-3 py-2 text-xs font-code text-slate-200 outline-none" />
+          <p class="text-[10px] text-slate-400 leading-relaxed">
+            Riwayat lokal browser menyimpan otomatis <strong>10 video terakhir selama 7 hari</strong>. Jika URL GAS diisi, Anda bisa menekan <strong>☁️ Simpan ke Drive</strong> untuk arsip permanen lintas perangkat (HP ↔ Laptop).
+          </p>
+        </div>
+
+        <!-- Rendered Videos List -->
+        <div id="history-list" class="flex flex-col gap-2 max-h-[300px] overflow-y-auto pr-0.5">
+          <div class="text-center py-5 text-xs text-slate-500 border border-dashed border-slate-800 rounded-xl">
+            Belum ada video yang dirender. Klik <strong>Render & Download MP4</strong> untuk menyimpan otomatis ke riwayat.
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. Tema Warna Neon, Animasi Ikon, Teks Sorotan & Spektrum -->
       <div class="bg-[#0b1221] border border-slate-800/90 rounded-2xl p-4 flex flex-col gap-3">
         <div class="flex items-center justify-between">
           <h2 class="text-sm font-bold text-white flex items-center gap-2">
-            <span class="w-6 h-6 rounded-lg bg-pink-500/15 text-pink-300 font-code text-xs flex items-center justify-center border border-pink-500/30">4</span>
+            <span class="w-6 h-6 rounded-lg bg-pink-500/15 text-pink-300 font-code text-xs flex items-center justify-center border border-pink-500/30">5</span>
             Tema Warna Neon, Efek Teks & Spektrum
           </h2>
           <span class="text-[11px] font-code text-pink-300">Turbo Spectrum ON</span>
@@ -416,17 +461,17 @@
         </div>
       </div>
 
-      <!-- 5. Backup & Restore Setting (HP <-> Laptop 1-Klik) -->
+      <!-- 6. Backup & Restore Setting (HP <-> Laptop 1-Klik) -->
       <div class="bg-[#0b1221] border border-slate-800/90 rounded-2xl p-4 flex flex-col gap-3">
         <div class="flex items-center justify-between">
           <h2 class="text-sm font-bold text-white flex items-center gap-2">
-            <span class="w-6 h-6 rounded-lg bg-purple-500/15 text-purple-300 font-code text-xs flex items-center justify-center border border-purple-500/30">5</span>
+            <span class="w-6 h-6 rounded-lg bg-purple-500/15 text-purple-300 font-code text-xs flex items-center justify-center border border-purple-500/30">6</span>
             Backup & Restore Setting (HP ↔ Laptop)
           </h2>
           <span class="text-[11px] text-slate-400">1-Klik Pindah Perangkat</span>
         </div>
         <p class="text-[11px] text-slate-400">
-          Simpan konfigurasi warna tema custom, efek teks, running text, rasio pilihan, dan watermark Anda menjadi kode backup untuk dipindahkan antar-perangkat.
+          Simpan konfigurasi warna tema, URL GAS, running text, rasio, dan watermark Anda menjadi kode backup untuk dipindahkan antar-perangkat.
         </p>
         <div class="grid grid-cols-2 gap-2.5">
           <button onclick="copyBackupToken()"
@@ -502,21 +547,308 @@
     }
 
     // ==========================================
-    // STATE & DEFAULT DATA (v4.1)
+    // INDEXEDDB HISTORY MANAGER (7 DAYS / MAX 10 VIDEOS)
     // ==========================================
-    const STORAGE_KEY = 'asix_motion_card_v4_1';
-    const PREV_STORAGE_KEY = 'asix_motion_card_v4_0';
+    const DB_NAME = 'asix_motion_card_history_db';
+    const DB_STORE = 'videos';
+    const MAX_HISTORY_ITEMS = 10;
+    const MAX_HISTORY_AGE_MS = 7 * 24 * 60 * 60 * 1000; // 7 hari
+
+    function openHistoryDB() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) {
+          reject(new Error('IndexedDB tidak didukung browser ini.'));
+          return;
+        }
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(DB_STORE)) {
+            db.createObjectStore(DB_STORE, { keyPath: 'id' });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function saveVideoToHistory(blob, filename, ratioLabel, durationSec) {
+      try {
+        const db = await openHistoryDB();
+        const item = {
+          id: 'vid_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          filename,
+          title: state.topicTitle || 'ASIX Motion Card',
+          ratio: ratioLabel,
+          duration: durationSec || 0,
+          sizeBytes: blob.size,
+          createdAt: Date.now(),
+          blob,
+          driveUrl: ''
+        };
+
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(DB_STORE, 'readwrite');
+          tx.objectStore(DB_STORE).put(item);
+          tx.oncomplete = resolve;
+          tx.onerror = () => reject(tx.error);
+        });
+
+        await pruneAndRenderHistory();
+        return item;
+      } catch (err) {
+        console.warn('Gagal menyimpan riwayat lokal:', err);
+        return null;
+      }
+    }
+
+    async function pruneAndRenderHistory() {
+      try {
+        const db = await openHistoryDB();
+        const allItems = await new Promise((resolve, reject) => {
+          const tx = db.transaction(DB_STORE, 'readonly');
+          const req = tx.objectStore(DB_STORE).getAll();
+          req.onsuccess = () => resolve(req.result || []);
+          req.onerror = () => reject(req.error);
+        });
+
+        const now = Date.now();
+        allItems.sort((a, b) => b.createdAt - a.createdAt);
+
+        const validItems = [];
+        const toDeleteIds = [];
+
+        for (let i = 0; i < allItems.length; i++) {
+          const it = allItems[i];
+          const isExpired = (now - it.createdAt) > MAX_HISTORY_AGE_MS;
+          if (isExpired || validItems.length >= MAX_HISTORY_ITEMS) {
+            toDeleteIds.push(it.id);
+          } else {
+            validItems.push(it);
+          }
+        }
+
+        if (toDeleteIds.length > 0) {
+          await new Promise((resolve) => {
+            const tx = db.transaction(DB_STORE, 'readwrite');
+            const store = tx.objectStore(DB_STORE);
+            toDeleteIds.forEach((id) => store.delete(id));
+            tx.oncomplete = resolve;
+          });
+        }
+
+        renderHistoryUI(validItems);
+      } catch (err) {
+        console.warn('Gagal memuat riwayat:', err);
+      }
+    }
+
+    function renderHistoryUI(items) {
+      const listEl = document.getElementById('history-list');
+      if (!listEl) return;
+
+      if (!items || items.length === 0) {
+        listEl.innerHTML = `
+          <div class="text-center py-5 text-xs text-slate-500 border border-dashed border-slate-800 rounded-xl">
+            Belum ada video yang dirender. Klik <strong>Render & Download MP4</strong> untuk menyimpan otomatis ke riwayat (7 hari).
+          </div>`;
+        return;
+      }
+
+      listEl.innerHTML = items.map((item) => {
+        const sizeMB = (item.sizeBytes / (1024 * 1024)).toFixed(1);
+        const dt = new Date(item.createdAt);
+        const timeStr = dt.toLocaleDateString('id-ID', { day: '2-digit', month: 'short' }) + ' ' +
+                        dt.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+        const driveBtnHtml = item.driveUrl
+          ? `<a href="${item.driveUrl}" target="_blank" rel="noopener"
+               class="px-2.5 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-[11px] font-semibold text-emerald-300 transition">
+               ↗ Buka Drive
+             </a>`
+          : `<button id="drv-btn-${item.id}" onclick="backupHistoryItemToDrive('${item.id}')"
+               class="px-2.5 py-1.5 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/35 text-[11px] font-semibold text-sky-300 transition">
+               ☁️ Drive
+             </button>`;
+
+        return `
+          <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-slate-100 truncate">${escapeHtml(item.filename)}</div>
+              <div class="text-[10px] font-code text-slate-400 flex flex-wrap items-center gap-2 mt-0.5">
+                <span class="text-cyan-300">${item.ratio}</span>
+                <span>• ${formatTime(item.duration)}</span>
+                <span>• ${sizeMB} MB</span>
+                <span>• ${timeStr}</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button onclick="downloadHistoryItem('${item.id}')"
+                class="px-2.5 py-1.5 rounded-lg bg-cyan-400 hover:bg-cyan-300 text-[11px] font-bold text-slate-950 transition">
+                ⬇ Unduh
+              </button>
+              ${driveBtnHtml}
+              <button onclick="deleteHistoryItem('${item.id}')" title="Hapus dari riwayat"
+                class="px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-rose-950 text-[11px] text-slate-400 hover:text-rose-300 transition">
+                ✕
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function getHistoryItemById(id) {
+      const db = await openHistoryDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(DB_STORE, 'readonly');
+        const req = tx.objectStore(DB_STORE).get(id);
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function downloadHistoryItem(id) {
+      try {
+        const item = await getHistoryItemById(id);
+        if (!item || !item.blob) {
+          showToast('File video tidak ditemukan di memori lokal.', 'error');
+          return;
+        }
+        const url = URL.createObjectURL(item.blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = item.filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        showToast(`Mengunduh ulang ${item.filename}...`, 'success');
+      } catch (err) {
+        showToast('Gagal mengunduh ulang video.', 'error');
+      }
+    }
+
+    async function deleteHistoryItem(id) {
+      try {
+        const db = await openHistoryDB();
+        await new Promise((resolve) => {
+          const tx = db.transaction(DB_STORE, 'readwrite');
+          tx.objectStore(DB_STORE).delete(id);
+          tx.oncomplete = resolve;
+        });
+        await pruneAndRenderHistory();
+        showToast('Item riwayat dihapus.', 'info');
+      } catch (err) {
+        console.warn(err);
+      }
+    }
+
+    async function clearAllHistory() {
+      try {
+        const db = await openHistoryDB();
+        await new Promise((resolve) => {
+          const tx = db.transaction(DB_STORE, 'readwrite');
+          tx.objectStore(DB_STORE).clear();
+          tx.oncomplete = resolve;
+        });
+        await pruneAndRenderHistory();
+        showToast('Seluruh riwayat lokal berhasil dikosongkan.', 'info');
+      } catch (err) {
+        console.warn(err);
+      }
+    }
+
+    async function backupHistoryItemToDrive(id) {
+      const gasUrl = (state.gasUrl || '').trim();
+      if (!gasUrl || !gasUrl.startsWith('https://script.google.com/')) {
+        showToast('Tempel dulu URL Web App Google Apps Script di kolom Backup Google Drive!', 'warn');
+        document.getElementById('gas-url-input').focus();
+        return;
+      }
+
+      const btn = document.getElementById(`drv-btn-${id}`);
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = '⏳ Upload...';
+      }
+
+      try {
+        const item = await getHistoryItemById(id);
+        if (!item || !item.blob) throw new Error('File lokal tidak ditemukan.');
+
+        if (item.blob.size > 28 * 1024 * 1024) {
+          throw new Error('Ukuran video melebihi 28 MB (batas aman Web App GAS).');
+        }
+
+        const base64Data = await blobToBase64(item.blob);
+        const res = await fetch(gasUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'uploadVideo',
+            filename: item.filename,
+            mimeType: item.blob.type || 'video/mp4',
+            title: item.title,
+            ratio: item.ratio,
+            duration: item.duration,
+            base64: base64Data
+          })
+        });
+
+        const data = await res.json();
+        if (!data.ok || !data.fileUrl) {
+          throw new Error(data.error || 'Respon GAS tidak valid.');
+        }
+
+        // Save driveUrl back into IndexedDB
+        const db = await openHistoryDB();
+        item.driveUrl = data.fileUrl;
+        await new Promise((resolve) => {
+          const tx = db.transaction(DB_STORE, 'readwrite');
+          tx.objectStore(DB_STORE).put(item);
+          tx.oncomplete = resolve;
+        });
+
+        await pruneAndRenderHistory();
+        showToast('Video berhasil di-backup permanen ke Google Drive!', 'success');
+      } catch (err) {
+        console.error('Drive backup error:', err);
+        showToast(`Gagal backup ke Drive: ${err.message}`, 'error');
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = '☁️ Drive';
+        }
+      }
+    }
+
+    function blobToBase64(blob) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onloadend = () => {
+          const result = reader.result || '';
+          const commaIdx = result.indexOf(',');
+          resolve(commaIdx >= 0 ? result.slice(commaIdx + 1) : result);
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(blob);
+      });
+    }
+
+    // ==========================================
+    // STATE & DEFAULT DATA (v4.2)
+    // ==========================================
+    const STORAGE_KEY = 'asix_motion_card_v4_2';
+    const PREV_STORAGE_KEY = 'asix_motion_card_v4_1';
     const DEFAULT_WATERMARK = '// ASIX AJA';
 
-    const SAMPLE_CARDS_TEXT = `[00:00 - 00:07] 💡 | HOOK • 01/09 | 1 Aplikasi untuk Banyak Toko? | Rahasia Arsitektur Front-End & Back-End Terpisah
-[00:07 - 00:13] 🧩 | KONSEP • 02/09 | Pisahkan Tampilan & Database | Front-End (Tampilan Depan) ↔ Back-End (Mesin Data)
-[00:13 - 00:19] 🚀 | FRONT-END • 03/09 | GitHub + Vercel (Gratis) | Tampilan UI Modern, Responsif & Akses Super Cepat
-[00:19 - 00:24] ⚙️ | BACK-END • 04/09 | Google Apps Script + Sheets | Database Aman, Gratis & Mudah Dikelola Pemula
-[00:24 - 00:31] 🔗 | KUNCI UTAMA • 05/09 | 1 Web Bisa Ganti-Ganti Back-End | Cukup Ubah Link URL API Apps Script di Pengaturan
-[00:31 - 00:38] 🎨 | AUTO CUSTOM • 06/09 | Identitas Toko Berubah Otomatis | Nama Toko • Tema Warna • Katalog • No. Rekening
-[00:38 - 00:45] 🏪 | SOLUSI UMKM • 07/09 | Cocok untuk Berbagai Usaha | Aplikasi Kasir • Katalog Order • Manajemen Warga
-[00:45 - 00:50] ♻️ | SKALABEL • 08/09 | Sekali Buat, Pakai Berkali-Kali | 1 Template Front-End untuk Puluhan Klien Berbeda
-[00:50 - 00:54] 🔥 | FOLLOW • 09/09 | ASIX AJA | Simpan & Follow untuk Trik Aplikasi AI Praktis Lainnya!`;
+    const SAMPLE_CARDS_TEXT = `[00:00 - 00:07] 🧠 | HOOK • 01/09 | Kode Apps Script dari AI Sering Error? | Ini Rahasia 4 Rumus Prompt Wajib Supaya Sekali Tempel Langsung Jalan!
+[00:07 - 00:15] ⚠️ | KESALAHAN UMUM • 02/09 | Hindari Prompt Terlalu Singkat | Jangan Cuma Tulis: "Buatin Aplikasi Kasir" → Kode Rawan Gagal Konek
+[00:15 - 00:20] 🎯 | FORMULA PROMPT • 03/09 | Gunakan 4 Rumus Wajib Ini | Struktur Jelas = Hasil Kode AI Anti-Kepotong & Siap Pakai
+[00:20 - 00:28] 📂 | RUMUS 1 • 04/09 | Tentukan Peran & Struktur File | Pisahkan Backend (Code.gs) & Tampilan Depan (index.html) dalam 1 Proyek
+[00:28 - 00:36] 📊 | RUMUS 2 • 05/09 | Sebutkan Tab & Kolom Spesifik | Kunci Nama Tab Google Sheets (Produk, Transaksi) & Urutan Kolomnya
+[00:36 - 00:43] 🔗 | RUMUS 3 • 06/09 | Wajibkan google.script.run | Jembatan Resmi Penghubung Tombol di Layar ke Database Spreadsheet
+[00:43 - 00:51] 🛡️ | RUMUS 4 • 07/09 | Tambahkan Aturan Anti-Error | Tulis Kode Lengkap Tanpa Disingkat + Penanganan Error Jika Data Kosong
+[00:51 - 00:56] 🚀 | HASIL AKHIR • 08/09 | Kode Rapi & Siap Deploy | Minim Revisi, Lebih Stabil & Langsung Online Jadi Aplikasi Web
+[00:56 - 01:00] 🔥 | FOLLOW • 09/09 | ASIX AJA | Simpan & Follow untuk Template Prompt & Trik Aplikasi AI Praktis Lainnya!`;
 
     const PRESETS = {
       cyan:   { primary: '#00f5d4', accent: '#00bbf9', bg: '#060b14' },
@@ -530,7 +862,7 @@
       primaryColor: '#00f5d4',
       accentColor: '#00bbf9',
       bgColor: '#060b14',
-      topicTitle: 'ASIX Academy • Arsitektur Web UMKM',
+      topicTitle: 'ASIX Academy • Prompt GAS Anti-Error',
       watermark: DEFAULT_WATERMARK,
       syncOffset: 0,
       tickerEnabled: true,
@@ -538,13 +870,15 @@
       tickerSpeed: 110,
       iconAnim: 'orbit',
       textAnim: 'pulse-rainbow',
+      gasUrl: '',
+      autoBackupDrive: false,
       cards: [],
       hasAudioFile: false,
       audioFile: null,
       audioBuffer: null,
       isPlaying: false,
       simTime: 0,
-      simDuration: 54,
+      simDuration: 60,
       lastFrameTime: performance.now(),
       isRendering: false
     };
@@ -569,6 +903,7 @@
       parseAndApplyCards(false);
       applyAspectRatioUI();
       updateThemeUI();
+      pruneAndRenderHistory();
       requestAnimationFrame(renderLoop);
     }
 
@@ -590,6 +925,8 @@
           if (saved.tickerSpeed) state.tickerSpeed = Number(saved.tickerSpeed) || 110;
           if (saved.iconAnim) state.iconAnim = saved.iconAnim;
           if (saved.textAnim) state.textAnim = saved.textAnim;
+          if (saved.gasUrl !== undefined) state.gasUrl = saved.gasUrl;
+          if (typeof saved.autoBackupDrive === 'boolean') state.autoBackupDrive = saved.autoBackupDrive;
         }
       } catch (e) {
         console.warn('Gagal memuat setting lokal:', e);
@@ -607,6 +944,8 @@
       document.getElementById('ticker-speed-select').value = String(state.tickerSpeed);
       document.getElementById('icon-anim-select').value = state.iconAnim;
       document.getElementById('text-anim-select').value = state.textAnim;
+      document.getElementById('gas-url-input').value = state.gasUrl;
+      document.getElementById('gdrive-autobackup-chk').checked = state.autoBackupDrive;
     }
 
     function persistSettings() {
@@ -622,7 +961,9 @@
           tickerText: state.tickerText,
           tickerSpeed: state.tickerSpeed,
           iconAnim: state.iconAnim,
-          textAnim: state.textAnim
+          textAnim: state.textAnim,
+          gasUrl: state.gasUrl,
+          autoBackupDrive: state.autoBackupDrive
         }));
       } catch (e) {
         console.warn('Gagal menyimpan setting lokal:', e);
@@ -741,6 +1082,12 @@
       persistSettings();
     }
 
+    function updateGasSettings() {
+      state.gasUrl = document.getElementById('gas-url-input').value.trim();
+      state.autoBackupDrive = document.getElementById('gdrive-autobackup-chk').checked;
+      persistSettings();
+    }
+
     function updateVisualEffects() {
       state.iconAnim = document.getElementById('icon-anim-select').value;
       state.textAnim = document.getElementById('text-anim-select').value;
@@ -764,7 +1111,7 @@
     // ==========================================
     function copyBackupToken() {
       const payload = {
-        v: 4.1,
+        v: 4.2,
         aspectRatio: state.aspectRatio,
         primaryColor: state.primaryColor,
         accentColor: state.accentColor,
@@ -775,7 +1122,9 @@
         tickerText: state.tickerText,
         tickerSpeed: state.tickerSpeed,
         iconAnim: state.iconAnim,
-        textAnim: state.textAnim
+        textAnim: state.textAnim,
+        gasUrl: state.gasUrl,
+        autoBackupDrive: state.autoBackupDrive
       };
       const token = 'ASIXMC_' + btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -815,6 +1164,8 @@
         if (data.tickerSpeed) state.tickerSpeed = data.tickerSpeed;
         if (data.iconAnim) state.iconAnim = data.iconAnim;
         if (data.textAnim) state.textAnim = data.textAnim;
+        if (data.gasUrl !== undefined) state.gasUrl = data.gasUrl;
+        if (typeof data.autoBackupDrive === 'boolean') state.autoBackupDrive = data.autoBackupDrive;
 
         persistSettings();
         loadSettings();
@@ -856,7 +1207,7 @@
       audioEl.load();
 
       audioEl.onloadedmetadata = () => {
-        document.getElementById('seek-bar').max = audioEl.duration || 54;
+        document.getElementById('seek-bar').max = audioEl.duration || 60;
         document.getElementById('time-total').textContent = formatTime(audioEl.duration || 0);
       };
 
@@ -937,8 +1288,16 @@
     });
 
     // ==========================================
-    // MOTION CARD PARSER
+    // MOTION CARD PARSER & CLEAR BUTTON
     // ==========================================
+    function clearCardsEditor() {
+      const ta = document.getElementById('cards-textarea');
+      ta.value = '';
+      ta.focus();
+      parseAndApplyCards(false);
+      showToast('Kolom editor dikosongkan — silakan tempel kode kartu baru.', 'info');
+    }
+
     function loadSampleCards() {
       document.getElementById('cards-textarea').value = SAMPLE_CARDS_TEXT;
       parseAndApplyCards(true);
@@ -1033,7 +1392,7 @@
     }
 
     // ==========================================
-    // HIGH-ENERGY SPECTRUM & MOTION RENDERING (v4.1)
+    // HIGH-ENERGY SPECTRUM & MOTION RENDERING (v4.2)
     // ==========================================
     function getCurrentPlaybackState() {
       if (state.hasAudioFile) {
@@ -1054,17 +1413,14 @@
       if (state.hasAudioFile && analyser && isPlaying) {
         analyser.getByteFrequencyData(freqData);
         for (let i = 0; i < BAR_COUNT; i++) {
-          // Dual-wing symmetric mapping from center outward so both sides bounce dynamically
           const distFromCenter = Math.abs(i - (BAR_COUNT - 1) / 2) / ((BAR_COUNT - 1) / 2);
           const binIndex = Math.min(freqData.length - 1, Math.floor(Math.pow(distFromCenter, 1.25) * 64));
           const rawVal = freqData[binIndex] / 255;
-          // High sensitivity boost for voice-over frequencies so bars reach 75%-100% height!
           const ripple = 0.85 + 0.15 * Math.sin(animClock * 14 + i * 0.45);
           const boosted = Math.min(1, Math.pow(rawVal, 0.58) * 1.65 * ripple);
           values[i] = Math.max(0.1, boosted);
         }
       } else if (isPlaying) {
-        // Energetic simulated multi-peak equalizer wave
         for (let i = 0; i < BAR_COUNT; i++) {
           const distFromCenter = Math.abs(i - (BAR_COUNT - 1) / 2) / ((BAR_COUNT - 1) / 2);
           const beat = Math.pow(Math.abs(Math.sin(currentTime * 4.6)), 1.6);
@@ -1074,7 +1430,6 @@
           values[i] = Math.max(0.12, Math.min(1, (beat * 0.52 + wave1 * 0.28 + wave2 * 0.25) * centerWeight));
         }
       } else {
-        // Gentle breathing wave even when paused so preview looks alive
         for (let i = 0; i < BAR_COUNT; i++) {
           const distFromCenter = Math.abs(i - (BAR_COUNT - 1) / 2) / ((BAR_COUNT - 1) / 2);
           const idleWave = (Math.sin(animClock * 3.2 - distFromCenter * 5.0) * 0.5 + 0.5) * 0.34;
@@ -1215,7 +1570,6 @@
       ctx.translate(centerX, centerY);
 
       if (mode !== 'steady') {
-        // Smooth rhythmic breathing zoom (membesar - mengecil)
         const pulseScale = 1 + Math.sin(animClock * 4.2) * 0.048 + energy * 0.035;
         ctx.scale(pulseScale, pulseScale);
       }
@@ -1231,7 +1585,6 @@
         const lineW = Math.max(120, ctx.measureText(line).width);
 
         if (mode === 'pulse-rainbow') {
-          // Dynamic multi-color neon gradient sweep across the text
           const grad = ctx.createLinearGradient(-lineW * 0.55, y, lineW * 0.55, y);
           const h1 = (animClock * 95 + idx * 45) % 360;
           const h2 = (h1 + 75) % 360;
@@ -1244,7 +1597,6 @@
           ctx.shadowBlur = 16;
           ctx.fillStyle = grad;
         } else if (mode === 'pulse-theme') {
-          // Alternating theme primary <-> white <-> accent shimmer
           const grad = ctx.createLinearGradient(-lineW * 0.55, y, lineW * 0.55, y);
           const shift = (Math.sin(animClock * 3.5) + 1) * 0.5;
           grad.addColorStop(0, primary);
@@ -1308,7 +1660,51 @@
       for (let i = 0; i < bars.length; i++) avgEnergy += bars[i];
       avgEnergy = bars.length ? avgEnergy / bars.length : 0.15;
 
-      // 2. Determine Active Card with Sync Offset
+      // 2. TOP RUNNING TEXT TICKER BAR (Moved to TOP so it never gets blocked by TikTok/Reels bottom UI!)
+      const hasTicker = state.tickerEnabled && state.tickerText && state.tickerText.trim().length > 0;
+      const tickerBarH = hasTicker ? (isLandscape ? 38 : 44) : 0;
+
+      if (hasTicker) {
+        ctx.save();
+        ctx.fillStyle = 'rgba(7, 13, 25, 0.96)';
+        ctx.fillRect(0, 0, W, tickerBarH);
+
+        // Bottom glowing border of top ticker
+        ctx.beginPath();
+        ctx.moveTo(0, tickerBarH);
+        ctx.lineTo(W, tickerBarH);
+        ctx.strokeStyle = hexToRgba(primary, 0.65);
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        const tagText = '⚡ INFO';
+        ctx.font = '800 15px "Fira Code", monospace';
+        const tagW = ctx.measureText(tagText).width + 24;
+        ctx.fillStyle = primary;
+        ctx.fillRect(0, 0, tagW, tickerBarH);
+        ctx.fillStyle = '#050811';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(tagText, 12, tickerBarH / 2 + 1);
+
+        ctx.beginPath();
+        ctx.rect(tagW, 0, W - tagW, tickerBarH);
+        ctx.clip();
+
+        const msg = `${state.tickerText.trim()}     •     `;
+        ctx.font = '600 18px "Plus Jakarta Sans", sans-serif';
+        const unitW = ctx.measureText(msg).width;
+        const scrollX = (animClock * state.tickerSpeed) % unitW;
+
+        ctx.fillStyle = '#f8fafc';
+        let drawX = tagW + 20 - scrollX;
+        while (drawX < W + unitW) {
+          ctx.fillText(msg, drawX, tickerBarH / 2 + 1);
+          drawX += unitW;
+        }
+        ctx.restore();
+      }
+
+      // 3. Determine Active Card with Sync Offset (Fixed: Card 1 NEVER blanks out at 00:00!)
       const effectiveTime = currentTime + state.syncOffset;
       const cards = state.cards;
       let activeIdx = 0;
@@ -1322,23 +1718,27 @@
       const card = cards[activeIdx] || {
         startTime: 0,
         endTime: 10,
-        icon: '💡',
+        icon: '🧠',
         badge: 'ASIX MOTION CARD',
         title: 'Siap Membuat Konten Edukasi',
-        highlight: 'Tambahkan poin kartu di panel editor'
+        highlight: 'Tempel kode kartu grafis di panel editor'
       };
 
-      // Entrance transition (first 0.42s of each card)
-      const timeInCard = Math.max(0, effectiveTime - card.startTime);
-      const enterProgress = Math.min(1, timeInCard / 0.42);
-      const easeOut = 1 - Math.pow(1 - enterProgress, 3);
-      const slideOffsetY = (1 - easeOut) * 26;
+      // Entrance animation: Card 0 at start is immediately 100% visible; subsequent cards smoothly transition from 0.35 -> 1.0
+      let cardAlpha = 1;
+      let slideOffsetY = 0;
+      if (activeIdx > 0 || (currentTime > 0.05 && state.isPlaying && effectiveTime > card.startTime)) {
+        const timeInCard = Math.max(0, effectiveTime - card.startTime);
+        const enterProgress = Math.min(1, timeInCard / 0.38);
+        const easeOut = 1 - Math.pow(1 - enterProgress, 3);
+        cardAlpha = activeIdx === 0 ? 1 : (0.35 + 0.65 * easeOut);
+        slideOffsetY = activeIdx === 0 ? 0 : (1 - easeOut) * 22;
+      }
 
-      // 3. Outer Frame Container
+      // 4. Outer Frame Container (Positioned cleanly below top ticker)
       const padX = isLandscape ? 42 : 34;
-      const topY = isLandscape ? 26 : 50;
-      const tickerH = state.tickerEnabled && state.tickerText.trim() ? (isLandscape ? 44 : 48) : 0;
-      const botMargin = (isLandscape ? 24 : 44) + tickerH;
+      const topY = tickerBarH + (isLandscape ? 20 : 34);
+      const botMargin = isLandscape ? 22 : 42;
       const boxW = W - padX * 2;
       const boxH = H - topY - botMargin;
 
@@ -1353,7 +1753,7 @@
       ctx.stroke();
       ctx.restore();
 
-      // 4. Top Header Bar (Topic Pill + Card Step Dots)
+      // 5. Card Header Bar (Topic Pill + Card Step Dots)
       const headerH = isLandscape ? 58 : 66;
       ctx.save();
       roundRectTop(ctx, padX, topY, boxW, headerH, 28);
@@ -1405,14 +1805,13 @@
         }
       }
 
-      // 5. MAIN MOTION CARD CONTENT AREA (Adaptive Portrait vs Landscape)
+      // 6. MAIN MOTION CARD CONTENT AREA (Adaptive Portrait vs Landscape)
       ctx.save();
-      ctx.globalAlpha = easeOut;
+      ctx.globalAlpha = cardAlpha;
       ctx.translate(0, slideOffsetY);
 
       const contentTop = topY + headerH;
-      // Taller, more expressive spectrum box height!
-      const specBoxH = isLandscape ? 116 : 156;
+      const specBoxH = isLandscape ? 114 : 152;
       const footerH = 44;
       const contentBottom = topY + boxH - specBoxH - footerH - 18;
       const contentH = contentBottom - contentTop;
@@ -1421,11 +1820,9 @@
         // === PORTRAIT 9:16 LAYOUT (720 x 1280) ===
         const centerX = padX + boxW / 2;
 
-        // Animated Big Icon at Top-Center
         const iconY = contentTop + contentH * 0.20;
         drawAnimatedIcon(ctx, card.icon, centerX, iconY, 62, animClock, avgEnergy, primary, accent);
 
-        // Step Badge Pill
         const badgeY = iconY + 100;
         ctx.font = '700 18px "Fira Code", monospace';
         const badgeStr = card.badge.toUpperCase();
@@ -1442,7 +1839,6 @@
         ctx.textBaseline = 'middle';
         ctx.fillText(badgeStr, centerX, badgeY + 20);
 
-        // Card Main Headline Title
         const titleStartY = badgeY + 66;
         ctx.font = '800 41px "Plus Jakarta Sans", sans-serif';
         const titleLines = wrapTextLines(ctx, card.title, boxW - 76, 3);
@@ -1454,7 +1850,6 @@
         });
         ctx.shadowBlur = 0;
 
-        // Highlight Callout Box with Pulsing & Colored Text
         const hlBoxY = titleStartY + titleLines.length * 50 + 20;
         const hlBoxW = boxW - 64;
         const hlBoxH = Math.max(120, contentBottom - hlBoxY - 10);
@@ -1467,7 +1862,6 @@
         ctx.strokeStyle = hexToRgba(primary, 0.58);
         ctx.stroke();
 
-        // Top accent bar inside highlight box
         roundRect(ctx, centerX - 36, hlBoxY + 13, 72, 5, 3);
         ctx.fillStyle = primary;
         ctx.fill();
@@ -1535,7 +1929,7 @@
         ctx.shadowBlur = 0;
 
         const hlBoxY = titleY + titleLines.length * 46 + 12;
-        const hlBoxH = Math.max(88, contentBottom - hlBoxY - 8);
+        const hlBoxH = Math.max(86, contentBottom - hlBoxY - 8);
         roundRect(ctx, rightX, hlBoxY, rightW, hlBoxH, 18);
         ctx.fillStyle = hexToRgba(primary, 0.11);
         ctx.fill();
@@ -1565,7 +1959,7 @@
 
       ctx.restore();
 
-      // 6. ATTRACTIVE MIRROR-WAVE RAINBOW SPECTRUM BOX (v4.1 UPGRADE)
+      // 7. TURBO MIRROR-WAVE RAINBOW SPECTRUM BOX
       const specBoxX = padX + 24;
       const specBoxY = topY + boxH - specBoxH - footerH - 8;
       const specBoxW = boxW - 48;
@@ -1577,7 +1971,6 @@
       ctx.lineWidth = 1.4;
       ctx.stroke();
 
-      // Subtle center horizon line inside spectrum box
       const midSpecY = specBoxY + specBoxH * 0.72;
       ctx.beginPath();
       ctx.moveTo(specBoxX + 16, midSpecY);
@@ -1613,18 +2006,15 @@
         ctx.shadowColor = `hsla(${hue}, 100%, 58%, 0.75)`;
         ctx.shadowBlur = 12;
 
-        // Upper main neon bar
         roundRect(ctx, bx, by, barW, upH, barW / 2);
         ctx.fillStyle = gradUp;
         ctx.fill();
 
-        // Lower mirror reflection bar
         ctx.shadowBlur = 0;
         ctx.fillStyle = `hsla(${hue}, 100%, 58%, 0.32)`;
         roundRect(ctx, bx, midSpecY + 3, barW, downH, barW / 2);
         ctx.fill();
 
-        // Floating white peak cap dot
         const capY = midSpecY - Math.max(10, capVal * maxUpH) - 6;
         ctx.fillStyle = '#ffffff';
         roundRect(ctx, bx, capY, barW, 3.5, 2);
@@ -1632,7 +2022,7 @@
         ctx.restore();
       }
 
-      // 7. Progress Bar & Footer Watermark
+      // 8. Progress Bar & Footer Watermark
       const progX = padX + 26;
       const progY = topY + boxH - footerH;
       const progW = boxW - 52;
@@ -1661,49 +2051,6 @@
       ctx.fillStyle = primary;
       ctx.fillText(state.watermark || DEFAULT_WATERMARK, progX + progW, progY + 22);
       ctx.textAlign = 'left';
-
-      // 8. Editable Running Text (News Ticker Bar at Bottom of Video)
-      if (state.tickerEnabled && state.tickerText && state.tickerText.trim()) {
-        const barH = isLandscape ? 38 : 42;
-        const barY = H - barH;
-
-        ctx.save();
-        ctx.fillStyle = 'rgba(7, 13, 25, 0.96)';
-        ctx.fillRect(0, barY, W, barH);
-
-        ctx.beginPath();
-        ctx.moveTo(0, barY);
-        ctx.lineTo(W, barY);
-        ctx.strokeStyle = hexToRgba(primary, 0.65);
-        ctx.lineWidth = 2;
-        ctx.stroke();
-
-        const tagText = '⚡ INFO';
-        ctx.font = '800 15px "Fira Code", monospace';
-        const tagW = ctx.measureText(tagText).width + 24;
-        ctx.fillStyle = primary;
-        ctx.fillRect(0, barY, tagW, barH);
-        ctx.fillStyle = '#050811';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(tagText, 12, barY + barH / 2 + 1);
-
-        ctx.beginPath();
-        ctx.rect(tagW, barY, W - tagW, barH);
-        ctx.clip();
-
-        const msg = `${state.tickerText.trim()}     •     `;
-        ctx.font = '600 18px "Plus Jakarta Sans", sans-serif';
-        const unitW = ctx.measureText(msg).width;
-        const scrollX = (animClock * state.tickerSpeed) % unitW;
-
-        ctx.fillStyle = '#f8fafc';
-        let drawX = tagW + 20 - scrollX;
-        while (drawX < W + unitW) {
-          ctx.fillText(msg, drawX, barY + barH / 2 + 1);
-          drawX += unitW;
-        }
-        ctx.restore();
-      }
     }
 
     // ==========================================
@@ -1737,7 +2084,7 @@
     }
 
     // ==========================================
-    // MP4 EXPORTER (9:16 PORTRAIT & 16:9 LANDSCAPE)
+    // MP4 EXPORTER (9:16 PORTRAIT & 16:9 LANDSCAPE + HISTORY SAVE)
     // ==========================================
     async function exportMP4Video() {
       if (state.isRendering) return;
@@ -1947,9 +2294,15 @@
 
       const mp4Buffer = muxer.target.buffer;
       const blob = new Blob([mp4Buffer], { type: 'video/mp4' });
-      triggerFileDownload(blob, 'mp4');
+      const filename = triggerFileDownload(blob, 'mp4');
       const ratioLabel = width > height ? '16:9 YouTube' : '9:16 TikTok';
-      showToast(`Video MP4 (${ratioLabel}) selesai & siap upload!`, 'success');
+
+      const savedItem = await saveVideoToHistory(blob, filename, ratioLabel, duration);
+      showToast(`Video MP4 (${ratioLabel}) selesai & tersimpan di riwayat!`, 'success');
+
+      if (savedItem && state.autoBackupDrive && state.gasUrl) {
+        backupHistoryItemToDrive(savedItem.id);
+      }
     }
 
     async function renderWithRealtimeFallback(progStatus, progPercent, progBar) {
@@ -2023,20 +2376,29 @@
 
       const ext = chosenMime.includes('mp4') ? 'mp4' : 'webm';
       const blob = new Blob(chunks, { type: chosenMime || 'video/mp4' });
-      triggerFileDownload(blob, ext);
-      showToast(`Video (${ext.toUpperCase()}) selesai dirender dan diunduh!`, 'success');
+      const filename = triggerFileDownload(blob, ext);
+      const ratioLabel = state.aspectRatio === 'landscape' ? '16:9 YouTube' : '9:16 TikTok';
+
+      const savedItem = await saveVideoToHistory(blob, filename, ratioLabel, duration);
+      showToast(`Video (${ext.toUpperCase()}) selesai & tersimpan di riwayat!`, 'success');
+
+      if (savedItem && state.autoBackupDrive && state.gasUrl) {
+        backupHistoryItemToDrive(savedItem.id);
+      }
     }
 
     function triggerFileDownload(blob, ext) {
       const url = URL.createObjectURL(blob);
       const ratioTag = state.aspectRatio === 'landscape' ? '16x9' : '9x16';
       const safeName = (state.topicTitle || 'asix-motion-card').replace(/[^a-zA-Z0-9_-]/g, '_');
+      const filename = `${safeName}_${ratioTag}.${ext}`;
       const a = document.createElement('a');
       a.href = url;
-      a.download = `${safeName}_${ratioTag}.${ext}`;
+      a.download = filename;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
+      return filename;
     }
 
     function computeOfflineSpectrum(leftChan, rightChan, sampleRate, currentTime, barsArr, capsArr) {
@@ -2101,6 +2463,12 @@
       const m = Math.floor(sec / 60);
       const s = Math.floor(sec % 60);
       return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, (m) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
     }
 
     function hexToRgba(hex, alpha) {
